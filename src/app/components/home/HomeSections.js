@@ -46,7 +46,18 @@ export function WhyUs() {
 }
 
 /* ----------------------------------------------------------------------- */
-const PORTFOLIO = ["1.webp", "2.webp", "20.webp", "21.webp", "22.webp", "23.webp", "24.webp", "25.webp"];
+// `wide` images are before/after comparisons: they span two columns and are
+// shown whole (never cropped).
+const PORTFOLIO = [
+  { src: "before-after-1.jpg", wide: true, alt: "Chapman Farms logo before and after embroidery on a cap and beanie" },
+  { src: "before-after-2.jpg", wide: true, alt: "Detailed tractor artwork before and after embroidery on a trucker cap" },
+  { src: "before-after-3.jpg", wide: true, alt: "Military unit emblem before and after embroidery on a trucker cap" },
+  { src: "before-after-4.jpg", wide: true, alt: "Sniff It Out Scout logo before and after embroidery on a cap" },
+  { src: "22.webp" },
+  { src: "23.webp" },
+  { src: "24.webp" },
+  { src: "25.webp" },
+];
 
 export function HomePortfolio() {
   return (
@@ -63,8 +74,12 @@ export function HomePortfolio() {
       </div>
       <div className="iz-portfolio__grid">
         {PORTFOLIO.map((img, i) => (
-          <figure key={img} className="iz-reveal" style={{ "--d": i % 4 }}>
-            <img src={`/assets/images/portfolio/mix-img/${img}`} alt="Embroidery digitizing and vector art sample | Inizio Solutions" loading="lazy" />
+          <figure key={img.src} className={`iz-reveal${img.wide ? " is-wide" : ""}`} style={{ "--d": i % 4 }}>
+            <img
+              src={`/assets/images/portfolio/mix-img/${img.src}`}
+              alt={img.alt || "Embroidery digitizing and vector art sample | Inizio Solutions"}
+              loading="lazy"
+            />
           </figure>
         ))}
       </div>

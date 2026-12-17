@@ -1517,6 +1517,17 @@ html {
   transform: scale(1.04);
 }
 
+/* Before/after images: two columns wide, shown whole */
+.iz-portfolio__grid figure.is-wide {
+  grid-column: span 2;
+  aspect-ratio: auto;
+  background: #FEFEFE;
+}
+
+.iz-portfolio__grid figure.is-wide img {
+  object-fit: contain;
+}
+
 @media (max-width: 900px) {
   .iz-portfolio__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
