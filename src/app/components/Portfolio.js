@@ -6,15 +6,25 @@ import BehanceBadge from "./ui/BehanceBadge";
 
 const range = (from, to) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
 
-// Same images as the old portfolio page.
+// Before/after comparisons: shown whole, two tiles wide.
+const BEFORE_AFTER = [
+  "Chapman Farms logo before and after embroidery on a cap and beanie",
+  "Detailed tractor artwork before and after embroidery on a trucker cap",
+  "Military unit emblem before and after embroidery on a trucker cap",
+  "Sniff It Out Scout logo before and after embroidery on a cap",
+].map((alt, i) => ({ src: `/assets/images/portfolio/mix-img/before-after-${i + 1}.jpg`, alt, wide: true }));
+
 const TABS = [
   {
     key: "digitizing",
     label: "Embroidery Digitizing",
-    images: [1, ...range(3, 25)].map((n) => ({
-      src: `/assets/images/portfolio/digitizing/${n}.webp`,
-      alt: "Embroidery digitizing sample | Inizio Solutions",
-    })),
+    images: [
+      ...BEFORE_AFTER,
+      ...[1, ...range(3, 25)].map((n) => ({
+        src: `/assets/images/portfolio/digitizing/${n}.webp`,
+        alt: "Embroidery digitizing sample | Inizio Solutions",
+      })),
+    ],
   },
   {
     key: "vector-art",

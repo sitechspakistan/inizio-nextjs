@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 
-/** Image grid with a keyboard-accessible lightbox. images: [{ src, alt }] */
+/** Image grid with a keyboard-accessible lightbox. images: [{ src, alt, wide? }]
+ *  `wide` images span two columns and are shown whole (not cropped). */
 export default function Gallery({ images, className = "" }) {
   const [open, setOpen] = useState(-1);
   const count = images.length;
@@ -33,7 +34,7 @@ export default function Gallery({ images, className = "" }) {
           <button
             key={img.src}
             type="button"
-            className="iz-gallery__item iz-reveal"
+            className={`iz-gallery__item iz-reveal${img.wide ? " is-wide" : ""}`}
             style={{ "--d": i % 4 }}
             onClick={() => setOpen(i)}
             aria-label={`Open image ${i + 1} of ${count}`}
