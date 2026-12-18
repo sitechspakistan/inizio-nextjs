@@ -12,6 +12,10 @@ const BEFORE_AFTER = [
   "Detailed tractor artwork before and after embroidery on a trucker cap",
   "Military unit emblem before and after embroidery on a trucker cap",
   "Sniff It Out Scout logo before and after embroidery on a cap",
+  "The Drain Farmer patch before and after embroidery on beanies",
+  "Plow King Sales logo before and after embroidery on a cap and beanie",
+  "Eagle Eyes Restoration logo before and after embroidery on beanies",
+  "GrandView LLC logo before and after embroidery on trucker caps",
 ].map((alt, i) => ({ src: `/assets/images/portfolio/mix-img/before-after-${i + 1}.jpg`, alt, wide: true }));
 
 const TABS = [
