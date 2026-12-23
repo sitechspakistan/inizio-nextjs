@@ -19,6 +19,7 @@
   },
   "devDependencies": {
     "eslint": "^9",
-    "eslint-config-next": "16.1.0"
+    "eslint-config-next": "16.1.0",
+    "hyperframes": "^0.10.64"
   }
 }

@@ -12,6 +12,7 @@ export default function sitemap() {
     { url: `${baseUrl}/services/vector-art`, lastModified: currentDate, priority: 0.8 },
     { url: `${baseUrl}/services/custom-patches`, lastModified: currentDate, priority: 0.8 },
     { url: `${baseUrl}/pricing`, lastModified: currentDate, priority: 0.8 },
+    { url: `${baseUrl}/subscription`, lastModified: currentDate, priority: 0.8 },
     { url: `${baseUrl}/portfolio`, lastModified: currentDate, priority: 0.8 },
     { url: `${baseUrl}/place-an-order`, lastModified: currentDate, priority: 0.8 },
     { url: `${baseUrl}/t-shirt`, lastModified: currentDate, priority: 0.8 },

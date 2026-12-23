@@ -35,6 +35,7 @@ export default function Footer() {
           <div className="iz-footer__col">
             <strong>Company</strong>
             <Link href="/pricing">Pricing</Link>
+            <Link href="/subscription">Subscription</Link>
             <Link href="/portfolio">Portfolio</Link>
             <a href="https://www.behance.net/iniziosolutionsllc" target="_blank" rel="noopener noreferrer">Behance</a>
             <Link href="/blog">Blog</Link>

@@ -97,6 +97,9 @@ export default function PriceCard() {
       <p className="iz-pricing__foot iz-reveal">
         Not sure which plan fits? Quotes are free and unlimited, 24/7.{" "}
         <Link href="/place-an-order" className="iz-link">Get a free quote →</Link>
+        <br />
+        Ordering every month?{" "}
+        <Link href="/subscription" className="iz-link">See monthly plans from $70</Link>
       </p>
     </section>
   );

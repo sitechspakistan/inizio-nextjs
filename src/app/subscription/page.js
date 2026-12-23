@@ -1,0 +1,92 @@
+import { buildMetadata } from "@/lib/seo";
+import PageHero from "../components/ui/PageHero";
+import FaqList from "../components/ui/FaqList";
+import { Reviews } from "../components/home/HomeSections";
+import { PlanProvider } from "../components/subscription/PlanContext";
+import PlanPicker from "../components/subscription/PlanPicker";
+import PlanCards from "../components/subscription/PlanCards";
+import SubscribeForm from "../components/subscription/SubscribeForm";
+import { PLANS, SUBSCRIPTION_FAQS } from "../components/subscription/plans";
+
+const URL = "https://iniziosolutions.com/subscription";
+
+export const metadata = buildMetadata({
+    title: "Monthly Embroidery Digitizing Plans from $70 | Inizio",
+    description: "Monthly embroidery digitizing and vector art plans: 10 designs for $70 up to 100 for $600. From $6 per design, with free revisions and fast delivery.",
+    canonical: URL,
+});
+
+const INCLUDED = [
+    { title: "Digitizing and vector art", body: "Use your designs for embroidery files, vector art or a mix of both." },
+    { title: "Free revisions", body: "If a file needs adjusting, we fix it at no extra cost." },
+    { title: "Fast delivery", body: "Standard delivery in 4–5 hours. Complex artwork can take longer." },
+    { title: "The formats you need", body: "DST, PES, EXP and more for your machine. AI, EPS, SVG and PDF for print." },
+    { title: "Digitized by hand", body: "An experienced digitizer plans the stitches for your fabric and placement." },
+    { title: "Support 24/7", body: "Reach our team by email, phone or chat whenever you’re working." },
+];
+
+const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Service",
+            name: "Monthly Embroidery Digitizing & Vector Art Plans",
+            serviceType: "Embroidery digitizing and vector art",
+            url: URL,
+            provider: { "@type": "Organization", name: "Inizio Solutions, LLC", url: "https://iniziosolutions.com" },
+            offers: PLANS.map((p) => ({
+                "@type": "Offer",
+                name: `${p.designs} designs per month`,
+                url: URL,
+                price: p.price,
+                priceCurrency: "USD",
+                priceSpecification: {
+                    "@type": "UnitPriceSpecification",
+                    price: p.price,
+                    priceCurrency: "USD",
+                    billingDuration: "P1M",
+                },
+            })),
+        },
+        {
+            "@type": "FAQPage",
+            mainEntity: SUBSCRIPTION_FAQS.map((f) => ({
+                "@type": "Question",
+                name: f.q,
+                acceptedAnswer: { "@type": "Answer", text: f.a },
+            })),
+        },
+    ],
+};
+
+export default function Subscription() {
+    return (
+        <PlanProvider>
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+            <PageHero
+                crumb="Subscription"
+                title="Monthly digitizing plans"
+                highlight="from $70"
+                description="For embroidery shops, print shops and apparel decorators with regular work. Get 10 to 100 embroidery or vector designs a month at one fixed price."
+                aside={<PlanPicker />}
+            />
+            <PlanCards />
+            <section className="iz-root iz-container iz-section">
+                <div className="iz-two-col">
+                    <h2>Included in every plan</h2>
+                    <dl className="iz-included">
+                        {INCLUDED.map((f) => (
+                            <div key={f.title}>
+                                <dt>{f.title}</dt>
+                                <dd>{f.body}</dd>
+                            </div>
+                        ))}
+                    </dl>
+                </div>
+            </section>
+            <SubscribeForm />
+            <Reviews />
+            <FaqList eyebrow="FAQs" title="Questions about monthly plans" items={SUBSCRIPTION_FAQS} />
+        </PlanProvider>
+    );
+}
