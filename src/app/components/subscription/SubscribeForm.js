@@ -34,7 +34,7 @@ export default function SubscribeForm() {
           <p>Subscribe online in a few minutes and start ordering from your own client area. Need a custom volume or have a question first? Send us the form.</p>
           <ol className="iz-steps-light">
             <li><span><strong>Choose your plan</strong>Pick your designs per month, billed monthly or yearly.</span></li>
-            <li><span><strong>Complete the checkout</strong>Pay securely through Stripe.</span></li>
+            <li><span><strong>Complete the checkout</strong>Pay safely through our secure checkout.</span></li>
             <li><span><strong>Order from your client area</strong>You’re taken there after checkout. Place your orders and receive all your files in one place.</span></li>
           </ol>
         </div>

@@ -24,8 +24,7 @@ const SERVICES = [
     cta: "Vectorize my artwork",
     href: "/services/vector-art",
     media: [
-      { src: "/assets/images/portfolio/vector-art/1.jpg", alt: "Raster logo before and after vector conversion", caption: "Before → after", contain: true },
-      { src: "/assets/images/portfolio/two-vector.png", alt: "Two mascot logos redrawn as clean vector art", caption: "Clean vector" },
+      { src: "/assets/images/home/vector-art-proof.webp", alt: "Defiance College Jacket Days World Tour artwork before and after vector conversion", wide: true },
     ],
   },
   {
@@ -36,8 +35,10 @@ const SERVICES = [
     cta: "Quote my patches",
     href: "/services/custom-patches",
     media: [
-      { src: "/assets/images/portfolio/Patches.jpeg", alt: "Assorted embroidered custom patches", caption: "Finished patches" },
-      { src: "/assets/images/portfolio/custom-patch/1.jpg", alt: "Custom patch made by Inizio Solutions", caption: "Custom patch" },
+      { src: "/assets/images/home/patch-chenille.webp", alt: "Chenille Profit Gang patches shaped like a fist holding cash", position: "right" },
+      { src: "/assets/images/home/patch-leather.webp", alt: "Leather Empire Dragway patches held in a gloved hand" },
+      { src: "/assets/images/home/patch-embroidered-empire.webp", alt: "Embroidered Empire Dragway patches in red, black and yellow" },
+      { src: "/assets/images/home/patch-embroidered-c47.webp", alt: "Embroidered 316th Troop Carrier Group C-47 patches for the National War Plane Museum" },
     ],
   },
 ];
@@ -107,9 +108,9 @@ export default function ServicesTabs() {
           </div>
           <div className="iz-panel__media">
             {s.media.map((m) => (
-              <figure key={m.src}>
-                <img src={m.src} alt={m.alt} loading="lazy" className={m.contain ? "is-contain" : undefined} />
-                <figcaption>{m.caption}</figcaption>
+              <figure key={m.src} className={m.wide ? "is-wide" : undefined}>
+                <img src={m.src} alt={m.alt} loading="lazy" style={m.position ? { objectPosition: m.position } : undefined} />
+                {m.caption ? <figcaption>{m.caption}</figcaption> : null}
               </figure>
             ))}
           </div>

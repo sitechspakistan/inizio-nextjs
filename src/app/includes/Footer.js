@@ -11,13 +11,13 @@ export default function Footer() {
             </Link>
             <p>Embroidery digitizing, vector art and custom patches for the USA since 2015.</p>
             <div className="iz-footer__social">
-              <a href="https://www.facebook.com/iniziosolutionsllc/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+              <a href="https://www.facebook.com/iniziosolutionsllc/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="is-facebook">
                 <i className="fab fa-facebook-f" aria-hidden="true"></i>
               </a>
-              <a href="https://www.instagram.com/iniziosolutions/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <a href="https://www.instagram.com/iniziosolutions/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="is-instagram">
                 <i className="fab fa-instagram" aria-hidden="true"></i>
               </a>
-              <a href="https://www.linkedin.com/company/iniziosolutions/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <a href="https://www.linkedin.com/company/iniziosolutions/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="is-linkedin">
                 <i className="fab fa-linkedin-in" aria-hidden="true"></i>
               </a>
             </div>
@@ -35,7 +35,7 @@ export default function Footer() {
           <div className="iz-footer__col">
             <strong>Company</strong>
             <Link href="/pricing">Pricing</Link>
-            <Link href="/subscription">Subscription</Link>
+            <Link href="/subscription">Subscriptions</Link>
             <Link href="/portfolio">Portfolio</Link>
             <a href="https://www.behance.net/iniziosolutionsllc" target="_blank" rel="noopener noreferrer">Behance</a>
             <Link href="/blog">Blog</Link>

@@ -17,7 +17,7 @@ const PROMO = [
 
 const LINKS = [
   { href: "/pricing", label: "Pricing" },
-  { href: "/subscription", label: "Subscription" },
+  { href: "/subscription", label: "Subscriptions" },
   { href: "/portfolio", label: "Portfolio" },
 ];
 

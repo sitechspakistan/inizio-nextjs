@@ -4,10 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { clamp, sizeCanvas } from "./stitchArt";
 import { buildImageCompare, sampleBackground } from "./compareImage";
 
-// Real Inizio stitch file from the portfolio. The AUTO side is simulated from it.
+// Real Inizio stitch file. The AUTO side is simulated from it.
 const SAMPLE = {
-  src: "/assets/images/portfolio/digitizing/9.webp",
-  name: "Drip Stop Plumbing",
+  src: "/assets/images/home/digitizing-bold.webp",
+  name: "BOLD, Black Outreach Leadership Development",
 };
 
 export default function AutoVsManual() {

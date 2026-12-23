@@ -10,15 +10,12 @@ export default function HomeFaq() {
     <section id="faq" className="iz-root iz-faq">
       <div className="iz-container iz-section iz-faq__inner">
         <div className="iz-faq__seo iz-reveal">
-          <h2>Professional embroidery digitizing for USA shops and brands</h2>
+          <span className="iz-eyebrow">FAQs</span>
+          <h2>Questions shops ask us</h2>
           <p>
-            Embroidery digitizing turns artwork into a stitch file your machine can read. The quality of that file decides everything
-            you see on the garment: crisp edges or ragged ones, readable lettering or a blur, a smooth run or constant thread breaks.
-          </p>
-          <p>
-            Since 2015, Inizio Solutions has digitized logos, mascots and detailed illustrations for caps, polos, uniforms and jackets,
-            and redrawn raster logos as vector art for screen printing, DTG, laser etching and vinyl. We also design and manufacture
-            embroidered, woven, PVC and chenille patches.
+            Still have a question? Email{" "}
+            <a className="iz-link" href="mailto:orders@iniziosolutions.com">orders@iniziosolutions.com</a> or call{" "}
+            <a className="iz-link" href="tel:+13027791338">+1 (302) 779-1338</a>.
           </p>
         </div>
 

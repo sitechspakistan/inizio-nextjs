@@ -64,7 +64,7 @@ export default function Subscription() {
         <PlanProvider>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
             <PageHero
-                crumb="Subscription"
+                crumb="Subscriptions"
                 title="Monthly digitizing plans"
                 highlight="from $70"
                 description="For embroidery shops, print shops and apparel decorators with regular work. Get 10 to 100 embroidery or vector designs a month at one fixed price."

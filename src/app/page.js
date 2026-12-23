@@ -3,6 +3,7 @@ import HomeHero from "./components/home/HomeHero";
 import HowItWorks from "./components/home/HowItWorks";
 import ServicesTabs from "./components/home/ServicesTabs";
 import AutoVsManual from "./components/home/AutoVsManual";
+import UsaShops from "./components/home/UsaShops";
 import HomeFaq from "./components/home/HomeFaq";
 import { WhyUs, HomePortfolio, Reviews, Pricing, CtaBand } from "./components/home/HomeSections";
 import { HOME_FAQS } from "./components/home/faqData";
@@ -108,6 +109,7 @@ export default function Home() {
       <HomePortfolio />
       <Reviews />
       <Pricing />
+      <UsaShops />
       <HomeFaq />
       <CtaBand />
     </>

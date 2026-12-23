@@ -49,7 +49,7 @@ export function planLabel(value, billing) {
 export const SUBSCRIPTION_FAQS = [
   {
     q: "How do I subscribe?",
-    a: "Choose monthly or yearly billing, select your plan and complete the secure Stripe checkout. You will then be taken to your own client area, where you can place your first order.",
+    a: "Choose monthly or yearly billing, select your plan and complete the secure checkout. You will then be taken to your own client area, where you can place your first order.",
   },
   {
     q: "What is the client area?",
@@ -65,7 +65,7 @@ export const SUBSCRIPTION_FAQS = [
   },
   {
     q: "Is my payment secure?",
-    a: "Yes. Stripe processes your payment on its own secure checkout. We never see or store your full card number.",
+    a: "Yes. You pay through a secure, encrypted checkout, and we never see or store your full card number.",
   },
   {
     q: "Will my plan renew automatically, and how do I cancel?",
