@@ -19,7 +19,6 @@ export function buildMetadata({ title, description, canonical, image, type = "we
         title: { absolute: title },
         description,
         alternates: { canonical },
-        icons: { icon: "/assets/images/inizo-logo.webp" },
         openGraph: {
             title,
             description,

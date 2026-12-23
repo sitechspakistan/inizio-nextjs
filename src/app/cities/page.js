@@ -7,9 +7,6 @@ export const metadata = {
     alternates: {
         canonical: "https://iniziosolutions.com/cities",
     },
-    icons: {
-        icon: "/assets/images/inizo-logo.webp",
-    },
 }
 
 export default function Cities() {
