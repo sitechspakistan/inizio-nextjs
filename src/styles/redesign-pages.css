@@ -1522,3 +1522,74 @@
 .iz-subscribe {
   scroll-margin-top: 70px;
 }
+
+/* Monthly / yearly switch */
+.iz-billing {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--iz-muted);
+}
+
+.iz-billing > span:not(.iz-badge-yellow) {
+  cursor: pointer;
+}
+
+.iz-billing .is-on {
+  color: var(--iz-ink);
+}
+
+.iz-root .iz-billing__switch {
+  position: relative;
+  width: 52px;
+  height: 30px;
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #7B8798;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.iz-billing__switch::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s;
+}
+
+.iz-root .iz-billing__switch[aria-checked="true"] {
+  background: var(--iz-teal-dark);
+}
+
+.iz-billing__switch[aria-checked="true"]::before {
+  transform: translateX(22px);
+}
+
+.iz-billing__switch:focus-visible {
+  outline: 3px solid var(--iz-teal-2);
+  outline-offset: 3px;
+}
+
+.iz-plan__billed {
+  font-size: 14px;
+}
+
+/* yearly prices carry cents, so they need a smaller size in the five-column layout */
+@media (min-width: 1101px) {
+  .iz-plan .iz-price__amount {
+    font-size: 34px;
+  }
+
+  .iz-plan .iz-price__amount small {
+    font-size: 14px;
+  }
+}

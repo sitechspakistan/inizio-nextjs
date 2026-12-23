@@ -1,18 +1,23 @@
 "use client";
 
 import { usePlan } from "./PlanContext";
-import { CUSTOM_PLAN, PLANS, SINGLE_PRICE, perDesign, saving } from "./plans";
+import BillingSwitch from "./BillingSwitch";
+import { CUSTOM_PLAN, PLANS, SINGLE_PRICE, checkoutHref, money, monthlyRate, perDesign, saving, yearlyTotal } from "./plans";
 
 export default function PlanCards() {
-  const { setPlan } = usePlan();
+  const { setPlan, billing } = usePlan();
   const best = PLANS[PLANS.length - 1];
 
   return (
     <section id="plans" className="iz-root iz-container iz-section iz-pricing">
       <div className="iz-section-head iz-reveal">
-        <h2 className="iz-h2">Choose your monthly plan</h2>
-        <p>Pay $7 per design on the smaller plans, down to $6 when you order 100 a month.</p>
+        <h2 className="iz-h2">Choose your plan</h2>
+        <p>
+          {money(perDesign(PLANS[0], billing))} per design on the smaller plans, down to {money(perDesign(best, billing))} when you order 100 a month.
+        </p>
       </div>
+
+      <BillingSwitch />
 
       <div className="iz-plans">
         {PLANS.map((p, i) => (
@@ -22,19 +27,20 @@ export default function PlanCards() {
             </h3>
             <div className="iz-plan__price">
               <span className="iz-price__amount">
-                ${p.price}
+                {money(monthlyRate(p, billing))}
                 <small> / month</small>
               </span>
-              <span className="iz-plan__each">{perDesign(p)} per design</span>
+              {billing === "yearly" ? <span className="iz-plan__billed">{money(yearlyTotal(p))} billed yearly</span> : null}
+              <span className="iz-plan__each">{money(perDesign(p, billing))} per design</span>
             </div>
             <span className="iz-plan__save">
-              Save ${saving(p)} a month*
+              Save {money(saving(p, billing))} a month*
               {p === best ? <b>Lowest price per design</b> : null}
             </span>
             <a
-              href="#subscribe"
+              href={checkoutHref(p, billing)}
               className={`iz-btn ${p === best ? "iz-btn--teal" : "iz-btn--outline"}`}
-              aria-label={`Choose ${p.designs} designs for $${p.price} a month`}
+              aria-label={`Choose ${p.designs} designs for ${billing === "yearly" ? `${money(yearlyTotal(p))} a year` : `${money(p.price)} a month`}`}
               onClick={() => setPlan(String(p.designs))}
             >
               Choose plan

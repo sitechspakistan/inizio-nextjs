@@ -2,11 +2,13 @@
 
 import { useState } from "react";
 import { usePlan } from "./PlanContext";
+import BillingSwitch from "./BillingSwitch";
 import { CUSTOM_PLAN, PLANS, planLabel } from "./plans";
 
-// Posts to /api/subscription, which emails the request to the team. No payment is taken here.
+// Posts to /api/subscription, which emails the request to the team. Used for custom volumes,
+// and for any plan that has no Stripe link in plans.js yet.
 export default function SubscribeForm() {
-  const { plan, setPlan } = usePlan();
+  const { plan, setPlan, billing } = usePlan();
   const [status, setStatus] = useState("idle"); // idle | sending | sent | error
   const [formKey, setFormKey] = useState(0); // remounts the form to clear it without touching the chosen plan
 
@@ -29,11 +31,11 @@ export default function SubscribeForm() {
       <div className="iz-container iz-section iz-contact">
         <div className="iz-contact__info iz-reveal">
           <h2 className="iz-h2">Start your plan</h2>
-          <p>Send us your details and we’ll set everything up with you. You don’t pay anything on this page.</p>
+          <p>Subscribe online in a few minutes and start ordering from your own client area. Need a custom volume or have a question first? Send us the form.</p>
           <ol className="iz-steps-light">
-            <li><span><strong>Send your request</strong>Choose a plan and tell us what you usually order.</span></li>
-            <li><span><strong>Confirm and pay</strong>We email you the plan details. Pay by PayPal, card, Apple Pay, AMEX or wire.</span></li>
-            <li><span><strong>Send your artwork</strong>Use your designs through the month, one at a time or in batches.</span></li>
+            <li><span><strong>Choose your plan</strong>Pick your designs per month, billed monthly or yearly.</span></li>
+            <li><span><strong>Complete the checkout</strong>Pay securely through Stripe.</span></li>
+            <li><span><strong>Order from your client area</strong>You’re taken there after checkout. Place your orders and receive all your files in one place.</span></li>
           </ol>
         </div>
 
@@ -43,12 +45,14 @@ export default function SubscribeForm() {
             <span className="iz-select">
               <select name="plan" value={plan} onChange={(e) => setPlan(e.target.value)} required>
                 {PLANS.map((p) => (
-                  <option key={p.designs} value={String(p.designs)}>{planLabel(String(p.designs))}</option>
+                  <option key={p.designs} value={String(p.designs)}>{planLabel(String(p.designs), billing)}</option>
                 ))}
                 <option value={CUSTOM_PLAN}>{planLabel(CUSTOM_PLAN)}</option>
               </select>
             </span>
           </label>
+          <input type="hidden" name="billing" value={billing} />
+          <BillingSwitch />
           <div className="iz-fields">
             <label className="iz-field">
               Name
@@ -72,10 +76,10 @@ export default function SubscribeForm() {
             <textarea name="message" rows="4" maxLength={3000} placeholder="Left chest logos, caps, jacket backs, vector art, file formats…" />
           </label>
           <button type="submit" className="iz-quote__submit" disabled={status === "sending"}>
-            {status === "sending" ? "Sending…" : "Request this plan"}
+            {status === "sending" ? "Sending…" : "Send request"}
           </button>
           {status === "sent" && (
-            <p className="iz-form-ok" role="status">Thank you! We have your request and will email you to confirm your plan.</p>
+            <p className="iz-form-ok" role="status">Thank you! We have your request and will reply by email.</p>
           )}
           {status === "error" && (
             <p className="iz-quote__error" role="alert">

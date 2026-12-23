@@ -1,11 +1,12 @@
 "use client";
 
 import { usePlan } from "./PlanContext";
-import { CUSTOM_PLAN, PLANS, perDesign, saving } from "./plans";
+import BillingSwitch from "./BillingSwitch";
+import { CUSTOM_PLAN, PLANS, checkoutHref, money, monthlyRate, perDesign, saving, yearlyTotal } from "./plans";
 
 /** Hero card: choose designs per month and see the price straight away. */
 export default function PlanPicker() {
-  const { plan, setPlan } = usePlan();
+  const { plan, setPlan, billing } = usePlan();
   const current = PLANS.find((p) => String(p.designs) === plan);
 
   return (
@@ -30,15 +31,18 @@ export default function PlanPicker() {
         </div>
       </fieldset>
 
+      <BillingSwitch />
+
       <div className="iz-picker__total" aria-live="polite">
         {current ? (
           <>
             <span className="iz-price__amount">
-              ${current.price}
+              {money(monthlyRate(current, billing))}
               <small> / month</small>
             </span>
             <span>
-              {perDesign(current)} per design. Save ${saving(current)} a month compared with single orders*
+              {billing === "yearly" ? `${money(yearlyTotal(current))} billed once a year. ` : null}
+              {money(perDesign(current, billing))} per design. Save {money(saving(current, billing))} a month compared with single orders*
             </span>
           </>
         ) : (
@@ -49,7 +53,7 @@ export default function PlanPicker() {
         )}
       </div>
 
-      <a href="#subscribe" className="iz-btn iz-btn--ink">
+      <a href={current ? checkoutHref(current, billing) : "#subscribe"} className="iz-btn iz-btn--ink">
         {current ? `Choose ${current.designs} designs` : "Ask for a quote"}
       </a>
     </div>

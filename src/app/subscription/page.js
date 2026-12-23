@@ -6,7 +6,7 @@ import { PlanProvider } from "../components/subscription/PlanContext";
 import PlanPicker from "../components/subscription/PlanPicker";
 import PlanCards from "../components/subscription/PlanCards";
 import SubscribeForm from "../components/subscription/SubscribeForm";
-import { PLANS, SUBSCRIPTION_FAQS } from "../components/subscription/plans";
+import { PLANS, SUBSCRIPTION_FAQS, yearlyTotal } from "../components/subscription/plans";
 
 const URL = "https://iniziosolutions.com/subscription";
 
@@ -17,13 +17,22 @@ export const metadata = buildMetadata({
 });
 
 const INCLUDED = [
-    { title: "Digitizing and vector art", body: "Use your designs for embroidery files, vector art or a mix of both." },
+    { title: "Your own client area", body: "Place every order and receive all your files in one private account." },
+    { title: "Digitizing and vector art", body: "Use your designs for hand-digitized embroidery files, vector art or a mix of both." },
     { title: "Free revisions", body: "If a file needs adjusting, we fix it at no extra cost." },
     { title: "Fast delivery", body: "Standard delivery in 4–5 hours. Complex artwork can take longer." },
     { title: "The formats you need", body: "DST, PES, EXP and more for your machine. AI, EPS, SVG and PDF for print." },
-    { title: "Digitized by hand", body: "An experienced digitizer plans the stitches for your fabric and placement." },
     { title: "Support 24/7", body: "Reach our team by email, phone or chat whenever you’re working." },
 ];
+
+const offer = (name, price, billingDuration) => ({
+    "@type": "Offer",
+    name,
+    url: URL,
+    price,
+    priceCurrency: "USD",
+    priceSpecification: { "@type": "UnitPriceSpecification", price, priceCurrency: "USD", billingDuration },
+});
 
 const schema = {
     "@context": "https://schema.org",
@@ -34,19 +43,10 @@ const schema = {
             serviceType: "Embroidery digitizing and vector art",
             url: URL,
             provider: { "@type": "Organization", name: "Inizio Solutions, LLC", url: "https://iniziosolutions.com" },
-            offers: PLANS.map((p) => ({
-                "@type": "Offer",
-                name: `${p.designs} designs per month`,
-                url: URL,
-                price: p.price,
-                priceCurrency: "USD",
-                priceSpecification: {
-                    "@type": "UnitPriceSpecification",
-                    price: p.price,
-                    priceCurrency: "USD",
-                    billingDuration: "P1M",
-                },
-            })),
+            offers: PLANS.flatMap((p) => [
+                offer(`${p.designs} designs per month, billed monthly`, p.price, "P1M"),
+                offer(`${p.designs} designs per month, billed yearly`, yearlyTotal(p), "P1Y"),
+            ]),
         },
         {
             "@type": "FAQPage",

@@ -22,7 +22,8 @@ export async function POST(req) {
   const email = field("email", 200);
   const phone = field("phone", 40);
   const message = field("message", 3000);
-  const plan = planLabel(field("plan", 20));
+  const billing = field("billing", 10) === "yearly" ? "yearly" : "monthly";
+  const plan = planLabel(field("plan", 20), billing);
 
   if (!plan || !name || !phone || !/^[^\s@,<>]+@[^\s@,<>]+\.[^\s@,<>]+$/.test(email)) {
     return Response.json({ error: "Missing or invalid fields" }, { status: 400 });
@@ -47,6 +48,7 @@ export async function POST(req) {
       html: `
         <h3>New Subscription Request</h3>
         <p><strong>Plan:</strong> ${escapeHtml(plan)}</p>
+        <p><strong>Billing:</strong> ${billing === "yearly" ? "Yearly" : "Monthly"}</p>
         <p><strong>Name:</strong> ${escapeHtml(name)}</p>
         <p><strong>Company:</strong> ${escapeHtml(company || "Not given")}</p>
         <p><strong>Email:</strong> ${escapeHtml(email)}</p>
