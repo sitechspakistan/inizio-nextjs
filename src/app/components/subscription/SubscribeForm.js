@@ -30,6 +30,7 @@ export default function SubscribeForm() {
     <section id="subscribe" className="iz-root iz-soft iz-subscribe">
       <div className="iz-container iz-section iz-contact">
         <div className="iz-contact__info iz-reveal">
+          <span className="iz-eyebrow">Get started</span>
           <h2 className="iz-h2">Start your plan</h2>
           <p>Subscribe online in a few minutes and start ordering from your own client area. Need a custom volume or have a question first? Send us the form.</p>
           <ol className="iz-steps-light">

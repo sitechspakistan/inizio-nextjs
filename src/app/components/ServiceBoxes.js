@@ -24,7 +24,7 @@ const SERVICES = [
 export default function ServiceBoxes() {
   return (
     <section className="iz-root iz-container iz-section">
-      <div className="iz-section-head iz-reveal" style={{ marginBottom: 36 }}>
+      <div className="iz-section-head iz-reveal" style={{ marginBottom: 40 }}>
         <span className="iz-eyebrow">What we do</span>
         <h2 className="iz-h2">One partner for stitch files, vector art and patches.</h2>
       </div>

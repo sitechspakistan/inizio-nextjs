@@ -7,7 +7,7 @@ const STATS = [
 
 export default function Counters() {
   return (
-    <section className="iz-root iz-container" style={{ paddingBottom: 24 }}>
+    <section className="iz-root iz-container">
       <div className="iz-statsband">
         {STATS.map((s, i) => (
           <div key={s.label} className="iz-reveal" style={{ "--d": i }}>

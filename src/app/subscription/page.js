@@ -73,7 +73,10 @@ export default function Subscription() {
             <PlanCards />
             <section className="iz-root iz-container iz-section">
                 <div className="iz-two-col">
-                    <h2>Included in every plan</h2>
+                    <div className="iz-section-head">
+                        <span className="iz-eyebrow">What you get</span>
+                        <h2>Included in every plan</h2>
+                    </div>
                     <dl className="iz-included">
                         {INCLUDED.map((f) => (
                             <div key={f.title}>

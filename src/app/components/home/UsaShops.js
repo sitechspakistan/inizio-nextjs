@@ -19,9 +19,12 @@ export default function UsaShops() {
     <section className="iz-root iz-usa">
       <div className="iz-container iz-section iz-usa__inner">
         <div className="iz-usa__copy">
-          <h2 className="iz-h2 iz-reveal">Professional embroidery digitizing for USA shops and brands</h2>
+          <div className="iz-section-head iz-reveal">
+            <span className="iz-eyebrow">Since 2015</span>
+            <h2 className="iz-h2">Professional embroidery digitizing for USA shops and brands</h2>
+          </div>
           <p className="iz-usa__lead iz-reveal">
-            Your stitch file decides how the finished garment looks. Since 2015, we’ve digitized logos, mascots and detailed
+            Your stitch file decides how the finished garment looks. We digitize logos, mascots and detailed
             illustrations for caps, polos, uniforms and jackets.
           </p>
           <ul className="iz-usa__results">
@@ -38,7 +41,7 @@ export default function UsaShops() {
           </p>
           <div className="iz-usa__actions iz-reveal">
             <a href="#quote" className="iz-btn iz-btn--teal">Get a free quote</a>
-            <Link href="/portfolio" className="iz-btn iz-usa__ghost">See our work</Link>
+            <Link href="/portfolio" className="iz-btn iz-btn--ghost">See our work</Link>
           </div>
         </div>
 

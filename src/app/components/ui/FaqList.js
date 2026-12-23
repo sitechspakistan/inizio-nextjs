@@ -1,23 +1,19 @@
 "use client";
 
 import { useState } from "react";
+import FaqHelp from "./FaqHelp";
 
 /** FAQ section in the home-page style. items: [{ q, a }] */
-export default function FaqList({ eyebrow = "FAQs", title = "Frequently asked questions", intro, items }) {
+export default function FaqList({ eyebrow = "FAQs", title = "Frequently asked questions", intro, items, id }) {
   const [open, setOpen] = useState(0);
 
   return (
-    <section className="iz-root iz-faq">
+    <section id={id} className="iz-root iz-faq">
       <div className="iz-container iz-section iz-faq__inner">
-        <div className="iz-faq__seo iz-reveal">
+        <div className="iz-section-head iz-reveal">
           <span className="iz-eyebrow">{eyebrow}</span>
-          <h2>{title}</h2>
+          <h2 className="iz-h2">{title}</h2>
           {intro ? <p>{intro}</p> : null}
-          <p>
-            Still have a question? Email{" "}
-            <a className="iz-link" href="mailto:orders@iniziosolutions.com">orders@iniziosolutions.com</a> or call{" "}
-            <a className="iz-link" href="tel:+13027791338">+1 (302) 779-1338</a>.
-          </p>
         </div>
 
         <div className="iz-faq__list">
@@ -42,6 +38,8 @@ export default function FaqList({ eyebrow = "FAQs", title = "Frequently asked qu
             );
           })}
         </div>
+
+        <FaqHelp />
       </div>
     </section>
   );

@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { REVIEWS, TRUSTPILOT, initials } from "./reviewsData";
 import BehanceBadge from "../ui/BehanceBadge";
+import Cta from "../Cta";
 
 function Stars() {
   return (
@@ -65,7 +66,7 @@ const PORTFOLIO = [
 
 export function HomePortfolio() {
   return (
-    <section id="portfolio" className="iz-root iz-container iz-section iz-portfolio" style={{ paddingTop: 0 }}>
+    <section id="portfolio" className="iz-root iz-container iz-section iz-portfolio">
       <div className="iz-portfolio__head">
         <div className="iz-section-head iz-reveal">
           <span className="iz-eyebrow">Portfolio</span>
@@ -97,7 +98,10 @@ export function Reviews() {
     <section id="reviews" className="iz-root iz-reviews">
       <div className="iz-container iz-section iz-reviews__inner">
         <div className="iz-reviews__head iz-reveal">
-          <h2 className="iz-h2">Don&apos;t take our word for it. Take theirs.</h2>
+          <div className="iz-section-head">
+            <span className="iz-eyebrow">Reviews</span>
+            <h2 className="iz-h2">Don&apos;t take our word for it. Take theirs.</h2>
+          </div>
           <a className="iz-reviews__score" href={TRUSTPILOT.url} target="_blank" rel="noopener noreferrer">
             <strong>{TRUSTPILOT.score}</strong>
             <span>
@@ -175,6 +179,8 @@ export function Pricing() {
       </div>
       <p className="iz-pricing__foot">
         Need it faster or have a bigger job? <Link href="/pricing" className="iz-link">See full pricing →</Link>
+        <br />
+        Order designs every month? Save with a subscription. <Link href="/subscription" className="iz-link">See subscription plans →</Link>
       </p>
     </section>
   );
@@ -183,14 +189,9 @@ export function Pricing() {
 /* ----------------------------------------------------------------------- */
 export function CtaBand() {
   return (
-    <section className="iz-root iz-cta">
-      <div className="iz-cta__box iz-reveal">
-        <div>
-          <h2>Upload a logo. Stitch it out today.</h2>
-          <p>4–5 hour delivery. Your first order is free.</p>
-        </div>
-        <a href="#quote" className="iz-btn iz-btn--ink">Upload your design →</a>
-      </div>
-    </section>
+    <Cta
+      title="Upload a logo. Stitch it out today."
+      body="Drop in any logo, even a phone photo. We’ll turn it into a file your machine can run."
+    />
   );
 }

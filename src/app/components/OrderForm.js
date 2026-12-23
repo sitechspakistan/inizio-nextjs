@@ -1,36 +1,37 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { peekPendingLogo, takePendingLogo, validateLogo } from "./ui/pendingLogo";
 
 // Same fields and endpoint as before: multipart POST to /api/order → /thank-you.
 // Name / email / phone / type are pre-filled from the quick quote forms (?name=…&type=…).
 const ORDER_TYPES = ["Digitizing", "Vector Art", "Custom Patches"];
 const CARE_OF = ["Muhammad", "Sam Miller", "James baldwin", "Stuart Fountain", "Sam Marcus", "Aiden gray", "John Reed", "Henry Clark"];
-const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
-const MAX_FILE_SIZE = 5 * 1024 * 1024; // keep in sync with /api/order
 
 export default function OrderForm() {
   const searchParams = useSearchParams();
   const typeParam = searchParams.get("type");
   const [orderType, setOrderType] = useState(ORDER_TYPES.includes(typeParam) ? typeParam : ORDER_TYPES[0]);
-  const [fileName, setFileName] = useState("");
+  const [fileName, setFileName] = useState(() => peekPendingLogo()?.name || "");
   const [dragOver, setDragOver] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const fileRef = useRef(null);
 
-  function validateFile(file) {
-    if (!file) return "Please upload your design.";
-    if (!ALLOWED_TYPES.includes(file.type)) return "Please upload a JPG, PNG, WEBP or PDF file.";
-    if (file.size > MAX_FILE_SIZE) return "File is too large. Max size is 5 MB.";
-    return "";
-  }
+  // Attach a logo dropped in the "Upload a logo" banner on another page.
+  useEffect(() => {
+    const file = takePendingLogo();
+    if (!file || !fileRef.current) return;
+    const transfer = new DataTransfer();
+    transfer.items.add(file);
+    fileRef.current.files = transfer.files;
+  }, []);
 
   function onFileChange(e) {
     const file = e.target.files?.[0];
     setFileName(file ? file.name : "");
-    setError(file ? validateFile(file) : "");
+    setError(file ? validateLogo(file) : "");
   }
 
   function onDrop(e) {
@@ -40,11 +41,11 @@ export default function OrderForm() {
     if (!files?.length || !fileRef.current) return;
     fileRef.current.files = files;
     setFileName(files[0].name);
-    setError(validateFile(files[0]));
+    setError(validateLogo(files[0]));
   }
 
   function onSubmit(e) {
-    const msg = validateFile(fileRef.current?.files?.[0]);
+    const msg = validateLogo(fileRef.current?.files?.[0]);
     if (msg) {
       e.preventDefault();
       setError(msg);

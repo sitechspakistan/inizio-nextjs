@@ -11,6 +11,7 @@ export default function PlanCards() {
   return (
     <section id="plans" className="iz-root iz-container iz-section iz-pricing">
       <div className="iz-section-head iz-reveal">
+        <span className="iz-eyebrow">Plans</span>
         <h2 className="iz-h2">Choose your plan</h2>
         <p>
           {money(perDesign(PLANS[0], billing))} per design on the smaller plans, down to {money(perDesign(best, billing))} when you order 100 a month.

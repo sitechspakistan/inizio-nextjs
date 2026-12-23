@@ -133,7 +133,7 @@
 }
 
 .iz-split__copy h2 {
-  font-size: clamp(28px, 3.2vw, 42px);
+  font-size: var(--iz-h2);
   line-height: 1.1;
   letter-spacing: -0.03em;
 }
@@ -220,8 +220,8 @@
 }
 
 .iz-two-col h2 {
-  font-size: clamp(26px, 2.8vw, 36px);
-  line-height: 1.12;
+  font-size: var(--iz-h2);
+  line-height: 1.1;
   letter-spacing: -0.03em;
 }
 
@@ -246,15 +246,15 @@
 .iz-svc-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-  gap: 18px;
+  gap: 16px;
 }
 
 .iz-svc {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding: 28px;
-  border-radius: 20px;
+  padding: var(--iz-card-pad);
+  border-radius: var(--iz-card-radius);
   border: 1px solid var(--iz-line);
   background: #fff;
   text-decoration: none;
@@ -263,7 +263,7 @@
 }
 
 .iz-svc:hover {
-  transform: translateY(-4px);
+  transform: translateY(-3px);
   border-color: #A9E9EC;
   box-shadow: 0 24px 50px -30px rgba(11, 18, 32, 0.45);
 }
@@ -998,8 +998,8 @@
 }
 
 .iz-statsband > div {
-  padding: 28px;
-  border-radius: 18px;
+  padding: var(--iz-card-pad);
+  border-radius: var(--iz-card-radius);
   background: var(--iz-ink);
   color: #C9D3E0;
   display: flex;
@@ -1105,7 +1105,6 @@
    Sticky left-hand columns (stay in view while the right side scrolls)
    ========================================================================== */
 @media (min-width: 901px) {
-  .iz-faq__seo,
   .iz-contact__info,
   .iz-compare__copy,
   .iz-split__copy,
@@ -1115,7 +1114,6 @@
     align-self: flex-start;
   }
 
-  .iz-faq__inner,
   .iz-contact,
   .iz-split {
     align-items: flex-start;
@@ -1136,24 +1134,10 @@
   padding-top: 0;
 }
 
-/* CTA band directly after a white section */
-.iz-root.iz-section + .iz-cta {
+/* CTA banner next to a white section: one gap, not two */
+.iz-root.iz-section + .iz-cta,
+.iz-cta + .iz-root.iz-section {
   padding-top: 0;
-}
-
-.iz-faq__seo > .iz-eyebrow + h2 {
-  margin-top: -4px !important;
-}
-
-@media (max-width: 560px) {
-  .iz-section {
-    padding-top: 64px;
-    padding-bottom: 64px;
-  }
-
-  .iz-cta {
-    padding: 48px 16px;
-  }
 }
 
 /* ---------- "Best embroidery digitizers" block -------------------------- */
@@ -1187,8 +1171,8 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 24px;
-  border-radius: 18px;
+  padding: var(--iz-card-pad);
+  border-radius: var(--iz-card-radius);
   background: #fff;
   border: 1px solid var(--iz-line);
   font-size: 15px;

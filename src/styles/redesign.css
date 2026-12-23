@@ -19,6 +19,11 @@
   --iz-text: #3B4556;
   --iz-muted: #4B5565;
   --iz-tp: #00B67A;
+  /* shared rhythm: use these in every section */
+  --iz-h2: clamp(30px, 3.3vw, 42px);
+  --iz-head-gap: 40px; /* section heading to content */
+  --iz-card-radius: 20px;
+  --iz-card-pad: 28px;
   --iz-display: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
   --iz-body: var(--font-inter), Inter, system-ui, sans-serif;
 }
@@ -113,8 +118,8 @@ html {
 }
 
 .iz-h2 {
-  font-size: clamp(32px, 3.6vw, 46px);
-  line-height: 1.06 !important;
+  font-size: var(--iz-h2);
+  line-height: 1.1 !important;
   letter-spacing: -0.03em;
 }
 
@@ -168,6 +173,17 @@ html {
 .iz-btn--outline:hover {
   background: var(--iz-ink);
   color: #fff !important;
+}
+
+/* Outline button for dark backgrounds */
+.iz-btn--ghost {
+  border: 1.5px solid #fff;
+  color: #fff !important;
+}
+
+.iz-btn--ghost:hover {
+  background: #fff;
+  color: var(--iz-ink) !important;
 }
 
 /* Trustpilot stars ----------------------------------------------------- */
@@ -954,14 +970,20 @@ html {
 .iz-story__inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
-  gap: 56px;
-  align-items: center;
+  gap: var(--iz-head-gap) 32px;
+  align-items: stretch;
 }
 
-.iz-story__copy {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
+.iz-story__inner > .iz-section-head {
+  grid-column: 1 / -1;
+  max-width: none;
+}
+
+/* Heading stays on one line; phones are too narrow for it, so it wraps there */
+@media (min-width: 700px) {
+  .iz-story h2 {
+    white-space: nowrap;
+  }
 }
 
 .iz-story .iz-eyebrow {
@@ -969,9 +991,6 @@ html {
 }
 
 .iz-story h2 {
-  font-size: clamp(30px, 3.4vw, 44px);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
   color: #fff;
 }
 
@@ -982,6 +1001,7 @@ html {
 }
 
 .iz-step {
+  flex: 1 1 auto;
   display: flex;
   align-items: center;
   gap: 18px;
@@ -1031,8 +1051,12 @@ html {
 .iz-story__visual img {
   width: 100%;
   height: auto;
+  flex: 1 1 auto; /* photo card + formats end level with the last step */
+  min-height: 0;
+  object-fit: contain;
   display: block;
-  border-radius: 20px;
+  padding: 12px;
+  border-radius: var(--iz-card-radius);
   background: #fff;
 }
 
@@ -1069,8 +1093,42 @@ html {
 .iz-services {
   display: flex;
   flex-direction: column;
-  gap: 36px;
+  gap: var(--iz-head-gap);
   scroll-margin-top: 70px;
+}
+
+/* Heading on the left, filters on the right */
+.iz-services__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+}
+
+.iz-services__head .iz-section-head {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 620px;
+}
+
+@media (min-width: 1025px) {
+  .iz-services__head .iz-tabs {
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    align-self: flex-end;
+  }
+}
+
+@media (max-width: 1024px) {
+  .iz-services__head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .iz-services__head .iz-section-head {
+    flex: none;
+  }
 }
 
 .iz-tabs {
@@ -1262,8 +1320,8 @@ html {
 }
 
 .iz-compare__copy h2 {
-  font-size: clamp(30px, 3.2vw, 42px);
-  line-height: 1.08;
+  font-size: var(--iz-h2);
+  line-height: 1.1;
   letter-spacing: -0.03em;
 }
 
@@ -1380,7 +1438,7 @@ html {
 .iz-why {
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: var(--iz-head-gap);
 }
 
 .iz-why__grid {
@@ -1390,18 +1448,19 @@ html {
 }
 
 .iz-why__card {
-  padding: 28px;
-  border-radius: 18px;
-  border: 1px solid var(--iz-line);
+  padding: var(--iz-card-pad);
+  border-radius: var(--iz-card-radius);
+  border: 2px solid var(--iz-teal);
   display: flex;
   flex-direction: column;
   gap: 10px;
-  transition: border-color 0.2s, transform 0.2s;
+  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
 }
 
 .iz-why__card:hover {
-  border-color: #A9E9EC;
-  transform: translateY(-2px);
+  border-color: var(--iz-teal-dark);
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px -24px rgba(11, 18, 32, 0.45);
 }
 
 .iz-why__card > span {
@@ -1429,7 +1488,7 @@ html {
 .iz-portfolio {
   display: flex;
   flex-direction: column;
-  gap: 36px;
+  gap: var(--iz-head-gap);
   scroll-margin-top: 70px;
 }
 
@@ -1495,7 +1554,7 @@ html {
 .iz-reviews__inner {
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: var(--iz-head-gap);
 }
 
 .iz-reviews__head {
@@ -1504,6 +1563,11 @@ html {
   justify-content: space-between;
   align-items: flex-end;
   gap: 24px;
+}
+
+.iz-reviews .iz-eyebrow,
+.iz-usa .iz-eyebrow {
+  color: var(--iz-cyan);
 }
 
 .iz-reviews__head h2 {
@@ -1549,8 +1613,8 @@ html {
 
 .iz-review {
   margin: 0;
-  padding: 26px;
-  border-radius: 18px;
+  padding: var(--iz-card-pad);
+  border-radius: var(--iz-card-radius);
   background: var(--iz-ink-2);
   border: 1px solid var(--iz-ink-line);
   display: flex;
@@ -1627,7 +1691,7 @@ html {
 .iz-pricing {
   display: flex;
   flex-direction: column;
-  gap: 36px;
+  gap: var(--iz-head-gap);
   scroll-margin-top: 70px;
 }
 
@@ -1638,8 +1702,8 @@ html {
 }
 
 .iz-price {
-  padding: 32px;
-  border-radius: 20px;
+  padding: var(--iz-card-pad);
+  border-radius: var(--iz-card-radius);
   border: 1px solid var(--iz-line);
   display: flex;
   flex-direction: column;
@@ -1702,6 +1766,7 @@ html {
 
 .iz-pricing__foot {
   font-size: 15px;
+  line-height: 1.9 !important;
   color: var(--iz-text);
 }
 
@@ -1716,7 +1781,7 @@ html {
 .iz-usa__inner {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 64px;
+  gap: 56px;
   align-items: center;
 }
 
@@ -1768,16 +1833,6 @@ html {
   gap: 12px;
 }
 
-.iz-usa__ghost {
-  border: 1.5px solid #fff;
-  color: #fff !important;
-}
-
-.iz-usa__ghost:hover {
-  background: #fff;
-  color: var(--iz-ink) !important;
-}
-
 .iz-usa__work {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1789,7 +1844,7 @@ html {
   aspect-ratio: 1;
   object-fit: contain;
   padding: 10px;
-  border-radius: 18px;
+  border-radius: 16px;
   background: #C0C0C0;
 }
 
@@ -1815,40 +1870,120 @@ html {
   border-top: 1px solid var(--iz-line);
 }
 
+/* Heading on top; contact card and questions below, always the same height */
 .iz-faq__inner {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 56px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 24px;
+  align-items: stretch;
+  padding-top: 64px;
+  padding-bottom: 64px;
 }
 
-.iz-faq__seo {
-  flex: 1 1 400px;
-  min-width: 0;
+.iz-faq__inner > .iz-section-head {
+  grid-column: 1 / -1;
+}
+
+.iz-faq__inner > .iz-faqhelp {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.iz-faq__inner > .iz-faq__list {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+@media (max-width: 960px) {
+  .iz-faq__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .iz-faq__inner > .iz-faqhelp,
+  .iz-faq__inner > .iz-faq__list {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+/* Photo + contact card beside the questions */
+.iz-faqhelp {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  font-size: 16px;
-  line-height: 1.75;
-  color: var(--iz-text);
+  border-radius: var(--iz-card-radius);
+  overflow: hidden;
+  background: var(--iz-ink);
+  color: #C9D3E0;
 }
 
-.iz-faq__seo h2 {
-  margin-bottom: 6px;
-  font-size: clamp(28px, 3vw, 38px);
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  color: var(--iz-ink);
+/* The photo takes up whatever height the questions leave */
+.iz-faqhelp__photo {
+  position: relative;
+  flex: 1 0 auto;
+  min-height: 220px;
 }
 
-.iz-faq__list {
-  flex: 1 1 520px;
-  min-width: 0;
+.iz-faqhelp img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.iz-faqhelp__body {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  padding: 22px 24px;
+}
+
+.iz-faqhelp__body p,
+.iz-faqhelp__mail {
+  font-size: 17px;
+}
+
+.iz-faqhelp h3 {
+  font-size: 26px;
+  line-height: 1.25;
+  color: #fff;
+}
+
+.iz-faqhelp__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.iz-faqhelp__actions .iz-btn {
+  flex: 1 1 180px;
+}
+
+.iz-faqhelp__mail {
+  align-self: flex-start;
+  color: var(--iz-cyan) !important;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.iz-faqhelp__mail:hover {
+  text-decoration: underline;
+}
+
+.iz-faq__list {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .iz-faq__item {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   border-radius: 14px;
   background: #fff;
   border: 1px solid var(--iz-line);
@@ -1857,7 +1992,7 @@ html {
 .iz-faq__q {
   width: 100%;
   min-height: 60px;
-  padding: 16px 20px;
+  padding: 14px 22px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -1865,7 +2000,8 @@ html {
   background: none !important;
   border: 0;
   text-align: left;
-  font-size: 16px;
+  font-size: 18px;
+  line-height: 1.4;
   font-weight: 700;
   color: var(--iz-ink) !important;
   cursor: pointer;
@@ -1883,62 +2019,229 @@ html {
 }
 
 .iz-faq__a {
-  padding: 0 20px 20px;
-  font-size: 15px !important;
-  line-height: 1.7 !important;
+  padding: 0 22px 18px;
+  font-size: 16px !important;
+  line-height: 1.6 !important;
   color: var(--iz-text) !important;
 }
 
+@media (max-width: 560px) {
+  .iz-faq__q {
+    font-size: 17px;
+  }
+
+  .iz-faqhelp h3 {
+    font-size: 24px;
+  }
+}
+
 /* ==========================================================================
-   HOME — CTA BAND
+   CTA BANNER (home and inner pages)
    ========================================================================== */
 .iz-cta {
-  padding: 72px 24px;
+  padding: 88px 24px;
 }
 
 .iz-cta__box {
-  max-width: 1240px;
+  max-width: 1192px; /* same width as the content inside .iz-container */
   margin: 0 auto;
-  border-radius: 28px;
+  border-radius: 24px;
   background: var(--iz-teal);
-  padding: 64px 48px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  padding: 56px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 56px;
   align-items: center;
-  gap: 28px;
 }
 
-.iz-cta__box > div {
-  max-width: 640px;
+.iz-cta__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.iz-cta h2 {
+  font-size: clamp(34px, 4vw, 52px);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  color: var(--iz-ink);
+}
+
+.iz-cta__copy > p {
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--iz-ink);
+}
+
+.iz-cta__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  padding-top: 20px;
+  border-top: 2px solid var(--iz-ink);
+}
+
+.iz-cta__facts li {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--iz-ink);
+}
+
+.iz-cta__facts strong {
+  display: block;
+  font-family: var(--iz-display);
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+/* Finished work, laid out like loose swatches */
+.iz-cta__samples {
+  display: flex;
+  padding: 8px 0 4px 6px;
+}
+
+.iz-cta__samples img {
+  width: 116px;
+  height: 116px;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 4px solid #fff;
+  box-shadow: 0 14px 28px -14px rgba(11, 18, 32, 0.6);
+  transform: rotate(-5deg);
+  transition: transform 0.25s;
+}
+
+.iz-cta__samples img + img {
+  margin-left: -14px;
+  transform: rotate(3deg);
+}
+
+.iz-cta__samples img:last-child {
+  transform: rotate(-2deg);
+}
+
+.iz-cta__samples img:hover {
+  position: relative;
+  z-index: 1;
+  transform: rotate(0) scale(1.08);
+}
+
+/* Drop zone that looks like a patch with a stitched edge */
+.iz-logodrop {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-.iz-cta h2 {
-  font-size: clamp(32px, 4vw, 52px);
-  line-height: 1.02;
-  letter-spacing: -0.035em;
+.iz-logodrop__zone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 360px;
+  margin: 0;
+  padding: 36px 28px;
+  border-radius: 24px;
+  background: #fff;
   color: var(--iz-ink);
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 30px 60px -32px rgba(11, 18, 32, 0.6);
+  transition: transform 0.25s, background-color 0.25s;
 }
 
-.iz-cta p {
-  font-size: 18px;
-  color: var(--iz-ink);
+.iz-logodrop__zone:hover,
+.iz-logodrop__zone.is-over {
+  transform: translateY(-4px);
 }
 
-.iz-cta .iz-btn {
-  min-height: 58px;
-  padding: 0 30px;
-  border-radius: 14px;
-  font-size: 17px;
+.iz-logodrop__zone.is-over {
+  background: var(--iz-mint);
+}
+
+.iz-logodrop__zone:focus-within {
+  outline: 3px solid var(--iz-ink);
+  outline-offset: 4px;
+}
+
+.iz-logodrop__stitch {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: calc(100% - 28px);
+  height: calc(100% - 28px);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.iz-logodrop__stitch rect {
+  fill: none;
+  stroke: var(--iz-teal-2);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 12 9;
+}
+
+.iz-logodrop__zone:hover .iz-logodrop__stitch rect,
+.iz-logodrop__zone.is-over .iz-logodrop__stitch rect {
+  animation: iz-sew 0.9s linear infinite;
+}
+
+@keyframes iz-sew {
+  to { stroke-dashoffset: -21; }
+}
+
+.iz-logodrop__icon {
+  color: var(--iz-teal-dark);
+}
+
+.iz-logodrop__zone strong {
+  font-family: var(--iz-display);
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.iz-logodrop__zone small {
+  font-size: 14px;
+  color: var(--iz-muted);
+}
+
+.iz-logodrop__zone input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+@media (max-width: 960px) {
+  .iz-cta__box {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    padding: 40px;
+  }
+
+  .iz-logodrop__zone {
+    min-height: 300px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iz-logodrop__zone:hover .iz-logodrop__stitch rect,
+  .iz-logodrop__zone.is-over .iz-logodrop__stitch rect {
+    animation: none;
+  }
+
+  .iz-logodrop__zone:hover {
+    transform: none;
+  }
 }
 
 @media (max-width: 560px) {
   .iz-section {
-    padding-top: 72px;
-    padding-bottom: 72px;
+    padding-top: 64px;
+    padding-bottom: 64px;
   }
 
   .iz-cta {
@@ -1946,7 +2249,20 @@ html {
   }
 
   .iz-cta__box {
-    padding: 40px 24px;
+    padding: 32px 20px 20px;
+  }
+
+  .iz-cta__facts {
+    gap: 12px;
+  }
+
+  .iz-cta__facts strong {
+    font-size: 19px;
+  }
+
+  .iz-cta__samples img {
+    width: 96px;
+    height: 96px;
   }
 
   .iz-checks {
@@ -2149,8 +2465,7 @@ html {
     gap: 24px;
   }
 
-  .iz-compare__inner,
-  .iz-faq__inner {
+  .iz-compare__inner {
     gap: 32px;
   }
 
@@ -2169,8 +2484,7 @@ html {
   }
 
   .iz-portfolio__head .iz-btn,
-  .iz-reviews__more,
-  .iz-cta .iz-btn {
+  .iz-reviews__more {
     width: 100%;
   }
 

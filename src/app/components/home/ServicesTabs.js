@@ -59,28 +59,30 @@ export default function ServicesTabs() {
 
   return (
     <section id="services" className="iz-root iz-container iz-section iz-services">
-      <div className="iz-section-head iz-reveal">
-        <span className="iz-eyebrow">Services</span>
-        <h2 className="iz-h2">One partner for stitch files, vector art and patches.</h2>
-      </div>
+      <div className="iz-services__head">
+        <div className="iz-section-head iz-reveal">
+          <span className="iz-eyebrow">Services</span>
+          <h2 className="iz-h2">One partner for stitch files, vector art and patches.</h2>
+        </div>
 
-      <div role="tablist" aria-label="Services" className="iz-tabs iz-reveal" style={{ "--d": 1 }} onKeyDown={onKeyDown}>
-        {SERVICES.map((s, i) => (
-          <button
-            key={s.tab}
-            ref={(el) => (tabRefs.current[i] = el)}
-            type="button"
-            role="tab"
-            id={`svc-tab-${i}`}
-            aria-selected={active === i}
-            aria-controls={`svc-panel-${i}`}
-            tabIndex={active === i ? 0 : -1}
-            className="iz-tab"
-            onClick={() => setActive(i)}
-          >
-            {s.tab}
-          </button>
-        ))}
+        <div role="tablist" aria-label="Services" className="iz-tabs iz-reveal" style={{ "--d": 1 }} onKeyDown={onKeyDown}>
+          {SERVICES.map((s, i) => (
+            <button
+              key={s.tab}
+              ref={(el) => (tabRefs.current[i] = el)}
+              type="button"
+              role="tab"
+              id={`svc-tab-${i}`}
+              aria-selected={active === i}
+              aria-controls={`svc-panel-${i}`}
+              tabIndex={active === i ? 0 : -1}
+              className="iz-tab"
+              onClick={() => setActive(i)}
+            >
+              {s.tab}
+            </button>
+          ))}
+        </div>
       </div>
 
       {SERVICES.map((s, i) => (

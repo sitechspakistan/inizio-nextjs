@@ -10,16 +10,73 @@ const SAMPLE = {
   name: "BOLD, Black Outreach Leadership Development",
 };
 
+// Demo sweep: [progress 0–1, slider position %]
+const DEMO_PATH = [[0, 50], [0.28, 90], [0.74, 10], [1, 50]];
+const DEMO_TIME = 4600;
+const DEMO_DELAY = 500;
+
+function demoPosition(t) {
+  const i = Math.max(1, DEMO_PATH.findIndex(([at]) => t <= at));
+  const [t0, from] = DEMO_PATH[i - 1];
+  const [t1, to] = DEMO_PATH[i];
+  const p = (t - t0) / (t1 - t0);
+  return from + (to - from) * (p * p * (3 - 2 * p)); // ease in and out
+}
+
 export default function AutoVsManual() {
   const boxRef = useRef(null);
   const canvasRef = useRef(null);
   const splitRef = useRef(50);
   const draggingRef = useRef(false);
+  const touchedRef = useRef(false); // true once the visitor has moved the slider
+  const readyRef = useRef(false); // true once the photo has loaded
+  const demoRef = useRef(0); // requestAnimationFrame id of the running demo
   const [split, setSplit] = useState(50);
 
+  // Move the slider by hand: stops the demo for good.
+  function moveTo(value) {
+    touchedRef.current = true;
+    cancelAnimationFrame(demoRef.current);
+    splitRef.current = value;
+    setSplit(value);
+  }
+
+  // Demo: each time the slider scrolls into view it sweeps right, left and back
+  // to the middle, until the visitor takes over.
   useEffect(() => {
-    splitRef.current = split;
-  }, [split]);
+    const box = boxRef.current;
+    if (!box || !("IntersectionObserver" in window)) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        cancelAnimationFrame(demoRef.current);
+        if (touchedRef.current) return;
+        splitRef.current = 50;
+        if (!entry.isIntersecting) return;
+
+        let start = 0;
+        const frame = (now) => {
+          if (!readyRef.current) {
+            demoRef.current = requestAnimationFrame(frame);
+            return;
+          }
+          if (!start) start = now;
+          const t = Math.min(1, Math.max(0, now - start - DEMO_DELAY) / DEMO_TIME);
+          splitRef.current = demoPosition(t);
+          if (t < 1) demoRef.current = requestAnimationFrame(frame);
+        };
+        demoRef.current = requestAnimationFrame(frame);
+      },
+      { threshold: 0.6 }
+    );
+    io.observe(box);
+
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(demoRef.current);
+    };
+  }, []);
 
   // Draw loop: only redraws when the split changes or the canvas resizes.
   useEffect(() => {
@@ -35,6 +92,7 @@ export default function AutoVsManual() {
     loader.onload = () => {
       img = loader;
       bg = sampleBackground(loader);
+      readyRef.current = true;
       cache.st = null; // force a rebuild with the photo
     };
     loader.src = SAMPLE.src;
@@ -98,12 +156,12 @@ export default function AutoVsManual() {
   function onPointerDown(e) {
     draggingRef.current = true;
     e.currentTarget.setPointerCapture(e.pointerId);
-    setSplit(splitFromPointer(e));
+    moveTo(splitFromPointer(e));
   }
 
   function onPointerMove(e) {
     if (!draggingRef.current) return;
-    setSplit(splitFromPointer(e));
+    moveTo(splitFromPointer(e));
   }
 
   function onPointerUp(e) {
@@ -120,7 +178,7 @@ export default function AutoVsManual() {
     else if (e.key === "End") next = 100;
     if (next === null) return;
     e.preventDefault();
-    setSplit(clamp(next, 0, 100));
+    moveTo(clamp(next, 0, 100));
   }
 
   return (
