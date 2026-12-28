@@ -531,6 +531,12 @@ html {
   background: #0A66C2;
 }
 
+/* black like the X logo; the border keeps it visible on the dark footer */
+.iz-footer__social a.is-x {
+  background: #000;
+  border: 1px solid #4A5870;
+}
+
 .iz-footer__social a:hover {
   filter: brightness(1.15);
 }
