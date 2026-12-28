@@ -1,11 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { usePlan } from "./PlanContext";
 import BillingSwitch from "./BillingSwitch";
-import { CUSTOM_PLAN, PLANS, SINGLE_PRICE, checkoutHref, money, monthlyRate, perDesign, saving, yearlyTotal } from "./plans";
+import SizeNote from "./SizeNote";
+import { DESIGN_SIZE, PLANS, SINGLE_PRICE, checkoutHref, money, monthlyRate, perDesign, saving, yearlyTotal } from "./plans";
 
 export default function PlanCards() {
-  const { setPlan, billing } = usePlan();
+  const { billing } = usePlan();
   const best = PLANS[PLANS.length - 1];
 
   return (
@@ -25,6 +27,7 @@ export default function PlanCards() {
           <div key={p.designs} className={`iz-price iz-plan iz-reveal${p === best ? " iz-price--featured" : ""}`} style={{ "--d": i }}>
             <h3 className="iz-plan__name">
               <strong>{p.designs}</strong> designs
+              <small>each {DESIGN_SIZE}</small>
             </h3>
             <div className="iz-plan__price">
               <span className="iz-price__amount">
@@ -38,21 +41,22 @@ export default function PlanCards() {
               Save {money(saving(p, billing))} a month*
               {p === best ? <b>Lowest price per design</b> : null}
             </span>
-            <a
+            <Link
               href={checkoutHref(p, billing)}
               className={`iz-btn ${p === best ? "iz-btn--teal" : "iz-btn--outline"}`}
-              aria-label={`Choose ${p.designs} designs for ${billing === "yearly" ? `${money(yearlyTotal(p))} a year` : `${money(p.price)} a month`}`}
-              onClick={() => setPlan(String(p.designs))}
+              aria-label={`Subscribe to ${p.designs} designs for ${billing === "yearly" ? `${money(yearlyTotal(p))} a year` : `${money(p.price)} a month`}`}
             >
-              Choose plan
-            </a>
+              Subscribe
+            </Link>
           </div>
         ))}
       </div>
 
+      <SizeNote />
+
       <p className="iz-pricing__foot iz-reveal">
         Need more than 100 designs a month?{" "}
-        <a href="#subscribe" className="iz-link" onClick={() => setPlan(CUSTOM_PLAN)}>Ask for a custom plan</a>
+        <a href="#subscribe" className="iz-link">Ask for a custom plan</a>
         <br />
         <small>* Compared with our ${SINGLE_PRICE} single-order price for left chest and cap designs. Prices in USD.</small>
       </p>

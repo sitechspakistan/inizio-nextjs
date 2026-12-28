@@ -1,16 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { usePlan } from "./PlanContext";
-import BillingSwitch from "./BillingSwitch";
-import { CUSTOM_PLAN, PLANS, planLabel } from "./plans";
 
-// Posts to /api/subscription, which emails the request to the team. Used for custom volumes,
-// and for any plan that has no Stripe link in plans.js yet.
+// Posts to /api/subscription, which emails the request to the team.
+// The standard plans don't use this form: they are bought at /subscription/checkout.
 export default function SubscribeForm() {
-  const { plan, setPlan, billing } = usePlan();
   const [status, setStatus] = useState("idle"); // idle | sending | sent | error
-  const [formKey, setFormKey] = useState(0); // remounts the form to clear it without touching the chosen plan
 
   async function onSubmit(e) {
     e.preventDefault();
@@ -19,7 +14,7 @@ export default function SubscribeForm() {
     try {
       const res = await fetch("/api/subscription", { method: "POST", body: new FormData(form) });
       if (!res.ok) throw new Error("Request failed");
-      setFormKey((k) => k + 1);
+      form.reset();
       setStatus("sent");
     } catch {
       setStatus("error");
@@ -30,30 +25,17 @@ export default function SubscribeForm() {
     <section id="subscribe" className="iz-root iz-soft iz-subscribe">
       <div className="iz-container iz-section iz-contact">
         <div className="iz-contact__info iz-reveal">
-          <span className="iz-eyebrow">Get started</span>
-          <h2 className="iz-h2">Start your plan</h2>
-          <p>Subscribe online in a few minutes and start ordering from your own client area. Need a custom volume or have a question first? Send us the form.</p>
+          <span className="iz-eyebrow">Custom plan</span>
+          <h2 className="iz-h2">Need more, or bigger designs?</h2>
+          <p>For more than 100 designs a month or regular jacket backs, we’ll put together a plan and a price for you.</p>
           <ol className="iz-steps-light">
-            <li><span><strong>Choose your plan</strong>Pick your designs per month, billed monthly or yearly.</span></li>
-            <li><span><strong>Complete the checkout</strong>Pay safely through our secure checkout.</span></li>
-            <li><span><strong>Order from your client area</strong>You’re taken there after checkout. Place your orders and receive all your files in one place.</span></li>
+            <li><span><strong>Tell us what you need</strong>How many designs a month, and what sizes.</span></li>
+            <li><span><strong>Get your price</strong>We reply by email with a custom plan.</span></li>
+            <li><span><strong>Order from your client area</strong>Place your orders and receive all your files in one place.</span></li>
           </ol>
         </div>
 
-        <form key={formKey} className="iz-quote" onSubmit={onSubmit} aria-label="Request a monthly plan">
-          <label className="iz-field">
-            Plan
-            <span className="iz-select">
-              <select name="plan" value={plan} onChange={(e) => setPlan(e.target.value)} required>
-                {PLANS.map((p) => (
-                  <option key={p.designs} value={String(p.designs)}>{planLabel(String(p.designs), billing)}</option>
-                ))}
-                <option value={CUSTOM_PLAN}>{planLabel(CUSTOM_PLAN)}</option>
-              </select>
-            </span>
-          </label>
-          <input type="hidden" name="billing" value={billing} />
-          <BillingSwitch />
+        <form className="iz-quote" onSubmit={onSubmit} aria-label="Request a custom plan">
           <div className="iz-fields">
             <label className="iz-field">
               Name
@@ -73,8 +55,8 @@ export default function SubscribeForm() {
             </label>
           </div>
           <label className="iz-field">
-            What do you usually order? (optional)
-            <textarea name="message" rows="4" maxLength={3000} placeholder="Left chest logos, caps, jacket backs, vector art, file formats…" />
+            What do you need?
+            <textarea name="message" rows="4" maxLength={3000} placeholder="Designs per month, sizes, jacket backs, vector art, file formats…" required />
           </label>
           <button type="submit" className="iz-quote__submit" disabled={status === "sending"}>
             {status === "sending" ? "Sending…" : "Send request"}

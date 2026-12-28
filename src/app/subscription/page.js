@@ -6,7 +6,7 @@ import { PlanProvider } from "../components/subscription/PlanContext";
 import PlanPicker from "../components/subscription/PlanPicker";
 import PlanCards from "../components/subscription/PlanCards";
 import SubscribeForm from "../components/subscription/SubscribeForm";
-import { PLANS, SUBSCRIPTION_FAQS, yearlyTotal } from "../components/subscription/plans";
+import { PLANS, SUBSCRIPTION_FAQS, YEARLY_ENABLED, yearlyTotal } from "../components/subscription/plans";
 
 const URL = "https://iniziosolutions.com/subscription";
 
@@ -18,7 +18,7 @@ export const metadata = buildMetadata({
 
 const INCLUDED = [
     { title: "Your own client area", body: "Place every order and receive all your files in one private account." },
-    { title: "Digitizing and vector art", body: "Use your designs for hand-digitized embroidery files, vector art or a mix of both." },
+    { title: "Digitizing and vector art", body: "Use your designs, each under 5″, for hand-digitized embroidery files, vector art or a mix of both." },
     { title: "Free revisions", body: "If a file needs adjusting, we fix it at no extra cost." },
     { title: "Fast delivery", body: "Standard delivery in 4–5 hours. Complex artwork can take longer." },
     { title: "The formats you need", body: "DST, PES, EXP and more for your machine. AI, EPS, SVG and PDF for print." },
@@ -44,8 +44,8 @@ const schema = {
             url: URL,
             provider: { "@type": "Organization", name: "Inizio Solutions, LLC", url: "https://iniziosolutions.com" },
             offers: PLANS.flatMap((p) => [
-                offer(`${p.designs} designs per month, billed monthly`, p.price, "P1M"),
-                offer(`${p.designs} designs per month, billed yearly`, yearlyTotal(p), "P1Y"),
+                offer(`${p.designs} designs under 5 inches per month, billed monthly`, p.price, "P1M"),
+                ...(YEARLY_ENABLED ? [offer(`${p.designs} designs under 5 inches per month, billed yearly`, yearlyTotal(p), "P1Y")] : []),
             ]),
         },
         {

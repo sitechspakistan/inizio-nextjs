@@ -1577,3 +1577,116 @@
     font-size: 14px;
   }
 }
+
+/* What size a plan covers */
+.iz-plan__name small {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.iz-sizenote {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 24px;
+  border-radius: var(--iz-card-radius);
+  background: var(--iz-mint);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--iz-ink);
+}
+
+.iz-sizenote strong {
+  font-size: 18px;
+}
+
+/* Checkout page: details on the left, plan and card on the right */
+.iz-checkout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.iz-checkout__col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.iz-checkout .iz-quote {
+  flex: none;
+  max-width: none;
+  animation: none;
+}
+
+.iz-checkout h2 {
+  font-size: 22px;
+}
+
+.iz-checkout h2:not(:first-child) {
+  margin-top: 12px;
+}
+
+.iz-checkout__hint {
+  font-size: 14px !important;
+  color: var(--iz-muted) !important;
+}
+
+.iz-checkout__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--iz-ink);
+  color: #C9D3E0;
+  font-size: 14px;
+}
+
+.iz-checkout__total strong {
+  display: block;
+  font-size: 16px;
+  color: #fff;
+}
+
+.iz-checkout__total b {
+  font-family: var(--iz-display);
+  font-size: 30px;
+  color: #fff;
+}
+
+.iz-checkout__card {
+  min-height: 160px;
+}
+
+.iz-checkout__done {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 48px 32px;
+  align-items: center;
+  text-align: center;
+  line-height: 1.7;
+  color: var(--iz-text);
+  animation: none;
+  scroll-margin-top: 100px;
+  outline: none;
+}
+
+.iz-checkout__done h2 {
+  font-size: 32px;
+  color: var(--iz-ink);
+}
+
+.iz-checkout .iz-quote__note .iz-link {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .iz-checkout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

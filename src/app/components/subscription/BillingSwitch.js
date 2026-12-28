@@ -1,12 +1,14 @@
 "use client";
 
 import { usePlan } from "./PlanContext";
-import { YEARLY_DISCOUNT_PERCENT } from "./plans";
+import { YEARLY_DISCOUNT_PERCENT, YEARLY_ENABLED } from "./plans";
 
-/** Monthly / yearly switch. Every copy on the page shares the same state. */
+/** Monthly / yearly switch. Every copy on the page shares the same state. Hidden when yearly is turned off. */
 export default function BillingSwitch() {
   const { billing, setBilling } = usePlan();
   const yearly = billing === "yearly";
+
+  if (!YEARLY_ENABLED) return null;
 
   return (
     <div className="iz-billing">

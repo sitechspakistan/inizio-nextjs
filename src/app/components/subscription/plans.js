@@ -1,16 +1,19 @@
-// Subscription plans. Used by the page, the request form, the JSON-LD and /api/subscription,
+// Subscription plans. Used by the page, the checkout, the JSON-LD and the API routes,
 // so prices only ever need changing here. `price` is the monthly price in USD.
-//
-// `checkout` holds the Stripe Payment Link for each billing period. While a link is empty,
-// that plan's button goes to the request form instead. In Stripe, set each Payment Link's
-// "after payment" page to the client area.
+// The checkout charges these prices: /api/checkout creates the matching price in Stripe by itself.
 export const PLANS = [
-  { designs: 10, price: 70, checkout: { monthly: "", yearly: "" } },
-  { designs: 20, price: 140, checkout: { monthly: "", yearly: "" } },
-  { designs: 30, price: 200, checkout: { monthly: "", yearly: "" } },
-  { designs: 50, price: 320, checkout: { monthly: "", yearly: "" } },
-  { designs: 100, price: 600, checkout: { monthly: "", yearly: "" } },
+  { designs: 10, price: 70 },
+  { designs: 20, price: 140 },
+  { designs: 30, price: 200 },
+  { designs: 50, price: 320 },
+  { designs: 100, price: 600 },
 ];
+
+// Largest design a plan covers. Anything bigger is charged separately.
+export const DESIGN_SIZE = "under 5″";
+
+// Set to false to hide yearly billing everywhere: the switch, prices and FAQ.
+export const YEARLY_ENABLED = true;
 
 // Extra discount for paying a year up front.
 export const YEARLY_DISCOUNT_PERCENT = 5;
@@ -20,8 +23,14 @@ export const SINGLE_PRICE = 8;
 
 export const CUSTOM_PLAN = "custom";
 
+/** "yearly" only when yearly billing is on; everything else is "monthly". */
+export const billingPeriod = (value) => (YEARLY_ENABLED && value === "yearly" ? "yearly" : "monthly");
+
 /** Full amount charged once a year. */
 export const yearlyTotal = (p) => (p.price * 12 * (100 - YEARLY_DISCOUNT_PERCENT)) / 100;
+
+/** What the card is charged each time, in cents. */
+export const chargeCents = (p, billing) => Math.round((billing === "yearly" ? yearlyTotal(p) : p.price) * 100);
 
 /** Price per month for a billing period (yearly = the yearly total spread over 12 months). */
 export const monthlyRate = (p, billing) => (billing === "yearly" ? yearlyTotal(p) / 12 : p.price);
@@ -36,11 +45,10 @@ export function money(n) {
   return `$${n.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
 }
 
-export const checkoutHref = (p, billing) => p.checkout[billing] || "#subscribe";
+export const checkoutHref = (p, billing) => `/subscription/checkout?plan=${p.designs}&billing=${billing}`;
 
-/** Label for a plan value ("10", "20"… or "custom"); null when it isn't a real plan. */
+/** Label for a plan value ("10", "20"…); null when it isn't a real plan. */
 export function planLabel(value, billing) {
-  if (value === CUSTOM_PLAN) return "Custom volume (100+ designs/month)";
   const p = PLANS.find((x) => String(x.designs) === value);
   if (!p) return null;
   return `${p.designs} designs/month – ${billing === "yearly" ? `${money(yearlyTotal(p))}/year` : `${money(p.price)}/month`}`;
@@ -49,7 +57,7 @@ export function planLabel(value, billing) {
 export const SUBSCRIPTION_FAQS = [
   {
     q: "How do I subscribe?",
-    a: "Choose monthly or yearly billing, select your plan and complete the secure checkout. You will then be taken to your own client area, where you can place your first order.",
+    a: "Choose monthly or yearly billing, select your plan, then fill in your details and card on one secure page. We then set up your client area and email you the access, so you can place your first order.",
   },
   {
     q: "What is the client area?",
@@ -59,25 +67,29 @@ export const SUBSCRIPTION_FAQS = [
     q: "How do I place an order and get my files?",
     a: "Open your client area, upload your artwork and add the details: size, fabric, placement, colors and file format. When the design is ready, you download it from your client area.",
   },
-  {
-    q: "What is the difference between monthly and yearly billing?",
-    a: `You get the same number of designs every month with both. Monthly plans are charged once a month. Yearly plans are charged once for the full 12 months and cost ${YEARLY_DISCOUNT_PERCENT}% less.`,
-  },
+  ...(YEARLY_ENABLED
+    ? [
+        {
+          q: "What is the difference between monthly and yearly billing?",
+          a: `You get the same number of designs every month with both. Monthly plans are charged once a month. Yearly plans are charged once for the full 12 months and cost ${YEARLY_DISCOUNT_PERCENT}% less.`,
+        },
+      ]
+    : []),
   {
     q: "Is my payment secure?",
     a: "Yes. You pay through a secure, encrypted checkout, and we never see or store your full card number.",
   },
   {
     q: "Will my plan renew automatically, and how do I cancel?",
-    a: "Yes. Monthly plans renew every month and yearly plans renew every year. To stop your plan, email orders@iniziosolutions.com before your next renewal date.",
+    a: "Yes. Your plan renews automatically at the end of each billing period. To stop your plan, email orders@iniziosolutions.com before your next renewal date.",
   },
   {
     q: "Do plans cover both embroidery digitizing and vector art?",
     a: "Yes. Use your monthly designs for embroidery digitizing, vector art or a mix of the two. Custom patches are quoted separately.",
   },
   {
-    q: "Can I use my plan for jacket backs and complex artwork?",
-    a: "Please contact us before you subscribe if you regularly need jacket backs, large designs or very detailed artwork. We will tell you how they count towards your plan.",
+    q: "What design sizes are included? Can I order jacket backs?",
+    a: "Every plan includes designs under 5 inches. Larger designs, such as jacket backs, are priced separately and added for each design. If you need them often, ask us for a custom plan.",
   },
   {
     q: "Are revisions free?",
@@ -93,6 +105,6 @@ export const SUBSCRIPTION_FAQS = [
   },
   {
     q: "What if I need more than 100 designs a month?",
-    a: "Choose “Custom volume” in the form on this page and tell us roughly how many designs you need. We will send you a price.",
+    a: "Use the custom plan form on this page and tell us roughly how many designs you need. We will send you a price.",
   },
 ];

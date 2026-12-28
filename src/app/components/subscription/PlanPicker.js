@@ -1,8 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { usePlan } from "./PlanContext";
 import BillingSwitch from "./BillingSwitch";
-import { CUSTOM_PLAN, PLANS, checkoutHref, money, monthlyRate, perDesign, saving, yearlyTotal } from "./plans";
+import { CUSTOM_PLAN, DESIGN_SIZE, PLANS, checkoutHref, money, monthlyRate, perDesign, saving, yearlyTotal } from "./plans";
 
 /** Hero card: choose designs per month and see the price straight away. */
 export default function PlanPicker() {
@@ -42,7 +43,7 @@ export default function PlanPicker() {
             </span>
             <span>
               {billing === "yearly" ? `${money(yearlyTotal(current))} billed once a year. ` : null}
-              {money(perDesign(current, billing))} per design. Save {money(saving(current, billing))} a month compared with single orders*
+              {money(perDesign(current, billing))} per design. Save {money(saving(current, billing))} a month compared with single orders*. Includes designs {DESIGN_SIZE}.
             </span>
           </>
         ) : (
@@ -53,9 +54,9 @@ export default function PlanPicker() {
         )}
       </div>
 
-      <a href={current ? checkoutHref(current, billing) : "#subscribe"} className="iz-btn iz-btn--ink">
+      <Link href={current ? checkoutHref(current, billing) : "#subscribe"} className="iz-btn iz-btn--ink">
         {current ? `Choose ${current.designs} designs` : "Ask for a quote"}
-      </a>
+      </Link>
     </div>
   );
 }

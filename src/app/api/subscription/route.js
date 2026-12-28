@@ -1,8 +1,5 @@
-import nodemailer from "nodemailer";
-import { planLabel } from "@/app/components/subscription/plans";
-
-const escapeHtml = (s) =>
-  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+// Custom plan requests from the /subscription page.
+import { escapeHtml, isEmail, sendMail } from "@/lib/mail";
 
 export async function POST(req) {
   let formData;
@@ -22,39 +19,24 @@ export async function POST(req) {
   const email = field("email", 200);
   const phone = field("phone", 40);
   const message = field("message", 3000);
-  const billing = field("billing", 10) === "yearly" ? "yearly" : "monthly";
-  const plan = planLabel(field("plan", 20), billing);
 
-  if (!plan || !name || !phone || !/^[^\s@,<>]+@[^\s@,<>]+\.[^\s@,<>]+$/.test(email)) {
+  if (!name || !phone || !message || !isEmail(email)) {
     return Response.json({ error: "Missing or invalid fields" }, { status: 400 });
   }
 
   try {
-    const transporter = nodemailer.createTransport({
-      host: process.env.EMAIL_HOST,
-      port: Number(process.env.EMAIL_PORT),
-      secure: false,
-      auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS,
-      },
-    });
-
-    await transporter.sendMail({
-      from: `"Inizio Solutions" <${process.env.EMAIL_USER}>`,
+    await sendMail({
       to: process.env.EMAIL_TO,
       replyTo: email,
-      subject: `New Subscription Request – ${plan}`,
+      subject: `New Custom Plan Request – ${company || name}`,
       html: `
-        <h3>New Subscription Request</h3>
-        <p><strong>Plan:</strong> ${escapeHtml(plan)}</p>
-        <p><strong>Billing:</strong> ${billing === "yearly" ? "Yearly" : "Monthly"}</p>
+        <h3>New Custom Plan Request</h3>
         <p><strong>Name:</strong> ${escapeHtml(name)}</p>
         <p><strong>Company:</strong> ${escapeHtml(company || "Not given")}</p>
         <p><strong>Email:</strong> ${escapeHtml(email)}</p>
         <p><strong>Phone:</strong> ${escapeHtml(phone)}</p>
-        <p><strong>Usually orders:</strong></p>
-        <p>${escapeHtml(message || "Not given").replace(/\n/g, "<br>")}</p>
+        <p><strong>What they need:</strong></p>
+        <p>${escapeHtml(message).replace(/\n/g, "<br>")}</p>
       `,
     });
 
