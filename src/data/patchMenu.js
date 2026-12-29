@@ -1,0 +1,36 @@
+// Order of the patch side menu, read left to right in two columns.
+// Kept apart from patchStyles.js so the header doesn't load every page's text.
+export const PATCHES_HREF = "/services/custom-patches";
+
+export const PATCH_MENU = [
+  ["embroidered", "Embroidered"],
+  ["iron-on", "Iron-on"],
+  ["chenille", "Chenille"],
+  ["hook-and-loop", "Hook-and-loop"],
+  ["printed", "Printed"],
+  ["pvc", "PVC"],
+  ["leather", "Leather"],
+  ["woven", "Woven"],
+  ["3d-puff", "3D puff"],
+  ["fire-and-police-patches", "Fire & police patches"],
+  ["hat-patches", "Hat patches"],
+  ["heat-transfer-labels", "Heat transfer labels"],
+  ["jacket-patches", "Jacket patches"],
+  ["letterman-patches", "Letterman patches"],
+  ["logo-patches", "Logo patches"],
+  ["military-patches", "Military patches"],
+  ["motorcycle-patches", "Motorcycle patches"],
+  ["name-patches", "Name patches"],
+  ["screen-printed-labels", "Screen-printed labels"],
+  ["sequin", "Sequin"],
+  ["silicone-labels", "Silicone & PVC labels"],
+  ["specialty-patches", "Specialty patches"],
+  ["team-patches", "Team patches"],
+  ["uniform-patches", "Uniform patches"],
+  ["wall-mural", "Wall mural"],
+  ["woven-labels", "Woven labels"],
+  ["by-shape", "Browse by shape"],
+  ["by-backing", "Browse by backing"],
+  ["by-industry", "Browse by industry"],
+  ["by-placement", "Browse by placement"],
+].map(([slug, label]) => ({ href: `${PATCHES_HREF}/${slug}`, slug, label }));

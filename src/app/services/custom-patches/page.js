@@ -6,6 +6,7 @@ import FaqsCustom from "@/app/components/faqs/FaqsCustom";
 import PortfolioSec from "../../components/PortfolioSec";
 import Cta from "../../components/Cta";
 import ContactForm from "@/app/components/ContactForm";
+import PatchStyles from "@/app/components/patches/PatchStyles";
 
 export const metadata = buildMetadata({
     title: "Top Quality Custom Patches: Embroidered, PVC & Woven",
@@ -105,8 +106,10 @@ export default function custom() {
             <InnerHero subheading="Custom Patches"
                 headingone={"Custom "}
                 headingtwo="Patches"
+                checks={["Sample in 1–2 days", "Ships 7–10 days after approval", "From 50 patches", "Free quotes"]}
                 paragraph="Unleash your creativity with our high-quality custom patches. We specialize in creating durable and vibrant patches in embroidered, PVC, and woven styles, perfect for branding and recognition. Get a quick quote today!" />
 
+            <PatchStyles />
             <ContentOne subheading={"Inizio Solutions"}
                 headingone={"Premium"}
                 headingtwo={"Custom Patches"}

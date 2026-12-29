@@ -2,7 +2,7 @@ const POINTS = [
   {
     icon: "⏱",
     title: "Faster turnaround",
-    body: "Standard package comes with 4 to 5 hours turnaround time, and our Rush Job package provides a turnaround time of 3 hours.",
+    body: "Standard package comes with a 4–5 hour turnaround time, and our Rush Job package provides a turnaround time of 3 hours.",
   },
   {
     icon: "$",

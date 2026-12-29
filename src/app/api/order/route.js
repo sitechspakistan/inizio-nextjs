@@ -37,6 +37,13 @@ export async function POST(req) {
     return new Response("Invalid form data", { status: 400 });
   }
 
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+    if (!name || !email || !phone || !orderType || !message) {
+      return new Response("Missing required fields", { status: 400 });
+=======
+>>>>>>> Stashed changes
   const field = (key, max) => {
     const value = formData.get(key);
     return typeof value === "string" ? value.trim().slice(0, max) : "";
@@ -72,12 +79,53 @@ export async function POST(req) {
     } catch (error) {
       console.error("PORTAL ORDER ERROR:", error);
       problem = error.message;
+<<<<<<< Updated upstream
+=======
+>>>>>>> 27bd2e0ae296fa3ea01eebb070b0280ce28aa834
     }
   }
 
+<<<<<<< HEAD
+    // Blank caps have no design, so a file is optional for Caps only.
+    // An empty file field arrives as a zero-byte file.
+    const hasFile = Boolean(file && typeof file !== "string" && file.size > 0);
+    if (!hasFile && orderType !== "Caps") {
+      return new Response("Missing required fields", { status: 400 });
+>>>>>>> Stashed changes
+    }
+  }
+
+<<<<<<< Updated upstream
   let emailed = true;
   try {
     await sendMail({
+=======
+    if (hasFile && !ALLOWED_TYPES.includes(file.type)) {
+      return new Response("Only image and pdf files allowed", { status: 400 });
+    }
+
+    if (hasFile && file.size > MAX_FILE_SIZE) {
+      return new Response("File too large", { status: 400 });
+    }
+
+    const transporter = nodemailer.createTransport({
+      host: process.env.EMAIL_HOST,
+      port: Number(process.env.EMAIL_PORT),
+      secure: false,
+      auth: {
+        user: process.env.EMAIL_USER,
+        pass: process.env.EMAIL_PASS,
+      },
+    });
+
+    await transporter.sendMail({
+      from: `"Inizio Solutions" <${process.env.EMAIL_USER}>`,
+=======
+  let emailed = true;
+  try {
+    await sendMail({
+>>>>>>> 27bd2e0ae296fa3ea01eebb070b0280ce28aa834
+>>>>>>> Stashed changes
       to: process.env.EMAIL_TO,
       replyTo: order.email,
       subject: orderNumber ? `New Order ${orderNumber} – ${order.orderType}` : `New Order (add to portal by hand) – ${order.orderType}`,
@@ -94,6 +142,11 @@ export async function POST(req) {
         <p><strong>Message:</strong></p>
         <p>${escapeHtml(order.message).replace(/\n/g, "<br>")}</p>
       `,
+<<<<<<< HEAD
+      attachments: hasFile
+        ? [{ filename: file.name, content: Buffer.from(await file.arrayBuffer()), contentType: file.type }]
+        : [],
+=======
       attachments: [
         {
           filename: order.file.name,
@@ -101,6 +154,7 @@ export async function POST(req) {
           contentType: order.file.type,
         },
       ],
+>>>>>>> 27bd2e0ae296fa3ea01eebb070b0280ce28aa834
     });
   } catch (error) {
     console.error("ORDER EMAIL ERROR:", error);

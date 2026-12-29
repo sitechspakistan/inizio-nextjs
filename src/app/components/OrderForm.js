@@ -6,9 +6,22 @@ import { rememberOrder } from "@/lib/metaEvents";
 import { peekPendingLogo, takePendingLogo, validateLogo } from "./ui/pendingLogo";
 import { clearPendingQuote, peekPendingQuote } from "./ui/pendingQuote";
 
+<<<<<<< Updated upstream
 // Multipart POST to /api/order → /thank-you. `agents` fills the "Care of" list.
 // Name / email / phone / type are pre-filled from the quick quote forms, or from the address (?type=…).
 const ORDER_TYPES = ["Digitizing", "Vector Art", "Custom Patches"];
+=======
+<<<<<<< HEAD
+// Same fields and endpoint as before: multipart POST to /api/order → /thank-you.
+// Name / email / phone / type are pre-filled from the quick quote forms (?name=…&type=…).
+const ORDER_TYPES = ["Digitizing", "Vector Art", "Custom Patches", "Caps"];
+const CARE_OF = ["Muhammad", "Sam Miller", "James baldwin", "Stuart Fountain", "Sam Marcus", "Aiden gray", "John Reed", "Henry Clark"];
+=======
+// Multipart POST to /api/order → /thank-you. `agents` fills the "Care of" list.
+// Name / email / phone / type are pre-filled from the quick quote forms, or from the address (?type=…).
+const ORDER_TYPES = ["Digitizing", "Vector Art", "Custom Patches"];
+>>>>>>> 27bd2e0ae296fa3ea01eebb070b0280ce28aa834
+>>>>>>> Stashed changes
 
 export default function OrderForm({ agents = [] }) {
   const searchParams = useSearchParams();
@@ -50,7 +63,9 @@ export default function OrderForm({ agents = [] }) {
   }
 
   function onSubmit(e) {
-    const msg = validateLogo(fileRef.current?.files?.[0]);
+    const file = fileRef.current?.files?.[0];
+    // Blank caps have no design to upload.
+    const msg = !file && orderType === "Caps" ? "" : validateLogo(file);
     if (msg) {
       e.preventDefault();
       setError(msg);
@@ -121,11 +136,11 @@ export default function OrderForm({ agents = [] }) {
 
           <label className="iz-field">
             Message
-            <textarea name="message" rows="5" placeholder="Size, fabric, placement, colors, file format, deadline…" required />
+            <textarea name="message" rows="5" placeholder={orderType === "Caps" ? "Blank or embroidered, cap style, color, quantity, deadline…" : "Size, fabric, placement, colors, file format, deadline…"} required />
           </label>
 
           <label className="iz-field">
-            Upload your design
+            {orderType === "Caps" ? "Upload your design (not needed for blank caps)" : "Upload your design"}
             <span
               className={`iz-drop${dragOver ? " is-over" : ""}`}
               onDragOver={(e) => {

@@ -249,6 +249,10 @@
   gap: 16px;
 }
 
+.iz-svc-grid--four {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+}
+
 .iz-svc {
   display: flex;
   flex-direction: column;
@@ -404,6 +408,428 @@
   color: var(--iz-teal-2);
   font-weight: 800;
   flex-shrink: 0;
+}
+
+/* ---------- Patch pricing ---------------------------------------------- */
+.iz-patchprice {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  scroll-margin-top: 100px;
+}
+
+.iz-patchprice__panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: var(--iz-card-radius);
+  background: var(--iz-ink);
+  color: #fff;
+}
+
+.iz-patchprice__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 56px 48px;
+}
+
+.iz-patchprice__copy .iz-eyebrow {
+  color: var(--iz-cyan);
+}
+
+.iz-patchprice__copy .iz-h2 {
+  color: #fff;
+}
+
+.iz-patchprice__copy p {
+  font-size: 17px;
+  line-height: 1.6;
+  color: #C9D3E0;
+}
+
+.iz-patchprice__copy .iz-btn {
+  margin-top: 8px;
+}
+
+/* The photo fills the height of the text beside it */
+.iz-patchprice__photo {
+  position: relative;
+  min-height: 280px;
+}
+
+.iz-patchprice__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 78%;
+}
+
+.iz-patchprice__tiers {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-top: 1px solid var(--iz-ink-line);
+}
+
+.iz-patchprice__tiers li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 28px 16px 28px 24px;
+  font-size: 15px;
+  color: #C9D3E0;
+}
+
+.iz-patchprice__tiers li:first-child {
+  padding-left: 48px;
+}
+
+.iz-patchprice__tiers li + li {
+  border-left: 1px solid var(--iz-ink-line);
+}
+
+.iz-patchprice__tiers strong {
+  font-family: var(--iz-display);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #fff;
+}
+
+.iz-patchprice__tiers small {
+  font-family: var(--iz-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: #9AA6B8;
+}
+
+@media (max-width: 900px) {
+  .iz-patchprice__panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .iz-patchprice__copy {
+    padding: 36px 24px;
+  }
+
+  /* One line per quantity: amount on the left, price on the right */
+  .iz-patchprice ul.iz-patchprice__tiers {
+    grid-template-columns: minmax(0, 1fr);
+    border-top: 0;
+    padding: 8px 24px;
+  }
+
+  .iz-patchprice__tiers li,
+  .iz-patchprice__tiers li:first-child {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 16px 0;
+  }
+
+  .iz-patchprice__tiers li + li {
+    border-left: 0;
+    border-top: 1px solid var(--iz-ink-line);
+  }
+
+  .iz-patchprice__tiers strong {
+    font-size: 26px;
+  }
+}
+
+/* ---------- Patch style and caps pages --------------------------------- */
+.iz-phero__photo {
+  flex: 1 1 400px;
+  min-width: 0;
+  max-width: 500px;
+  height: auto;
+  max-height: 560px;
+  object-fit: cover;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 30px 60px -36px rgba(11, 18, 32, 0.5);
+}
+
+#styles,
+#cap-styles {
+  scroll-margin-top: 110px;
+}
+
+.iz-tiles__head {
+  margin-bottom: var(--iz-head-gap);
+}
+
+.iz-tiles__head p {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--iz-text);
+}
+
+.iz-tiles__foot {
+  padding-top: 24px;
+}
+
+.iz-tiles {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.iz-tile {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--iz-line);
+  border-radius: var(--iz-card-radius);
+  background: #fff;
+  color: var(--iz-ink) !important;
+  text-decoration: none;
+}
+
+/* Seven styles: four on the first row, three on the second */
+.iz-tiles:has(> :nth-child(7):last-child) {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.iz-tiles:has(> :nth-child(7):last-child) .iz-tile {
+  grid-column: span 4;
+}
+
+.iz-tiles:has(> :nth-child(7):last-child) .iz-tile:nth-child(-n + 4) {
+  grid-column: span 3;
+}
+
+.iz-tiles.iz-tiles--five {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.iz-tiles--five .iz-tile {
+  grid-column: span 1;
+}
+
+.iz-tiles--five .iz-tile__body strong {
+  font-size: 17px;
+}
+
+.iz-patchgroups {
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+}
+
+.iz-root .iz-h2.iz-tiles__head {
+  margin-bottom: 28px;
+}
+
+.iz-patchlinks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+  gap: 0 32px;
+}
+
+.iz-patchlinks a {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 16px 0;
+  border-top: 1px solid var(--iz-line);
+  text-decoration: none;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--iz-text) !important;
+}
+
+.iz-patchlinks strong {
+  font-size: 17px;
+  color: var(--iz-teal-dark);
+}
+
+.iz-patchlinks a:hover strong {
+  text-decoration: underline;
+}
+
+.iz-tile img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.35s;
+}
+
+/* Cut-out photos on white: show the whole cap */
+.iz-tile img.is-whole {
+  padding: 16px;
+  object-fit: contain;
+}
+
+a.iz-tile:hover {
+  border-color: var(--iz-teal);
+}
+
+a.iz-tile:hover img {
+  transform: scale(1.03);
+}
+
+.iz-tile__body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 22px 24px;
+  background: #fff;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--iz-text);
+}
+
+.iz-tile__body strong {
+  font-family: var(--iz-display);
+  font-size: 20px;
+  line-height: 1.25;
+  color: var(--iz-ink);
+}
+
+.iz-patchinfo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+}
+
+.iz-patchinfo__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.iz-patchinfo__copy p {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--iz-text);
+}
+
+.iz-patchinfo__good {
+  padding: var(--iz-card-pad);
+  border: 1px solid var(--iz-line);
+  border-radius: var(--iz-card-radius);
+}
+
+.iz-patchinfo__good h3 {
+  margin-bottom: 14px;
+  font-size: 20px;
+}
+
+.iz-patchinfo__good ul.iz-price__list {
+  padding-top: 18px;
+  font-size: 16px;
+}
+
+.iz-backings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 32px;
+  margin: 0;
+}
+
+.iz-backings dt {
+  margin-bottom: 6px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--iz-ink);
+}
+
+.iz-backings dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--iz-text);
+}
+
+.iz-capways {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.iz-capway {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--iz-line);
+  border-radius: var(--iz-card-radius);
+  background: #fff;
+}
+
+.iz-capway img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.iz-capway > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: var(--iz-card-pad);
+}
+
+.iz-capway h3 {
+  font-size: 26px;
+}
+
+.iz-capway p {
+  margin-bottom: 8px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--iz-text);
+}
+
+.iz-capway .iz-btn {
+  margin-top: auto;
+}
+
+@media (max-width: 1000px) {
+  .iz-tiles.iz-tiles--five {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .iz-tiles .iz-tile.iz-tile {
+    grid-column: span 3;
+  }
+
+  .iz-tiles:has(> :nth-child(7):last-child) .iz-tile.iz-tile.iz-tile {
+    grid-column: span 6;
+  }
+
+  .iz-backings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .iz-patchinfo,
+  .iz-capways {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (max-width: 560px) {
+  .iz-tiles .iz-tile.iz-tile,
+  .iz-tiles:has(> :nth-child(7):last-child) .iz-tile.iz-tile.iz-tile {
+    grid-column: 1 / -1;
+  }
+
+  .iz-backings {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
 }
 
 /* ---------- Gallery + lightbox ----------------------------------------- */

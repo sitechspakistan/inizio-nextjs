@@ -7,8 +7,10 @@ const TYPE_BY_CRUMB = {
   "Custom Patches": "Custom Patches",
 };
 
+const FILE_CHECKS = ["4–5 hr standard delivery", "3 hr rush jobs", "Free unlimited quotes", "First order free"];
+
 // Service page hero with a quick quote card. Props kept from the old design.
-export default function InnerHero({ subheading, headingone, headingtwo, paragraph }) {
+export default function InnerHero({ subheading, headingone, headingtwo, paragraph, checks = FILE_CHECKS }) {
   return (
     <PageHero
       crumb={subheading}
@@ -18,10 +20,9 @@ export default function InnerHero({ subheading, headingone, headingtwo, paragrap
       aside={<QuickQuote title="Place an order" defaultType={TYPE_BY_CRUMB[subheading]} />}
     >
       <ul className="iz-checks">
-        <li><span className="iz-check" aria-hidden="true">✓</span>4–5 hr standard delivery</li>
-        <li><span className="iz-check" aria-hidden="true">✓</span>3 hr rush jobs</li>
-        <li><span className="iz-check" aria-hidden="true">✓</span>Free unlimited quotes</li>
-        <li><span className="iz-check" aria-hidden="true">✓</span>First order free</li>
+        {checks.map((c) => (
+          <li key={c}><span className="iz-check" aria-hidden="true">✓</span>{c}</li>
+        ))}
       </ul>
     </PageHero>
   );

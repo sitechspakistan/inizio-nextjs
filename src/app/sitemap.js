@@ -1,4 +1,5 @@
 import citiesJson from '@/data/city.json';
+import { PATCH_STYLES } from '@/data/patchStyles';
 
 export default function sitemap() {
   const baseUrl = 'https://www.iniziosolutions.com'
@@ -11,6 +12,7 @@ export default function sitemap() {
     { url: `${baseUrl}/services/embroidery-digitizing`, lastModified: currentDate, priority: 0.8 },
     { url: `${baseUrl}/services/vector-art`, lastModified: currentDate, priority: 0.8 },
     { url: `${baseUrl}/services/custom-patches`, lastModified: currentDate, priority: 0.8 },
+    ...PATCH_STYLES.map(({ slug }) => ({ url: `${baseUrl}/services/custom-patches/${slug}`, lastModified: currentDate, priority: 0.7 })),
     { url: `${baseUrl}/pricing`, lastModified: currentDate, priority: 0.8 },
     { url: `${baseUrl}/subscription`, lastModified: currentDate, priority: 0.8 },
     { url: `${baseUrl}/portfolio`, lastModified: currentDate, priority: 0.8 },

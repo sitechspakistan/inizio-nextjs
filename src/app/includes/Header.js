@@ -2,17 +2,13 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { PATCHES_HREF, PATCH_MENU } from "@/data/patchMenu";
 
 const SERVICES = [
-  { href: "/services/embroidery-digitizing", label: "Embroidery Digitizing" },
-  { href: "/services/vector-art", label: "Vector Art Conversion" },
-  { href: "/services/custom-patches", label: "Custom Patches" },
-];
-
-// Same menu as the live site (iniziosolutions.com).
-const PROMO = [
-  { href: "/coming-soon", label: "PP T-Shirt" },
-  { href: "/coming-soon", label: "PP Caps" },
+  { href: "/services/embroidery-digitizing", label: "Digitizing" },
+  { href: "/services/vector-art", label: "Vector Art" },
+  { href: PATCHES_HREF, label: "Patches", sub: PATCH_MENU },
+  { href: "/caps", label: "Caps" },
 ];
 
 const LINKS = [
@@ -58,8 +54,12 @@ function NavLink({ item, className, onClick }) {
   );
 }
 
+// Menus stay open while a link inside has focus, so drop it after a click.
+const blur = (e) => e.currentTarget.blur();
+
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [subOpen, setSubOpen] = useState(false);
 
   return (
     <>
@@ -87,24 +87,32 @@ export default function Header() {
                 Services <Caret />
               </Link>
               <div className="iz-dropdown">
-                {SERVICES.map((s) => (
-                  <NavLink key={s.href} item={s} />
-                ))}
+                {SERVICES.map((s) =>
+                  s.sub ? (
+                    <div key={s.href} className="iz-flyout">
+                      <Link href={s.href} className="iz-flyout__trigger" aria-haspopup="true" onClick={blur}>
+                        {s.label} <Caret />
+                      </Link>
+                      <div className="iz-flyout__panel">
+                        <div className="iz-flyout__box">
+                          <Link href={s.href} className="iz-flyout__all" onClick={blur}>All custom patches →</Link>
+                          <div className="iz-flyout__grid">
+                            {s.sub.map((p) => (
+                              <Link key={p.href} href={p.href} onClick={blur}>{p.label}</Link>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    <NavLink key={s.href} item={s} onClick={blur} />
+                  )
+                )}
               </div>
             </div>
             {LINKS.map((l) => (
               <NavLink key={l.href} item={l} />
             ))}
-            <div className="iz-nav__item">
-              <Link href="/coming-soon" aria-haspopup="true">
-                Promotional Product <Caret />
-              </Link>
-              <div className="iz-dropdown">
-                {PROMO.map((s) => (
-                  <NavLink key={s.label} item={s} />
-                ))}
-              </div>
-            </div>
             <NavLink item={SHOP} />
           </nav>
 
@@ -132,17 +140,35 @@ export default function Header() {
         <div id="iz-mobile-menu" className="iz-mobile" hidden={!open}>
           <div className="iz-container iz-mobile__inner">
             <Link href="/services" onClick={() => setOpen(false)}>Services</Link>
-            {SERVICES.map((s) => (
-              <Link key={s.href} href={s.href} className="iz-mobile__sub" onClick={() => setOpen(false)}>
-                {s.label}
-              </Link>
-            ))}
+            {SERVICES.map((s) =>
+              s.sub ? (
+                <div key={s.href} className="iz-mobile__group">
+                  <div className="iz-mobile__row">
+                    <Link href={s.href} className="iz-mobile__sub" onClick={() => setOpen(false)}>{s.label}</Link>
+                    <button
+                      type="button"
+                      aria-label={subOpen ? "Hide patch options" : "Show patch options"}
+                      aria-expanded={subOpen}
+                      aria-controls="iz-mobile-patches"
+                      onClick={() => setSubOpen((o) => !o)}
+                    >
+                      {subOpen ? "−" : "+"}
+                    </button>
+                  </div>
+                  <div id="iz-mobile-patches" className="iz-mobile__grid" hidden={!subOpen}>
+                    {s.sub.map((p) => (
+                      <Link key={p.href} href={p.href} onClick={() => setOpen(false)}>{p.label}</Link>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <Link key={s.href} href={s.href} className="iz-mobile__sub" onClick={() => setOpen(false)}>
+                  {s.label}
+                </Link>
+              )
+            )}
             {LINKS.map((l) => (
               <NavLink key={l.href} item={l} onClick={() => setOpen(false)} />
-            ))}
-            <Link href="/coming-soon" onClick={() => setOpen(false)}>Promotional Product</Link>
-            {PROMO.map((s) => (
-              <NavLink key={s.label} item={s} className="iz-mobile__sub" onClick={() => setOpen(false)} />
             ))}
             <NavLink item={SHOP} />
             <OrderButton className="iz-order-btn--block" onClick={() => setOpen(false)} />

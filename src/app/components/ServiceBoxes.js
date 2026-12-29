@@ -19,6 +19,12 @@ const SERVICES = [
     title: "Custom Patches",
     body: "We design and deliver premium embroidered, PVC, and Woven patches for businesses and personal use with fast turnaround.",
   },
+  {
+    href: "/caps",
+    icon: "/assets/images/service/cap.svg",
+    title: "Caps",
+    body: "Order blank caps or have your logo embroidered on them. Trucker, Richardson, snapback and more.",
+  },
 ];
 
 export default function ServiceBoxes() {
@@ -26,9 +32,9 @@ export default function ServiceBoxes() {
     <section className="iz-root iz-container iz-section">
       <div className="iz-section-head iz-reveal" style={{ marginBottom: 40 }}>
         <span className="iz-eyebrow">What we do</span>
-        <h2 className="iz-h2">One partner for stitch files, vector art and patches.</h2>
+        <h2 className="iz-h2">One partner for stitch files, vector art, patches and caps.</h2>
       </div>
-      <div className="iz-svc-grid">
+      <div className="iz-svc-grid iz-svc-grid--four">
         {SERVICES.map((s, i) => (
           <Link key={s.href} href={s.href} className="iz-svc iz-reveal" style={{ "--d": i }}>
             <span className="iz-svc__icon">

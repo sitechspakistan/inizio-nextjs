@@ -41,6 +41,7 @@ export default function QuickQuote({ title = "Get a free quote", button = "Conti
             <option value="Digitizing">Digitizing</option>
             <option value="Vector Art">Vector Art</option>
             <option value="Custom Patches">Custom Patches</option>
+            <option value="Caps">Caps</option>
           </select>
           </span>
         </label>

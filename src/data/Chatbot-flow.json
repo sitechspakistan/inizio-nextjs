@@ -202,7 +202,8 @@
             "question": "When do you need this completed?",
             "type": "quick_reply",
             "options": [
-                "Rush (24–48 hrs)",
+                "Rush (about 3 hours)",
+                "Standard (4–5 hours)",
                 "Within 3–5 days",
                 "1–2 weeks",
                 "Flexible / No rush"

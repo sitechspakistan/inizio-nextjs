@@ -68,7 +68,7 @@ const faqsSchema = {
             "name": " What is the turnaround time for embroidery digitizing or other services?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "The turnaround time is based on the complexity of the image you send us. We offer a super-fast turnaround time of 4 to 5 hours. If you let us know your emergency, top priority will be given to your job."
+                "text": "The turnaround time is based on the complexity of the image you send us. We offer a super-fast turnaround time of 4–5 hours. If you let us know your emergency, top priority will be given to your job."
             }
         },
         {

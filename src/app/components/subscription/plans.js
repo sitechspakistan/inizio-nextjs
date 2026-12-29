@@ -98,7 +98,7 @@ export const SUBSCRIPTION_FAQS = [
   },
   {
     q: "How fast will I get my designs?",
-    a: "Standard delivery is 4–5 hours. Jacket backs and complex artwork can take longer. If a job is urgent, tell us when you place the order.",
+    a: "Standard delivery is 4–5 hours. Complex artwork can take longer. If a job is urgent, tell us when you place the order.",
   },
   {
     q: "Which file formats do I get?",
