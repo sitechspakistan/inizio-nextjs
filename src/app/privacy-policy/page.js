@@ -46,7 +46,8 @@ export default function PrivacyPolicy() {
                         </ul>
 
                         <h3>3. Cookies and Tracking</h3>
-                        <p>We use cookies and similar technologies to collect usage data and enhance your browsing experience. You may choose to disable cookies via your browser settings, but some features may not work properly.</p>
+                        <p>With your permission, we use Google Analytics to understand how the Site is used, and the Meta Pixel to measure our advertising. Both set cookies and receive usage data. They stay off unless you choose “Accept” in our cookie banner.</p>
+                        <p>You can change your choice at any time with the “Cookie Settings” link at the bottom of every page. We also store your cookie choice in your browser, along with what the Site needs to take orders and payments.</p>
 
                         <h3>4. Security of Information</h3>
                         <p>We follow industry best practices to protect your personal information from unauthorized access, alteration, or disclosure. However, no method of transmission over the Internet is 100% secure.</p>

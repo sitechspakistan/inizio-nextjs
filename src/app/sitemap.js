@@ -8,6 +8,8 @@ export default function sitemap() {
 
   const staticPages = [
     { url: `${baseUrl}/`, lastModified: currentDate, priority: 1.0 },
+    { url: `${baseUrl}/about-us`, lastModified: currentDate, priority: 0.8 },
+    { url: `${baseUrl}/our-team`, lastModified: currentDate, priority: 0.7 },
     { url: `${baseUrl}/services`, lastModified: currentDate, priority: 0.8 },
     { url: `${baseUrl}/services/embroidery-digitizing`, lastModified: currentDate, priority: 0.8 },
     { url: `${baseUrl}/services/vector-art`, lastModified: currentDate, priority: 0.8 },

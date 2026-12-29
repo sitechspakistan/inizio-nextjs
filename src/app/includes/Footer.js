@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CookieSettingsButton } from "../components/CookieConsent";
 
 const PAYMENTS = [
   ["paypal", "PayPal"],
@@ -56,6 +57,8 @@ export default function Footer() {
 
           <div className="iz-footer__col">
             <strong>Company</strong>
+            <Link href="/about-us">About Us</Link>
+            <Link href="/our-team">Our Team</Link>
             <Link href="/pricing">Pricing</Link>
             <Link href="/portfolio">Portfolio</Link>
             <a href="https://www.behance.net/iniziosolutionsllc" target="_blank" rel="noopener noreferrer">Behance</a>
@@ -81,6 +84,7 @@ export default function Footer() {
           <span className="iz-footer__legal">
             <Link href="/privacy-policy">Privacy Policy</Link>
             <Link href="/terms-conditions">Terms &amp; Conditions</Link>
+            <CookieSettingsButton />
           </span>
         </div>
       </div>

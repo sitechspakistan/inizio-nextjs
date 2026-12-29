@@ -11,6 +11,11 @@ const SERVICES = [
   { href: "/caps", label: "Caps" },
 ];
 
+const ABOUT = [
+  { href: "/about-us", label: "About Inizio" },
+  { href: "/our-team", label: "Our Team" },
+];
+
 const LINKS = [
   { href: "/pricing", label: "Pricing" },
   // { href: "/subscription", label: "Subscriptions" },
@@ -113,6 +118,16 @@ export default function Header() {
             {LINKS.map((l) => (
               <NavLink key={l.href} item={l} />
             ))}
+            <div className="iz-nav__item">
+              <Link href="/about-us" aria-haspopup="true" onClick={blur}>
+                About Us <Caret />
+              </Link>
+              <div className="iz-dropdown">
+                {ABOUT.map((a) => (
+                  <NavLink key={a.href} item={a} onClick={blur} />
+                ))}
+              </div>
+            </div>
             <NavLink item={SHOP} />
           </nav>
 
@@ -170,6 +185,8 @@ export default function Header() {
             {LINKS.map((l) => (
               <NavLink key={l.href} item={l} onClick={() => setOpen(false)} />
             ))}
+            <Link href="/about-us" onClick={() => setOpen(false)}>About Us</Link>
+            <Link href="/our-team" onClick={() => setOpen(false)}>Our Team</Link>
             <NavLink item={SHOP} />
             <OrderButton className="iz-order-btn--block" onClick={() => setOpen(false)} />
           </div>

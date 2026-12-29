@@ -31,7 +31,7 @@ import Footer from "./includes/Footer";
 import WhatsAppButton from "./components/WhatsappBtn";
 import ChatBot from "./components/ChatBot";
 import SiteMotion from "./components/ui/SiteMotion";
-import MetaPixel from "./components/MetaPixel";
+import CookieConsent from "./components/CookieConsent";
 
 
 // export const metadata = {
@@ -72,19 +72,9 @@ export default function RootLayout({ children }) {
         crossOrigin="anonymous"
         referrerPolicy="no-referrer"
       />
-        <Script async src={`https://www.googletagmanager.com/gtag/js?id=G-QZLZ17ENJT`}></Script>
-        <Script>
-          {`window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-QZLZ17ENJT') ;`}
-        </Script>
       </head>
 
       <body>
-        <MetaPixel />
-
         <Header />
         <div className="body-overlay"></div>
         <main>{children}</main>
@@ -94,6 +84,7 @@ export default function RootLayout({ children }) {
         <SiteMotion />
         <WhatsAppButton />
         <ChatBot />
+        <CookieConsent />
         <Script src="/assets/js/jquery.js"></Script>
         <Script src="/assets/js/waypoints.js"></Script>
         <Script src="/assets/js/wow.js"></Script>

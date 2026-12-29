@@ -2116,3 +2116,119 @@ a.iz-tile:hover img {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ==========================================================================
+   ABOUT US / OUR TEAM
+   ========================================================================== */
+.iz-aboutphoto {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--iz-card-radius);
+}
+
+/* follows the numbers band, which has no space of its own */
+.iz-root.iz-aboutservices.iz-section {
+  padding-top: 88px;
+}
+
+.iz-infocards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.iz-infocard {
+  margin: 0;
+  padding: var(--iz-card-pad);
+  border: 1px solid var(--iz-line);
+  border-radius: var(--iz-card-radius);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--iz-text);
+}
+
+.iz-infocard h3 {
+  margin-bottom: 8px;
+  font-size: 19px;
+}
+
+.iz-root .iz-infocard blockquote {
+  margin: 0 0 14px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 17px;
+  color: var(--iz-ink);
+}
+
+.iz-teamquotes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.iz-root ul.iz-team {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.iz-team li {
+  padding: var(--iz-card-pad) 20px;
+  border-radius: var(--iz-card-radius);
+  background: var(--iz-bg-soft);
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--iz-text);
+}
+
+.iz-team img,
+.iz-team__initials {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+}
+
+.iz-team img {
+  display: block;
+  object-fit: cover;
+}
+
+.iz-team__initials {
+  display: grid;
+  place-items: center;
+  background: var(--iz-ink);
+  color: var(--iz-teal);
+  font-family: var(--iz-display);
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.iz-team h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+@media (max-width: 1000px) {
+  .iz-infocards,
+  .iz-root ul.iz-team {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .iz-infocards,
+  .iz-teamquotes {
+    grid-template-columns: 1fr;
+  }
+
+  .iz-root ul.iz-team {
+    gap: 12px;
+  }
+}

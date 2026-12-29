@@ -681,6 +681,59 @@ html {
   filter: none;
 }
 
+.iz-footer__legal button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: #C9D3E0;
+}
+
+.iz-footer__legal button:hover {
+  color: var(--iz-cyan);
+}
+
+/* Bottom left, so it doesn't cover the chat and WhatsApp buttons */
+.iz-cookies {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 1150;
+  width: 400px;
+  padding: 22px;
+  border: 1px solid var(--iz-line);
+  border-radius: var(--iz-card-radius);
+  background: #fff;
+  box-shadow: 0 24px 60px -20px rgba(11, 18, 32, 0.4);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--iz-text);
+}
+
+.iz-cookies > strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 16px;
+  color: var(--iz-ink);
+}
+
+.iz-cookies__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+@media (max-width: 600px) {
+  .iz-cookies {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: auto;
+    padding: 18px;
+  }
+}
+
 .iz-footer__legal {
   display: flex;
   flex-wrap: wrap;
