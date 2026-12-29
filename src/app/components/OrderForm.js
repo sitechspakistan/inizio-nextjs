@@ -6,22 +6,9 @@ import { rememberOrder } from "@/lib/metaEvents";
 import { peekPendingLogo, takePendingLogo, validateLogo } from "./ui/pendingLogo";
 import { clearPendingQuote, peekPendingQuote } from "./ui/pendingQuote";
 
-<<<<<<< Updated upstream
 // Multipart POST to /api/order → /thank-you. `agents` fills the "Care of" list.
 // Name / email / phone / type are pre-filled from the quick quote forms, or from the address (?type=…).
-const ORDER_TYPES = ["Digitizing", "Vector Art", "Custom Patches"];
-=======
-<<<<<<< HEAD
-// Same fields and endpoint as before: multipart POST to /api/order → /thank-you.
-// Name / email / phone / type are pre-filled from the quick quote forms (?name=…&type=…).
 const ORDER_TYPES = ["Digitizing", "Vector Art", "Custom Patches", "Caps"];
-const CARE_OF = ["Muhammad", "Sam Miller", "James baldwin", "Stuart Fountain", "Sam Marcus", "Aiden gray", "John Reed", "Henry Clark"];
-=======
-// Multipart POST to /api/order → /thank-you. `agents` fills the "Care of" list.
-// Name / email / phone / type are pre-filled from the quick quote forms, or from the address (?type=…).
-const ORDER_TYPES = ["Digitizing", "Vector Art", "Custom Patches"];
->>>>>>> 27bd2e0ae296fa3ea01eebb070b0280ce28aa834
->>>>>>> Stashed changes
 
 export default function OrderForm({ agents = [] }) {
   const searchParams = useSearchParams();

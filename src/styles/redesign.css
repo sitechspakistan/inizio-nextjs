@@ -651,6 +651,42 @@ html {
   filter: brightness(1.15);
 }
 
+.iz-footer ul.iz-footer__pay {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.iz-footer__pay li {
+  width: 46px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #fff;
+  color: var(--iz-ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.iz-footer .iz-footer__pay img {
+  width: 46px;
+  height: 30px;
+  padding: 3px;
+  object-fit: contain;
+  filter: none;
+}
+
+.iz-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
 .iz-footer__bottom {
   border-top: 1px solid var(--iz-ink-line);
   padding-top: 22px;

@@ -1,5 +1,13 @@
 import Link from "next/link";
 
+const PAYMENTS = [
+  ["paypal", "PayPal"],
+  ["visa", "Visa"],
+  ["master-card", "Mastercard"],
+  ["amex", "American Express"],
+  ["Applypay-03", "Apple Pay"],
+];
+
 export default function Footer() {
   return (
     <footer className="iz-root iz-footer">
@@ -27,6 +35,14 @@ export default function Footer() {
                 </svg>
               </a>
             </div>
+            <ul className="iz-footer__pay" aria-label="Payment options">
+              {PAYMENTS.map(([file, name]) => (
+                <li key={file}>
+                  <img src={`/assets/images/payment/${file}.webp`} alt={name} loading="lazy" />
+                </li>
+              ))}
+              <li>Wire</li>
+            </ul>
           </div>
 
           <div className="iz-footer__col">
@@ -41,13 +57,10 @@ export default function Footer() {
           <div className="iz-footer__col">
             <strong>Company</strong>
             <Link href="/pricing">Pricing</Link>
-            <Link href="/subscription">Subscriptions</Link>
             <Link href="/portfolio">Portfolio</Link>
             <a href="https://www.behance.net/iniziosolutionsllc" target="_blank" rel="noopener noreferrer">Behance</a>
             <Link href="/blog">Blog</Link>
             <Link href="/place-an-order">Place an Order</Link>
-            <Link href="/privacy-policy">Privacy Policy</Link>
-            <Link href="/terms-conditions">Terms of Use</Link>
           </div>
 
           <div className="iz-footer__col">
@@ -65,7 +78,10 @@ export default function Footer() {
             © Inizio Solutions {new Date().getFullYear()}. All rights reserved. Designed &amp; Developed by{" "}
             <a href="https://sitechs.co" target="_blank" rel="noopener noreferrer">Sitechs</a>.
           </span>
-          <span>PayPal · Visa · Mastercard · AMEX · Apple Pay · Wire</span>
+          <span className="iz-footer__legal">
+            <Link href="/privacy-policy">Privacy Policy</Link>
+            <Link href="/terms-conditions">Terms &amp; Conditions</Link>
+          </span>
         </div>
       </div>
     </footer>
