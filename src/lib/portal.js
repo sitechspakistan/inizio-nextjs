@@ -1,6 +1,6 @@
-// The customer portal (my.iniziosolutions.com). Server only: the key must never reach the browser.
+// The customer portal (membersarea.iniziosolutions.com). Server only: the key must never reach the browser.
 // Set on the host, or in .env.local on your own computer:
-//   PORTAL_API_URL  e.g. https://my.iniziosolutions.com/api/v1
+//   PORTAL_API_URL  e.g. https://membersarea.iniziosolutions.com/api/v1
 //   PORTAL_API_KEY  the same value as WEBSITE_API_KEY in the portal
 const TIMEOUT = 20000;
 
