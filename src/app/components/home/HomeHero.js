@@ -1,17 +1,17 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { rememberOrder } from "@/lib/metaEvents";
 import { TRUSTPILOT } from "./reviewsData";
 
 // Same fields and endpoint as the /place-an-order form (src/app/components/OrderForm.js):
-// multipart POST to /api/order, which emails the order and redirects to /thank-you.
+// multipart POST to /api/order, which saves the order in the portal, emails the team and redirects to /thank-you.
 const ORDER_TYPES = [
   { label: "Digitizing", value: "Digitizing" },
   { label: "Vector Art", value: "Vector Art" },
   { label: "Patches", value: "Custom Patches" },
 ];
 
-const CARE_OF = ["Muhammad", "Sam Miller", "James baldwin", "Stuart Fountain", "Sam Marcus", "Aiden gray", "John Reed", "Henry Clark"];
 
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // keep in sync with /api/order
@@ -30,13 +30,14 @@ export function Stars() {
   );
 }
 
-export default function HomeHero() {
+export default function HomeHero({ agents = [] }) {
   const [orderType, setOrderType] = useState(ORDER_TYPES[0].value);
   const [fileName, setFileName] = useState("");
   const [dragOver, setDragOver] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const fileRef = useRef(null);
+  const submissionRef = useRef(null);
 
   function validateFile(file) {
     if (!file) return "Please upload your design.";
@@ -68,6 +69,8 @@ export default function HomeHero() {
       setError(msg);
       return;
     }
+    submissionRef.current.value = crypto.randomUUID?.() ?? `${Date.now()}-${Math.random()}`; // lets the server spot a repeated send
+    rememberOrder(submissionRef.current.value, orderType);
     setError("");
     setLoading(true); // native submit continues to /api/order → /thank-you
   }
@@ -132,6 +135,7 @@ export default function HomeHero() {
           encType="multipart/form-data"
           onSubmit={onSubmit}
         >
+          <input ref={submissionRef} type="hidden" name="submission_id" />
           <div className="iz-quote__head">
             <h2>Get a free quote</h2>
             <span className="iz-badge-yellow">Instant Reply</span>
@@ -150,17 +154,19 @@ export default function HomeHero() {
               Phone
               <input type="tel" name="phone" placeholder="Your phone" autoComplete="tel" required />
             </label>
-            <label className="iz-field">
-              Care of
-              <span className="iz-select">
-              <select name="care_of" defaultValue="Care of">
-                <option value="Care of">Select (optional)</option>
-                {CARE_OF.map((c) => (
-                  <option key={c} value={c}>{c}</option>
-                ))}
-              </select>
-              </span>
-            </label>
+            {agents.length > 0 && (
+              <label className="iz-field">
+                Care of
+                <span className="iz-select">
+                <select name="care_of" defaultValue="">
+                  <option value="">Select (optional)</option>
+                  {agents.map((a) => (
+                    <option key={a.id} value={a.id}>{a.name}</option>
+                  ))}
+                </select>
+                </span>
+              </label>
+            )}
           </div>
 
           <fieldset>

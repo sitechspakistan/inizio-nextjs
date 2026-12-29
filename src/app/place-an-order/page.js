@@ -1,3 +1,4 @@
+import { getAgents } from "@/lib/portal";
 import { buildMetadata } from "@/lib/seo";
 import SecondHero from "../components/SecondHero"
 import OrderForm from "../components/OrderForm"
@@ -10,7 +11,9 @@ export const metadata = buildMetadata({
 });
 
 
-export default function placeanorder(){
+export default async function PlaceAnOrder(){
+    const agents = await getAgents();
+
     return(
         <Suspense fallback={<div>Loading...</div>}>
          <SecondHero subheading="Place an Order"
@@ -18,7 +21,7 @@ export default function placeanorder(){
                         heading="Order"
                         description="Tell us what you need and upload your artwork. We'll send back a clean, machine-ready embroidery file, print-ready vector or patch quote fast. Your first order is free." />
         
-        <OrderForm/>
+        <OrderForm agents={agents}/>
         </Suspense>
     )
 }

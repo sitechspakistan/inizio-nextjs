@@ -31,6 +31,7 @@ import Footer from "./includes/Footer";
 import WhatsAppButton from "./components/WhatsappBtn";
 import ChatBot from "./components/ChatBot";
 import SiteMotion from "./components/ui/SiteMotion";
+import MetaPixel from "./components/MetaPixel";
 
 
 // export const metadata = {
@@ -82,6 +83,7 @@ export default function RootLayout({ children }) {
       </head>
 
       <body>
+        <MetaPixel />
 
         <Header />
         <div className="body-overlay"></div>

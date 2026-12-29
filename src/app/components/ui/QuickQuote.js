@@ -1,8 +1,21 @@
-// Short quote form. Sends name/email/phone/type to /place-an-order with GET,
-// which pre-fills the full order form there (same behaviour as before).
+"use client";
+
+import { useRouter } from "next/navigation";
+import { setPendingQuote } from "./pendingQuote";
+
+// Short quote form. Opens /place-an-order with name/email/phone/type already filled in.
+// The details are kept in memory, not in the address, so analytics never receive them.
 export default function QuickQuote({ title = "Get a free quote", button = "Continue to order →", defaultType = "" }) {
+  const router = useRouter();
+
+  function onSubmit(e) {
+    e.preventDefault();
+    setPendingQuote(Object.fromEntries(new FormData(e.currentTarget)));
+    router.push("/place-an-order");
+  }
+
   return (
-    <form action="/place-an-order" method="GET" className="iz-quote iz-qq" aria-label={title}>
+    <form action="/place-an-order" method="GET" onSubmit={onSubmit} className="iz-quote iz-qq" aria-label={title}>
       <div className="iz-quote__head">
         <h2>{title}</h2>
         <span className="iz-badge-yellow">Instant Reply</span>

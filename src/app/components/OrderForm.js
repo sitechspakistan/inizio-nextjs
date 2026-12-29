@@ -2,25 +2,30 @@
 
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { rememberOrder } from "@/lib/metaEvents";
 import { peekPendingLogo, takePendingLogo, validateLogo } from "./ui/pendingLogo";
+import { clearPendingQuote, peekPendingQuote } from "./ui/pendingQuote";
 
-// Same fields and endpoint as before: multipart POST to /api/order → /thank-you.
-// Name / email / phone / type are pre-filled from the quick quote forms (?name=…&type=…).
+// Multipart POST to /api/order → /thank-you. `agents` fills the "Care of" list.
+// Name / email / phone / type are pre-filled from the quick quote forms, or from the address (?type=…).
 const ORDER_TYPES = ["Digitizing", "Vector Art", "Custom Patches"];
-const CARE_OF = ["Muhammad", "Sam Miller", "James baldwin", "Stuart Fountain", "Sam Marcus", "Aiden gray", "John Reed", "Henry Clark"];
 
-export default function OrderForm() {
+export default function OrderForm({ agents = [] }) {
   const searchParams = useSearchParams();
-  const typeParam = searchParams.get("type");
+  const [quote] = useState(peekPendingQuote);
+  const prefill = (key) => quote?.[key] || searchParams.get(key) || "";
+  const typeParam = prefill("type");
   const [orderType, setOrderType] = useState(ORDER_TYPES.includes(typeParam) ? typeParam : ORDER_TYPES[0]);
   const [fileName, setFileName] = useState(() => peekPendingLogo()?.name || "");
   const [dragOver, setDragOver] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const fileRef = useRef(null);
+  const submissionRef = useRef(null);
 
   // Attach a logo dropped in the "Upload a logo" banner on another page.
   useEffect(() => {
+    clearPendingQuote();
     const file = takePendingLogo();
     if (!file || !fileRef.current) return;
     const transfer = new DataTransfer();
@@ -51,6 +56,8 @@ export default function OrderForm() {
       setError(msg);
       return;
     }
+    submissionRef.current.value = crypto.randomUUID?.() ?? `${Date.now()}-${Math.random()}`; // lets the server spot a repeated send
+    rememberOrder(submissionRef.current.value, orderType);
     setError("");
     setLoading(true);
   }
@@ -66,6 +73,7 @@ export default function OrderForm() {
           onSubmit={onSubmit}
           aria-label="Place an order"
         >
+          <input ref={submissionRef} type="hidden" name="submission_id" />
           <div className="iz-quote__head">
             <h2>Order details</h2>
             <span className="iz-badge-yellow">Instant Reply</span>
@@ -74,27 +82,29 @@ export default function OrderForm() {
           <div className="iz-fields">
             <label className="iz-field">
               Name
-              <input type="text" name="name" placeholder="Your name" autoComplete="name" required defaultValue={searchParams.get("name") || ""} />
+              <input type="text" name="name" placeholder="Your name" autoComplete="name" required defaultValue={prefill("name")} />
             </label>
             <label className="iz-field">
               Email
-              <input type="email" name="email" placeholder="you@company.com" autoComplete="email" required defaultValue={searchParams.get("email") || ""} />
+              <input type="email" name="email" placeholder="you@company.com" autoComplete="email" required defaultValue={prefill("email")} />
             </label>
             <label className="iz-field">
               Phone
-              <input type="tel" name="phone" placeholder="Your phone" autoComplete="tel" required defaultValue={searchParams.get("phone") || ""} />
+              <input type="tel" name="phone" placeholder="Your phone" autoComplete="tel" required defaultValue={prefill("phone")} />
             </label>
-            <label className="iz-field">
-              Care of
-              <span className="iz-select">
-              <select name="care_of" defaultValue="Care of">
-                <option value="Care of">Select (optional)</option>
-                {CARE_OF.map((c) => (
-                  <option key={c} value={c}>{c}</option>
-                ))}
-              </select>
-              </span>
-            </label>
+            {agents.length > 0 && (
+              <label className="iz-field">
+                Care of
+                <span className="iz-select">
+                <select name="care_of" defaultValue="">
+                  <option value="">Select (optional)</option>
+                  {agents.map((a) => (
+                    <option key={a.id} value={a.id}>{a.name}</option>
+                  ))}
+                </select>
+                </span>
+              </label>
+            )}
           </div>
 
           <fieldset>

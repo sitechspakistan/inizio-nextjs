@@ -1,9 +1,33 @@
 import { money, planLabel } from "@/app/components/subscription/plans";
 import { escapeHtml, sendMail } from "@/lib/mail";
+import { portal, portalPost, portalReady } from "@/lib/portal";
 import { isStripeSignature, stripe } from "@/lib/stripe";
 
-// Stripe calls this for every paid invoice. On a new subscription's first one, the team gets the
-// customer's details to set up the client area, and the customer gets a confirmation.
+/** Creates the customer and active plan in the portal, which emails the login details. Safe to repeat. */
+async function saveInPortal(d, invoice, subscriptionId) {
+  const plans = await portal("/subscription-plans", { cache: "no-store" });
+  const plan = plans.find((p) => String(p.designs_per_month) === d.plan);
+  if (!plan) {
+    const error = new Error(`The portal has no active plan with ${d.plan} designs.`);
+    error.status = 422;
+    throw error;
+  }
+  const saved = await portalPost("/subscriptions", {
+    name: d.name,
+    email: invoice.customer_email,
+    phone: d.phone,
+    company: d.company,
+    plan_id: plan.id,
+    billing_cycle: d.billing,
+    amount_paid: invoice.amount_paid / 100,
+    stripe_subscription_id: subscriptionId,
+    stripe_invoice_id: invoice.id,
+  });
+  return saved.subscription_number;
+}
+
+// Stripe calls this for every paid invoice. On a new subscription's first one, the plan is created in
+// the portal and the team is told. Renewals go from Stripe straight to the portal's own webhook.
 export async function POST(req) {
   const body = await req.text();
   if (!isStripeSignature(body, req.headers.get("stripe-signature"), process.env.STRIPE_WEBHOOK_SECRET)) {
@@ -33,14 +57,30 @@ export async function POST(req) {
   const email = invoice.customer_email || "";
   const paid = money(invoice.amount_paid / 100);
 
+  let number = "";
+  let problem = "The portal is not connected (PORTAL_API_URL or PORTAL_API_KEY is missing).";
+  if (portalReady()) {
+    try {
+      number = await saveInPortal(d, invoice, subscriptionId);
+    } catch (error) {
+      console.error("PORTAL SUBSCRIPTION ERROR:", error);
+      if (error.status !== 422) {
+        return Response.json({ error: "Portal failed" }, { status: 500 }); // Stripe will try again later
+      }
+      problem = error.message; // trying again won't help, so the team has to step in
+    }
+  }
+
   try {
     await sendMail({
       to: process.env.EMAIL_TO,
       replyTo: email,
-      subject: `New Subscriber – ${plan} – ${d.company}`,
+      subject: `${number ? `New Subscriber ${number}` : "ACTION NEEDED: New Subscriber"} – ${plan} – ${d.company}`,
       html: `
         <h3>New paid subscription</h3>
-        <p>Please create this customer’s client area and email them their access.</p>
+        ${number
+          ? `<p>The plan is active in the portal as <strong>${escapeHtml(number)}</strong>, and the portal emails the customer their login details.</p>`
+          : `<p><strong>This customer has paid, but the portal could not create their plan.</strong> Please add it by hand and send them their access. Reason: ${escapeHtml(problem)}</p>`}
         <p><strong>Plan:</strong> ${escapeHtml(plan)}</p>
         <p><strong>Paid today:</strong> ${paid}</p>
         <p><strong>Name:</strong> ${escapeHtml(d.name)}</p>
@@ -55,6 +95,8 @@ export async function POST(req) {
     console.error("SUBSCRIBER EMAIL ERROR:", error);
     return Response.json({ error: "Email failed" }, { status: 500 }); // Stripe will try again later
   }
+
+  if (number) return Response.json({ received: true }); // the portal emails the customer
 
   try {
     await sendMail({

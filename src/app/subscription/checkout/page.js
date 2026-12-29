@@ -23,7 +23,7 @@ export default async function Checkout({ searchParams }) {
                 crumb="Checkout"
                 title="Start your"
                 highlight="plan"
-                description="Fill in your details and pay by card. We then set up your client area and email you the access."
+                description="Fill in your details and pay by card. We then email you the login details for your client area."
             />
             <CheckoutForm stripeKey={process.env.STRIPE_PUBLISHABLE_KEY} />
         </PlanProvider>

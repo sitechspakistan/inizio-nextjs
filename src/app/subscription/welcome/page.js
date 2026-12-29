@@ -2,6 +2,7 @@ import Link from "next/link";
 import { buildMetadata } from "@/lib/seo";
 import { stripe, stripeReady } from "@/lib/stripe";
 import StatusPage from "../../components/ui/StatusPage";
+import TrackConversion from "../../components/TrackConversion";
 
 export const metadata = {
     ...buildMetadata({
@@ -12,22 +13,22 @@ export const metadata = {
     robots: { index: false },
 };
 
-/** Asks Stripe how the payment ended: "paid", "failed" or "unknown". */
+/** Asks Stripe how the payment ended: "paid" (with the amount in cents), "failed" or "unknown". */
 async function paymentResult(id) {
-    if (!stripeReady() || typeof id !== "string" || !/^pi_\w+$/.test(id)) return "unknown";
+    if (!stripeReady() || typeof id !== "string" || !/^pi_\w+$/.test(id)) return { result: "unknown" };
     try {
-        const { status } = await stripe(`payment_intents/${id}`);
-        if (status === "succeeded") return "paid";
-        return status === "requires_payment_method" || status === "canceled" ? "failed" : "unknown";
+        const { status, amount } = await stripe(`payment_intents/${id}`);
+        if (status === "succeeded") return { result: "paid", cents: amount };
+        return { result: status === "requires_payment_method" || status === "canceled" ? "failed" : "unknown" };
     } catch (error) {
         console.error("WELCOME PAGE ERROR:", error);
-        return "unknown";
+        return { result: "unknown" };
     }
 }
 
 export default async function Welcome({ searchParams }) {
     const { payment_intent } = await searchParams; // added by Stripe
-    const result = await paymentResult(payment_intent);
+    const { result, cents } = await paymentResult(payment_intent);
 
     if (result === "failed") {
         return (
@@ -58,14 +59,16 @@ export default async function Welcome({ searchParams }) {
     }
 
     return (
+        <>
+        <TrackConversion paymentId={payment_intent} cents={cents} />
         <StatusPage
             icon="✓"
             title="Your plan"
             highlight="is active!"
             actions={<Link href="/" className="iz-btn iz-btn--ink">Back to home</Link>}
         >
-            Thank you for subscribing. We’re setting up your client area and will email you the access, so you can place your orders
-            there. If you have any questions, email us at orders@iniziosolutions.com.
+            Thank you for subscribing. We’re emailing you your login details for your client area, where you place your orders. If you have any questions, email us at orders@iniziosolutions.com.
         </StatusPage>
+        </>
     );
 }

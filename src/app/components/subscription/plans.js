@@ -1,5 +1,6 @@
 // Subscription plans. Used by the page, the checkout, the JSON-LD and the API routes,
 // so prices only ever need changing here. `price` is the monthly price in USD.
+// Keep the prices the same as in the portal (Subscriptions > Manage plans).
 // The checkout charges these prices: /api/checkout creates the matching price in Stripe by itself.
 export const PLANS = [
   { designs: 10, price: 70 },
@@ -57,7 +58,7 @@ export function planLabel(value, billing) {
 export const SUBSCRIPTION_FAQS = [
   {
     q: "How do I subscribe?",
-    a: "Choose monthly or yearly billing, select your plan, then fill in your details and card on one secure page. We then set up your client area and email you the access, so you can place your first order.",
+    a: "Choose monthly or yearly billing, select your plan, then fill in your details and card on one secure page. We then email you the login details for your client area, so you can place your first order.",
   },
   {
     q: "What is the client area?",

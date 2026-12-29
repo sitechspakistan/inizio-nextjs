@@ -1,6 +1,7 @@
 import { DESIGN_SIZE, PLANS, billingPeriod, chargeCents } from "@/app/components/subscription/plans";
 import { STATES, countryName } from "@/app/components/subscription/places";
 import { isEmail } from "@/lib/mail";
+import { portalPost, portalReady } from "@/lib/portal";
 import { stripe, stripeReady } from "@/lib/stripe";
 
 /** Finds the plan's price in Stripe, creating it the first time or after a price change in plans.js. */
@@ -22,9 +23,20 @@ async function priceId(plan, billing) {
   return created.id;
 }
 
+/** False when this email already has a plan. If the portal can't answer, the sale goes ahead. */
+async function canSubscribe(email) {
+  if (!portalReady()) return true;
+  try {
+    return (await portalPost("/subscriptions/check", { email })).can_subscribe;
+  } catch (error) {
+    console.error("PORTAL CHECK ERROR:", error);
+    return true;
+  }
+}
+
 // Creates the customer and an unpaid subscription, and returns the secret the checkout page
 // needs to charge the card. Card details go straight from the browser to Stripe, never here.
-// Once paid, /api/stripe-webhook emails the details to the team.
+// Once paid, /api/stripe-webhook creates the plan in the portal.
 export async function POST(req) {
   let formData;
   try {
@@ -54,6 +66,10 @@ export async function POST(req) {
   if (!stripeReady()) {
     console.error("CHECKOUT: STRIPE_SECRET_KEY is not set");
     return Response.json({ error: "Card payment isn’t available right now. Please email orders@iniziosolutions.com to subscribe." }, { status: 503 });
+  }
+
+  if (!(await canSubscribe(email))) {
+    return Response.json({ error: "This email can’t start a new plan, usually because it already has one. Your card wasn’t charged. To change your plan, email orders@iniziosolutions.com." }, { status: 409 });
   }
 
   try {

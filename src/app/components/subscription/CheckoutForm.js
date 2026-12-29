@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { trackPurchase } from "@/lib/metaEvents";
 import { usePlan } from "./PlanContext";
 import BillingSwitch from "./BillingSwitch";
 import SizeNote from "./SizeNote";
@@ -127,7 +128,10 @@ export default function CheckoutForm({ stripeKey }) {
       confirmParams: { return_url: `${window.location.origin}/subscription/welcome` },
     });
     if (payError) return payError.message;
-    if (paymentIntent?.status === "succeeded") return "";
+    if (paymentIntent?.status === "succeeded") {
+      trackPurchase(paymentIntent.id, amount);
+      return "";
+    }
     return "Your payment is still being confirmed. Please don’t pay again. We’ll email you as soon as it clears.";
   }
 
@@ -156,8 +160,8 @@ export default function CheckoutForm({ stripeKey }) {
             <span className="iz-status__icon" aria-hidden="true">✓</span>
             <h2>Your plan is active!</h2>
             <p>
-              We received your payment of {total} for {current.designs} designs a month. We’re setting up your client area and will
-              email you the access, so you can place your orders there.
+              We received your payment of {total} for {current.designs} designs a month. Check your email
+              in a few minutes for your login details, then place your orders in your client area.
             </p>
             <p>Questions? Email orders@iniziosolutions.com or call +1 (302) 779-1338.</p>
             <Link href="/" className="iz-btn iz-btn--ink">Back to home</Link>
@@ -192,7 +196,7 @@ export default function CheckoutForm({ stripeKey }) {
                   <input type="tel" name="phone" autoComplete="tel" maxLength={40} required />
                 </label>
               </div>
-              <p className="iz-checkout__hint">We’ll send your client area access to this email.</p>
+              <p className="iz-checkout__hint">We’ll send your client area login details to this email.</p>
 
               <h2>Company address</h2>
               <label className="iz-field">

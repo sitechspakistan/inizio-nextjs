@@ -1,3 +1,4 @@
+import { getAgents } from "@/lib/portal";
 import { buildMetadata } from "@/lib/seo";
 import HomeHero from "./components/home/HomeHero";
 import HowItWorks from "./components/home/HowItWorks";
@@ -95,13 +96,15 @@ const faqSchema = {
   })),
 };
 
-export default function Home() {
+export default async function Home() {
+  const agents = await getAgents();
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeSchema), }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema), }} />
 
-      <HomeHero />
+      <HomeHero agents={agents} />
       <HowItWorks />
       <ServicesTabs />
       <AutoVsManual />
