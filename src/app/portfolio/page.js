@@ -1,3 +1,4 @@
+import Breadcrumbs from "@/app/components/ui/Breadcrumbs";
 import { buildMetadata } from "@/lib/seo";
 import SecondHero from "../components/SecondHero"
 import Portfolio from "../components/Portfolio"
@@ -13,6 +14,7 @@ export const metadata = buildMetadata({
 export default function portfolio() {
     return (
         <>
+            <Breadcrumbs trail={[["Portfolio", "/portfolio"]]} />
             <SecondHero subheading="Our Portfolio"
                 headingone={"Our"}
                 heading="Portfolio"

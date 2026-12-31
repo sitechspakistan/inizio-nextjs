@@ -6,10 +6,17 @@ const SAMPLES = [
   { src: "/assets/images/home/patch-embroidered-empire.webp", alt: "Embroidered Empire Dragway patches" },
 ];
 
+const FACTS = [
+  ["4–5 hours", "standard delivery"],
+  ["$0", "first order under 6,000 stitches"],
+  ["24/7", "free quotes"],
+];
+
 /** "Upload a logo" banner used on the home, service, pricing, portfolio and city pages. */
 export default function Cta({
   title = "Ready to transform your artwork into a perfect stitch file?",
   body = "Upload your logo and let our experts prepare a flawless embroidery file for you.",
+  facts = FACTS,
 }) {
   return (
     <section className="iz-root iz-cta">
@@ -18,9 +25,9 @@ export default function Cta({
           <h2>{title}</h2>
           <p>{body}</p>
           <ul className="iz-cta__facts">
-            <li><strong>4–5 hours</strong>standard delivery</li>
-            <li><strong>$0</strong>first order under 6,000 stitches</li>
-            <li><strong>24/7</strong>free quotes</li>
+            {facts.map(([value, label]) => (
+              <li key={value}><strong>{value}</strong>{label}</li>
+            ))}
           </ul>
           <div className="iz-cta__samples">
             {SAMPLES.map((s) => (

@@ -1,6 +1,6 @@
 import { buildMetadata } from "@/lib/seo";
 import SecondHero from "../components/SecondHero"
-import { Suspense } from "react"
+import Breadcrumbs from "../components/ui/Breadcrumbs"
 
 export const metadata = buildMetadata({
     title: "Terms & Conditions | Inizio Solutions",
@@ -13,7 +13,7 @@ export default function TermConditons() {
     return (
 
         <>
-            <Suspense fallback={<div>Loading...</div>}>
+            <Breadcrumbs trail={[["Terms & Conditions", "/terms-conditions"]]} />
                 <SecondHero subheading="Terms & Conditions"
                     headingone={"Terms & Conditions"}
                     heading=""
@@ -66,9 +66,6 @@ export default function TermConditons() {
 
                     </div>
                 </section>
-
-
-            </Suspense >
 
         </>
 

@@ -1,4 +1,7 @@
+import Breadcrumbs from "@/app/components/ui/Breadcrumbs";
 import { buildMetadata } from "@/lib/seo";
+import { SAME_AS, faqPage } from "@/lib/schema";
+import { DIGITIZING_FAQS } from "@/app/components/faqs/faqData";
 import PortfolioSec from "@/app/components/PortfolioSec";
 import ContentOne from "../../components/ContentOne";
 import InnerHero from "../../components/InnerHero";
@@ -9,7 +12,7 @@ import ContactForm from "@/app/components/ContactForm";
 
 
 export const metadata = buildMetadata({
-    title: "Top Quality Vector Art Conversion Services",
+    title: "Vector Art Conversion: AI, EPS & SVG | Inizio",
     description: "Manual raster-to-vector redraws in AI, EPS, SVG & PDF for screen printing, DTF, vinyl and engraving. Fast turnaround and your first order free.",
     canonical: "https://www.iniziosolutions.com/services/vector-art",
 });
@@ -25,10 +28,7 @@ const vectorSchema =
         "name": "Inizio Solutions",
         "url": "https://www.iniziosolutions.com",
         "logo": "https://www.iniziosolutions.com/assets/images/inizo-logo-removebg-preview.png",
-        "sameAs": [
-            "https://www.facebook.com/iniziosolutionsllc",
-            "https://www.instagram.com/iniziosolutions"
-        ]
+        "sameAs": SAME_AS
     },
     "serviceType": "Vector Art & Raster to Vector Conversion",
     "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.6", "reviewCount": "23", "bestRating": "5" },
@@ -43,53 +43,7 @@ const vectorSchema =
     }
 }
 
-const faqsSchema = {
-    "@context": "https://schema.org/",
-    "@type": "FAQPage",
-    "mainEntity": [
-        {
-            "@type": "Question",
-            "name": "What are the acceptable file formats should I provide to ensure the highest-quality digitizing results?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "You can send us your artwork in a variety of formats, including .jpg, .jpeg, .gif, .bmp, .tif, .ai, and .eps. For faster uploading and smaller file sizes, .jpeg and .gif are usually the most convenient options.\n"
-            }
-        },
-        {
-            "@type": "Question",
-            "name": " Do you provide digitized embroidery files in specialized or custom formats if needed?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Yes, we can provide your digitized embroidery files in any specialized or custom format you need. DST is our standard delivery format, we can supply any file format based on your  machine’s specific requirements."
-            }
-        },
-        {
-            "@type": "Question",
-            "name": " What is the turnaround time for embroidery digitizing or other services?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "The turnaround time is based on the complexity of the image you send us. We offer a super-fast turnaround time of 4–5 hours. If you let us know your emergency, top priority will be given to your job."
-            }
-        },
-        {
-            "@type": "Question",
-            "name": "Do you offer free revisions with your embroidery digitizing or other services?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Yes, InizioSolutions offers unlimited free revisions to ensure you get exactly the result you want. Your satisfaction is our top priority."
-            }
-        },
-        {
-            "@type": "Question",
-            "name": "Can I use vector art services for screen printing and embroidery?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Yes, absolutely, our vector files are embroidery and print-ready, making them perfect for screen printing, sublimation, and even for embroidery."
-            }
-        }
-    ]
-
-}
+const faqsSchema = faqPage(DIGITIZING_FAQS);
 
 export default function vector() {
 
@@ -99,7 +53,8 @@ export default function vector() {
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(vectorSchema), }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqsSchema), }} />
 
-            <InnerHero subheading="Vector Art Conversion" headingone={"Vector Art"} headingtwo="conversion" paragraph="Convert any low-resolution image into a crisp,
+            <Breadcrumbs trail={[["Services", "/services"], ["Vector Art Conversion", "/services/vector-art"]]} />
+            <InnerHero subheading="Vector Art Conversion" headingone={"Vector Art"} headingtwo="Conversion" paragraph="Convert any low-resolution image into a crisp,
              scalable vector file. Our manual raster-to-vector conversion ensures print-ready artwork (AI, EPS, PDF) for all your 
              printing and engraving needs."/>
             <ContentOne subheading={"Inizio Solutions"}

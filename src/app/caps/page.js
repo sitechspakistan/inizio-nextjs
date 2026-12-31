@@ -1,3 +1,4 @@
+import Breadcrumbs from "@/app/components/ui/Breadcrumbs";
 import Link from "next/link";
 import { buildMetadata } from "@/lib/seo";
 import PageHero from "../components/ui/PageHero";
@@ -41,6 +42,7 @@ const FAQS = [
 export default function CapsPage() {
   return (
     <>
+      <Breadcrumbs trail={[["Caps", "/caps"]]} />
       <PageHero
         crumb="Caps"
         title="Blank and custom"

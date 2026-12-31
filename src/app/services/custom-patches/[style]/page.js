@@ -1,3 +1,4 @@
+import Breadcrumbs from "@/app/components/ui/Breadcrumbs";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { buildMetadata } from "@/lib/seo";
@@ -48,6 +49,7 @@ export default async function PatchStylePage({ params }) {
 
   return (
     <>
+      <Breadcrumbs trail={[["Services", "/services"], ["Custom Patches", "/services/custom-patches"], [s.name, `/services/custom-patches/${s.slug}`]]} />
       <PageHero
         crumb={<><Link href="/services/custom-patches">Patches</Link> / {s.name}</>}
         title={title}

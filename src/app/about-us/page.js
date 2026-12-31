@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { buildMetadata } from "@/lib/seo";
+import { SAME_AS } from "@/lib/schema";
 import PageHero from "../components/ui/PageHero";
 import FaqList from "../components/ui/FaqList";
 import InfoCards from "../components/ui/InfoCards";
@@ -36,14 +37,7 @@ const SCHEMA = {
         postalCode: "19713",
         addressCountry: "US",
       },
-      sameAs: [
-        "https://www.facebook.com/iniziosolutionsllc/",
-        "https://www.instagram.com/iniziosolutions/",
-        "https://www.linkedin.com/company/iniziosolutions/",
-        "https://x.com/Iniziosolutions",
-        "https://www.behance.net/iniziosolutionsllc",
-        TRUSTPILOT.url,
-      ],
+      sameAs: SAME_AS,
     },
     { "@type": "AboutPage", url: URL, name: "About Inizio Solutions", about: { "@id": "https://www.iniziosolutions.com/#organization" } },
     {

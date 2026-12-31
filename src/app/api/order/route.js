@@ -2,11 +2,24 @@ import { randomUUID } from "node:crypto";
 import { escapeHtml, isEmail, sendMail } from "@/lib/mail";
 import { getAgents, portal, portalReady } from "@/lib/portal";
 
-const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 const SERVICES = { Digitizing: "digitizing", "Vector Art": "vector", "Custom Patches": "patches" };
 const CAPS = "Caps";
 const EMAIL_ONLY = [CAPS, "Custom Embroidery"]; // the portal has no service for these yet, so they are only emailed
+
+/** Reads the file's first bytes, because its name and the type the browser reports can both be wrong. "" when not accepted. */
+async function realType(file) {
+  const start = Buffer.from(await file.slice(0, 1024).arrayBuffer());
+  if (start.subarray(0, 3).equals(Buffer.from([0xff, 0xd8, 0xff]))) return "image/jpeg";
+  if (start.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return "image/png";
+  if (start.toString("latin1", 0, 4) === "RIFF" && start.toString("latin1", 8, 12) === "WEBP") return "image/webp";
+  if (start.includes("%PDF-")) return "application/pdf";
+  return "";
+}
+
+/** Sends the customer to the order form, which shows the matching message from src/lib/orderErrors.js. */
+const refuse = (error, orderType = "") =>
+  new Response(null, { status: 303, headers: { Location: `/place-an-order?${new URLSearchParams({ error, type: orderType })}` } });
 
 /** Saves the order in the portal, which also emails the customer their login details. Returns the order number. */
 async function saveInPortal(order, key) {
@@ -36,7 +49,7 @@ export async function POST(req) {
   try {
     formData = await req.formData();
   } catch {
-    return new Response("Invalid form data", { status: 400 });
+    return refuse("missing");
   }
 
   const field = (key, max) => {
@@ -59,13 +72,13 @@ export async function POST(req) {
   const hasFile = order.file instanceof File && order.file.size > 0;
 
   if (!order.name || !isEmail(order.email) || !order.phone || !(emailOnly || SERVICES[order.orderType]) || !order.message || !(hasFile || isCaps)) {
-    return new Response("Missing required fields", { status: 400 });
+    return refuse("missing", order.orderType);
   }
-  if (hasFile && !ALLOWED_TYPES.includes(order.file.type)) {
-    return new Response("Only image and pdf files allowed", { status: 400 });
-  }
-  if (hasFile && order.file.size > MAX_FILE_SIZE) {
-    return new Response("File too large", { status: 400 });
+  if (hasFile) {
+    if (order.file.size > MAX_FILE_SIZE) return refuse("size", order.orderType);
+    const type = await realType(order.file);
+    if (!type) return refuse("type", order.orderType);
+    if (type !== order.file.type) order.file = new File([order.file], order.file.name, { type });
   }
 
   const careOf = field("care_of", 20);
@@ -114,7 +127,7 @@ export async function POST(req) {
   }
 
   if (!orderNumber && !emailed) {
-    return new Response("Order submission failed", { status: 500 });
+    return refuse("failed", order.orderType);
   }
   return new Response(null, { status: 303, headers: { Location: "/thank-you" } });
 }

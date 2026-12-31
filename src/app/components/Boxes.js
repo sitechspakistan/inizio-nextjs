@@ -7,7 +7,12 @@ const BOXES = [
   { stat: "5", title: "Secure payments", body: "We accept payments made using PayPal, Credit Cards, Debit Cards, Apple Pay, AMEX and Wire Transfers." },
 ];
 
-export default function Boxes() {
+// Patches are made and shipped, so the digital file times don't apply to them.
+const PATCH_TIME = { stat: "7–10", title: "Days to ship", body: "You get a sample to review in 1–2 days. We ship 7–10 days after you approve it. The minimum order is 50 patches." };
+
+export default function Boxes({ patches = false }) {
+  const boxes = patches ? BOXES.map((b) => (b.title === "Fast turnaround" ? PATCH_TIME : b)) : BOXES;
+
   return (
     <section className="iz-root iz-container iz-section iz-why">
       <div className="iz-section-head iz-reveal">
@@ -15,7 +20,7 @@ export default function Boxes() {
         <h2 className="iz-h2">We deliver creative solutions that simplify every step.</h2>
       </div>
       <div className="iz-why__grid">
-        {BOXES.map((b, i) => (
+        {boxes.map((b, i) => (
           <div key={b.title} className="iz-why__card iz-reveal" style={{ "--d": i % 3 }}>
             <span>{b.stat}</span>
             <h3>{b.title}</h3>

@@ -1,4 +1,7 @@
+import Breadcrumbs from "@/app/components/ui/Breadcrumbs";
 import { buildMetadata } from "@/lib/seo";
+import { SAME_AS, faqPage } from "@/lib/schema";
+import { DIGITIZING_FAQS } from "@/app/components/faqs/faqData";
 import InnerHero from "../../components/InnerHero";
 import ContentOne from "../../components/ContentOne";
 import PortfolioSec from "../../components/PortfolioSec";
@@ -10,7 +13,7 @@ import ContactForm from "../../components/ContactForm";
 
 
 export const metadata = buildMetadata({
-    title: "Top Quality Embroidery Digitizing Services",
+    title: "Embroidery Digitizing Services: DST & PES | Inizio",
     description: "Hand-digitized DST, PES & EXP files for caps, left chest, jackets and patches. Clean stitch-outs, free edits, rush available. First order free.",
     canonical: "https://www.iniziosolutions.com/services/embroidery-digitizing",
 });
@@ -26,10 +29,7 @@ const digitizingSchema = {
         "name": "Inizio Solutions",
         "url": "https://www.iniziosolutions.com",
         "logo": "https://www.iniziosolutions.com/assets/images/inizo-logo-removebg-preview.png",
-        "sameAs": [
-            "https://www.facebook.com/iniziosolutionsllc",
-            "https://www.instagram.com/iniziosolutions"
-        ]
+        "sameAs": SAME_AS
     },
 
     "serviceType": "Embroidery Digitizing Services",
@@ -58,53 +58,7 @@ const digitizingSchema = {
     }
 }
 
-const faqsSchema = {
-    "@context": "https://schema.org/",
-    "@type": "FAQPage",
-    "mainEntity": [
-        {
-            "@type": "Question",
-            "name": "What are the acceptable file formats should I provide to ensure the highest-quality digitizing results?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "You can send us your artwork in a variety of formats, including .jpg, .jpeg, .gif, .bmp, .tif, .ai, and .eps. For faster uploading and smaller file sizes, .jpeg and .gif are usually the most convenient options.\n"
-            }
-        },
-        {
-            "@type": "Question",
-            "name": " Do you provide digitized embroidery files in specialized or custom formats if needed?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Yes, we can provide your digitized embroidery files in any specialized or custom format you need. DST is our standard delivery format, we can supply any file format based on your  machine’s specific requirements."
-            }
-        },
-        {
-            "@type": "Question",
-            "name": " What is the turnaround time for embroidery digitizing or other services?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "The turnaround time is based on the complexity of the image you send us. We offer a super-fast turnaround time of 4–5 hours. If you let us know your emergency, top priority will be given to your job."
-            }
-        },
-        {
-            "@type": "Question",
-            "name": "Do you offer free revisions with your embroidery digitizing or other services?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Yes, InizioSolutions offers unlimited free revisions to ensure you get exactly the result you want. Your satisfaction is our top priority."
-            }
-        },
-        {
-            "@type": "Question",
-            "name": "Can I use vector art services for screen printing and embroidery?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Yes, absolutely, our vector files are embroidery and print-ready, making them perfect for screen printing, sublimation, and even for embroidery."
-            }
-        }
-    ]
-
-}
+const faqsSchema = faqPage(DIGITIZING_FAQS);
 
 
 export default function Digitizing() {
@@ -114,6 +68,7 @@ export default function Digitizing() {
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqsSchema), }} />
 
 
+            <Breadcrumbs trail={[["Services", "/services"], ["Embroidery Digitizing", "/services/embroidery-digitizing"]]} />
             <InnerHero subheading="Embroidery Digitizing" headingone={"Embroidery"} headingtwo="Digitizing"
                 paragraph="Get your designs stitch-ready with our expert embroidery digitizing service. We convert any logo or artwork into 
             DST, PES files with perfect stitch quality and fast turnaround, ensuring flawless machine embroidery." />

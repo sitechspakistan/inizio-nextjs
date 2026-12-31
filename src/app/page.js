@@ -1,6 +1,7 @@
 import { getAgents } from "@/lib/portal";
 import { isNewYear } from "@/lib/newYear";
 import { buildMetadata } from "@/lib/seo";
+import { SAME_AS } from "@/lib/schema";
 import HomeHero from "./components/home/HomeHero";
 import HowItWorks from "./components/home/HowItWorks";
 import ServicesTabs from "./components/home/ServicesTabs";
@@ -12,7 +13,7 @@ import { HOME_FAQS } from "./components/home/faqData";
 
 
 export const metadata = buildMetadata({
-    title: "Top Quality Embroidery Digitizing & Vector Art Services",
+    title: "Embroidery Digitizing from $8 & Vector Art | Inizio",
     description: "Hand-digitized embroidery files from $8, vector art and custom patches for decorators and print shops. Fast turnaround. First order free. Get a quote.",
     canonical: "https://www.iniziosolutions.com",
 });
@@ -49,10 +50,7 @@ const homeSchema = {
         "availableLanguage": "en",
         "email": "orders@iniziosolutions.com"
       },
-      "sameAs": [
-        "https://www.facebook.com/iniziosolutionsllc",
-        "https://www.instagram.com/iniziosolutions"
-      ]
+      "sameAs": SAME_AS
     },
 
     {

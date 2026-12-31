@@ -1,28 +1,29 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { rememberOrder } from "@/lib/metaEvents";
 import { peekPendingLogo, takePendingLogo, validateLogo } from "./ui/pendingLogo";
+import { ORDER_ERRORS } from "@/lib/orderErrors";
 import { clearPendingQuote, peekPendingQuote } from "./ui/pendingQuote";
 
 // Multipart POST to /api/order → /thank-you. `agents` fills the "Care of" list.
-// Name / email / phone / type are pre-filled from the quick quote forms, or from the address (?type=…).
+// Name / email / phone / type are pre-filled from the quick quote forms, or from the address (?type=…, given as `params`).
+// ?error=… comes back from /api/order when the server refuses an order.
 const ORDER_TYPES = ["Digitizing", "Vector Art", "Custom Patches", "Custom Embroidery", "Caps"];
 const HINTS = {
   Caps: "Blank or embroidered, cap style, color, quantity, deadline…",
   "Custom Embroidery": "Item, color, sizes, quantity, logo placement, deadline…",
 };
 
-export default function OrderForm({ agents = [] }) {
-  const searchParams = useSearchParams();
+export default function OrderForm({ agents = [], params = {} }) {
+  const param = (key) => (typeof params[key] === "string" ? params[key] : "");
   const [quote] = useState(peekPendingQuote);
-  const prefill = (key) => quote?.[key] || searchParams.get(key) || "";
+  const prefill = (key) => quote?.[key] || param(key);
   const typeParam = prefill("type");
   const [orderType, setOrderType] = useState(ORDER_TYPES.includes(typeParam) ? typeParam : ORDER_TYPES[0]);
   const [fileName, setFileName] = useState(() => peekPendingLogo()?.name || "");
   const [dragOver, setDragOver] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState(ORDER_ERRORS[param("error")] || "");
   const [loading, setLoading] = useState(false);
   const fileRef = useRef(null);
   const submissionRef = useRef(null);
@@ -82,7 +83,7 @@ export default function OrderForm({ agents = [] }) {
           <input ref={submissionRef} type="hidden" name="submission_id" />
           <div className="iz-quote__head">
             <h2>Order details</h2>
-            <span className="iz-badge-yellow">Instant Reply</span>
+            <span className="iz-badge-yellow">Replies 24/7</span>
           </div>
 
           <div className="iz-fields">
@@ -100,10 +101,10 @@ export default function OrderForm({ agents = [] }) {
             </label>
             {agents.length > 0 && (
               <label className="iz-field">
-                Care of
+                Who do you usually work with? (optional)
                 <span className="iz-select">
                 <select name="care_of" defaultValue="">
-                  <option value="">Select (optional)</option>
+                  <option value="">Select</option>
                   {agents.map((a) => (
                     <option key={a.id} value={a.id}>{a.name}</option>
                   ))}

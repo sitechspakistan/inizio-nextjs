@@ -148,7 +148,7 @@ export function Pricing() {
         <span className="iz-eyebrow">Pricing</span>
         <h2 className="iz-h2">Clear prices. First order free.</h2>
       </div>
-      <div className="iz-pricing__grid">
+      <div className="iz-pricing__grid iz-pricing__grid--four">
         <div className="iz-price iz-reveal" style={{ "--d": 0 }}>
           <span className="iz-price__name">Embroidery Digitizing</span>
           <span className="iz-price__amount">
@@ -175,6 +175,14 @@ export function Pricing() {
           </span>
           <span className="iz-price__desc">Priced by complexity. Simple text logos from $12. AI, EPS, SVG or PDF.</span>
           <a href="#quote" className="iz-btn iz-btn--outline">Get a quote</a>
+        </div>
+        <div className="iz-price iz-reveal" style={{ "--d": 3 }}>
+          <span className="iz-price__name">Custom Patches</span>
+          <span className="iz-price__amount">
+            $3.90<small> / patch</small>
+          </span>
+          <span className="iz-price__desc">3-inch embroidered patches from $3.90 each for 50, down to $1.70 each for 1,000.</span>
+          <Link href="/pricing" className="iz-btn iz-btn--outline">See patch prices</Link>
         </div>
       </div>
       <p className="iz-pricing__foot">

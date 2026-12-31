@@ -1,4 +1,6 @@
+import Breadcrumbs from "@/app/components/ui/Breadcrumbs";
 import { buildMetadata } from "@/lib/seo";
+import { SAME_AS } from "@/lib/schema";
 import Boxes from "../components/Boxes";
 import ContactForm from "../components/ContactForm";
 import MarqueeText from "../components/MarqueeText";
@@ -24,10 +26,7 @@ const serviceSchema =
         "name": "Inizio Solutions",
         "url": "https://www.iniziosolutions.com",
         "logo": "https://www.iniziosolutions.com/assets/images/inizo-logo-removebg-preview.png",
-        "sameAs": [
-            "https://www.facebook.com/iniziosolutionsllc",
-            "https://www.instagram.com/iniziosolutions"
-        ]
+        "sameAs": SAME_AS
     },
     "hasOfferCatalog": {
         "@type": "OfferCatalog",
@@ -81,6 +80,7 @@ export default function services() {
     return (
         <>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema), }} />
+            <Breadcrumbs trail={[["Services", "/services"]]} />
             <SecondHero subheading="Our Services" headingone={"Our"} heading="Services" description="We provide high-quality embroidery digitizing, vector art services, custom patches, and custom embroidery tailored to your needs. Every design is crafted with precision to ensure your brand looks sharp and professional. Our team focuses on fast turnaround, clean results, and complete customer satisfaction. Whether you need logo digitizing, vector redraws, or premium custom patches we’ve got you covered." />
             <ServiceBoxes />
             <ServiceContent />

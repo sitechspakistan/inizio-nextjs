@@ -1,4 +1,5 @@
 import citiesJson from '@/data/city.json';
+import posts from '@/data/post.json';
 import { PATCH_STYLES } from '@/data/patchStyles';
 
 export default function sitemap() {
@@ -20,7 +21,6 @@ export default function sitemap() {
     { url: `${baseUrl}/subscription`, lastModified: currentDate, priority: 0.8 },
     { url: `${baseUrl}/portfolio`, lastModified: currentDate, priority: 0.8 },
     { url: `${baseUrl}/place-an-order`, lastModified: currentDate, priority: 0.8 },
-    { url: `${baseUrl}/t-shirt`, lastModified: currentDate, priority: 0.8 },
     { url: `${baseUrl}/caps`, lastModified: currentDate, priority: 0.8 },
     { url: `${baseUrl}/blog`, lastModified: currentDate, priority: 0.8 },
   ]
@@ -31,14 +31,10 @@ export default function sitemap() {
     priority: 0.8,
   }));
 
-  const blogPosts = [
-    'what-is-embroidery-digitizing-beginners-guide',
-    'top-5-embroidery-digitizing-mistakes-to-avoid',
-    'embroidery-machine-thread-guide',
-    'what-is-vector-art-beginners-guide'
-  ].map(slug => ({
+  // Every post in post.json is added automatically.
+  const blogPosts = posts.map(({ slug, date }) => ({
     url: `${baseUrl}/blog/${slug}`,
-    lastModified: currentDate,
+    lastModified: new Date(`${date} UTC`).toISOString(),
     priority: 0.7,
   }))
 

@@ -1,14 +1,13 @@
 export default function WhatsAppButton() {
-    const phoneNumber = "+13027791338"; // apna number daalo
-
     return (
         <a
-            href={`http://wa.me/${phoneNumber}`}
+            href="https://wa.me/13027791338"
             target="_blank"
             rel="noopener noreferrer"
             className="whatsapp-button"
+            aria-label="Chat with us on WhatsApp"
         >
-            <i className="fab fa-whatsapp fa-2x"></i>
+            <i className="fab fa-whatsapp fa-2x" aria-hidden="true"></i>
         </a>
     );
 }

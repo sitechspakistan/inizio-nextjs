@@ -55,7 +55,7 @@ export default function ContactForm() {
           <input type="hidden" name="form-name" value="contact" />
           <div className="iz-quote__head">
             <h2>Send us an inquiry</h2>
-            <span className="iz-badge-yellow">Instant Reply</span>
+            <span className="iz-badge-yellow">Replies 24/7</span>
           </div>
           <div className="iz-fields">
             <label className="iz-field">

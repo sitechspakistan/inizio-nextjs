@@ -1,17 +1,18 @@
+import { buildMetadata } from "@/lib/seo";
+import Breadcrumbs from "@/app/components/ui/Breadcrumbs";
 import Countries from "../components/Countries"
 import SecondHero from "../components/SecondHero"
 
-export const metadata = {
+export const metadata = buildMetadata({
     title: "Explore Cities in USA, UK, Australia & New Zealand | Inizio Solutions",
     description: "Discover all major cities across the USA, UK, Australia, and New Zealand with Inizio Solutions. Find city-specific services, guides, and information in one place.",
-    alternates: {
-        canonical: "https://www.iniziosolutions.com/cities",
-    },
-}
+    canonical: "https://www.iniziosolutions.com/cities",
+});
 
 export default function Cities() {
     return (
         <>
+            <Breadcrumbs trail={[["Locations", "/cities"]]} />
             <SecondHero subheading=""
                 headingone={"Our"}
                 heading="Locations"

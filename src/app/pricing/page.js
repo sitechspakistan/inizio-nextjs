@@ -1,3 +1,4 @@
+import Breadcrumbs from "@/app/components/ui/Breadcrumbs";
 import { buildMetadata } from "@/lib/seo";
 import SecondHero from "../components/SecondHero"
 import PriceCard from "../components/PriceCard"
@@ -7,7 +8,7 @@ import Faqs from "../components/Faqs"
 import Cta from "../components/Cta"
 
 export const metadata = buildMetadata({
-    title: "Top Quality Digitizing & Vector Art Pricing",
+    title: "Embroidery Digitizing Prices from $8 | Inizio",
     description: "Left chest and cap digitizing from $8, jacket backs from $22, vector art from $12. Free first order under 6,000 stitches. See all prices.",
     canonical: "https://www.iniziosolutions.com/pricing",
 });
@@ -16,6 +17,7 @@ export const metadata = buildMetadata({
 export default function pricing() {
     return (
         <>
+            <Breadcrumbs trail={[["Pricing", "/pricing"]]} />
             <SecondHero subheading="Our Pricing"
                 headingone={"Our"}
                 heading="Pricing"

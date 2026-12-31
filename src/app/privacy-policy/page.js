@@ -1,6 +1,6 @@
 import { buildMetadata } from "@/lib/seo";
 import SecondHero from "../components/SecondHero"
-import { Suspense } from "react"
+import Breadcrumbs from "../components/ui/Breadcrumbs"
 
 export const metadata = buildMetadata({
     title: "Privacy Policy | Inizio Solutions",
@@ -11,7 +11,7 @@ export default function PrivacyPolicy() {
     return (
 
         <>
-            <Suspense fallback={<div>Loading...</div>}>
+            <Breadcrumbs trail={[["Privacy Policy", "/privacy-policy"]]} />
                 <SecondHero subheading="Privacy & Policy"
                     headingone={"Privacy & Policy"}
                     heading=""
@@ -67,9 +67,6 @@ export default function PrivacyPolicy() {
                         <p>If you have any questions, contact us at <a href="mailto:orders@iniziosolutions.com"><span className="content-color text-lowercase">orders@iniziosolutions.com</span></a>.</p>
                     </div>
                 </section>
-
-
-            </Suspense>
 
         </>
 

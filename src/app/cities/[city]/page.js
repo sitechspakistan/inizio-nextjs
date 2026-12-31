@@ -1,3 +1,4 @@
+import Breadcrumbs from "@/app/components/ui/Breadcrumbs";
 import Hero from "../../components/Hero"
 import ContentFour from "../../components/ContentFour"
 import Counters from "../../components/Counters"
@@ -92,7 +93,7 @@ export default async function CityPage({ params }) {
       "name": "United States"
     },
 
-    "url": `https://www.iniziosolutions.com/cities/${cityName}`
+    "url": `https://www.iniziosolutions.com/cities/${city}`
 
 
   }
@@ -104,13 +105,12 @@ export default async function CityPage({ params }) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(citySchema), }} />
 
+      <Breadcrumbs trail={[["Locations", "/cities"], [cityName, `/cities/${city}`]]} />
       <Hero heading={`Top-Rated Embroidery Digitizing Experts in`} headingone={` ${cityName}`}
-        paragraph={`Join hundreds of satisfied clients in ${cityName} who trust Inizio Solutions for their embroidery digitizing 
-            needs.Our expert team ensures your designs are perfectly optimized for any fabric, ensuring a smooth machine-ready files 
-            to make your brand stand out.`}
+        paragraph={`Inizio Solutions provides embroidery digitizing for businesses in ${cityName}. Our expert team optimizes your designs for any fabric and sends you smooth, machine-ready files that make your brand stand out.`}
       />
-      <ContentFour heading={`Over 12 Years of Excellence in Embroidery Digitizing in`} headingone={`${cityName}`}
-        para={`Inizio Solutions is not just a service provider; we are a dynamic team of creative designers and digitizing experts. With nearly 12+ years of industry experience, we have helped businesses in ${cityName} achieve flawless branding through precision-driven embroidery digitizing. Our mission is to provide local businesses with machine-ready files that ensure smooth production and high-quality results every time.`}
+      <ContentFour heading={`10+ Years of Excellence in Embroidery Digitizing in`} headingone={`${cityName}`}
+        para={`Inizio Solutions is not just a service provider; we are a dynamic team of creative designers and digitizing experts. With 10+ years of industry experience, we have helped businesses in ${cityName} achieve flawless branding through precision-driven embroidery digitizing. Our mission is to provide local businesses with machine-ready files that ensure smooth production and high-quality results every time.`}
 
       />
       <Counters />

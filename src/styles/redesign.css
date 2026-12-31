@@ -724,13 +724,99 @@ html {
   margin-top: 16px;
 }
 
+/* Phones: a smaller notice that leaves the right edge free for the two round buttons. */
 @media (max-width: 600px) {
   .iz-cookies {
     left: 12px;
-    right: 12px;
-    bottom: 12px;
+    right: 84px;
+    bottom: 16px;
     width: auto;
-    padding: 18px;
+    padding: 12px 14px;
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+
+  .iz-cookies > strong {
+    margin-bottom: 2px;
+    font-size: 14px;
+  }
+
+  .iz-cookies__actions {
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .iz-cookies__actions .iz-btn {
+    min-height: 44px;
+    padding: 0 8px;
+    font-size: 14px;
+  }
+}
+
+/* ---------- WhatsApp and chat buttons: one column, bottom right ---------- */
+a.whatsapp-button,
+button.wb-minimized {
+  right: 24px;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+a.whatsapp-button {
+  bottom: 24px;
+}
+
+button.wb-minimized {
+  bottom: 92px;
+  background: none;
+}
+
+button.wb-minimized img {
+  display: block;
+  width: 56px;
+  height: 56px;
+}
+
+button.wb-close {
+  margin-left: auto;
+  padding: 8px;
+  border: 0;
+  background: none;
+  color: inherit;
+  line-height: 1;
+}
+
+.wb-chat-window {
+  max-height: calc(100vh - 20px);
+  max-height: calc(100dvh - 20px);
+}
+
+/* The open chat takes their place, so nothing sits on top of anything else. */
+body:has(.wb-chat-window) .whatsapp-button {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  body:has(.wb-chat-window) .iz-cookies {
+    display: none; /* comes back when the chat closes; tracking stays off until then */
+  }
+}
+
+@media (max-width: 600px) {
+  a.whatsapp-button,
+  button.wb-minimized {
+    right: 14px;
+  }
+
+  a.whatsapp-button {
+    bottom: 16px;
+  }
+
+  button.wb-minimized {
+    bottom: 82px;
   }
 }
 
@@ -1016,6 +1102,7 @@ html {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: 12px;
+  align-items: end; /* keeps the boxes in line when a label needs two lines */
 }
 
 .iz-field {
@@ -1964,7 +2051,7 @@ html {
 
 .iz-price__flag {
   position: absolute;
-  top: 18px;
+  top: -13px; /* sits on the card's top edge, clear of the title */
   right: 18px;
   font-size: 12px;
   font-weight: 800;
@@ -2730,27 +2817,6 @@ html {
   transform: none;
 }
 
-/* Hero entrance on page load */
-@keyframes iz-rise {
-  from { opacity: 0; transform: translate3d(0, 18px, 0); }
-  to { opacity: 1; transform: none; }
-}
-
-.iz-hero__copy > * {
-  animation: iz-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-
-.iz-hero__copy > *:nth-child(1) { animation-delay: 0.05s; }
-.iz-hero__copy > *:nth-child(2) { animation-delay: 0.12s; }
-.iz-hero__copy > *:nth-child(3) { animation-delay: 0.19s; }
-.iz-hero__copy > *:nth-child(4) { animation-delay: 0.26s; }
-.iz-hero__copy > *:nth-child(5) { animation-delay: 0.33s; }
-.iz-hero__copy > *:nth-child(6) { animation-delay: 0.4s; }
-
-.iz-quote {
-  animation: iz-rise 0.8s 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-
 /* Highlight under "in the USA" draws in */
 .iz-hero h1 mark {
   background-size: 0% 100%;
@@ -2790,8 +2856,6 @@ html {
 
 @media (prefers-reduced-motion: reduce) {
   .iz-blob,
-  .iz-hero__copy > *,
-  .iz-quote,
   .iz-brands__row img {
     animation: none !important;
   }

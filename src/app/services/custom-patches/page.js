@@ -1,4 +1,6 @@
+import Breadcrumbs from "@/app/components/ui/Breadcrumbs";
 import { buildMetadata } from "@/lib/seo";
+import { SAME_AS } from "@/lib/schema";
 import InnerHero from "@/app/components/InnerHero";
 import ContentOne from "@/app/components/ContentOne";
 import Boxes from "@/app/components/Boxes";
@@ -9,7 +11,7 @@ import ContactForm from "@/app/components/ContactForm";
 import PatchStyles from "@/app/components/patches/PatchStyles";
 
 export const metadata = buildMetadata({
-    title: "Top Quality Custom Patches: Embroidered, PVC & Woven",
+    title: "Custom Patches from 50 Pieces | Inizio Solutions",
     description: "Custom embroidered, PVC, woven, leather and chenille patches for teams, brands and uniforms. Free design help and quotes. Fast US delivery.",
     canonical: "https://www.iniziosolutions.com/services/custom-patches",
 });
@@ -25,10 +27,7 @@ const customSchema =
         "name": "Inizio Solutions",
         "url": "https://www.iniziosolutions.com",
         "logo": "https://www.iniziosolutions.com/assets/images/inizo-logo-removebg-preview.png",
-        "sameAs": [
-            "https://www.facebook.com/iniziosolutionsllc",
-            "https://www.instagram.com/iniziosolutions"
-        ]
+        "sameAs": SAME_AS
     },
     "serviceType": "Custom Patches - Embroidered, PVC, Chenille, Woven Leather & More ",
     "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.6", "reviewCount": "23", "bestRating": "5" },
@@ -103,6 +102,7 @@ export default function custom() {
         <>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(customSchema), }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqsSchema), }} />
+            <Breadcrumbs trail={[["Services", "/services"], ["Custom Patches", "/services/custom-patches"]]} />
             <InnerHero subheading="Custom Patches"
                 headingone={"Custom "}
                 headingtwo="Patches"
@@ -123,8 +123,12 @@ export default function custom() {
                 imgpath={"/assets/images/portfolio/custom-patch/5.jpg"}
             />
             <PortfolioSec subheading={"Best solution we offer you"} heading={"Our Custom Patches Work."} type="custom-patch" />
-            <Cta />
-            <Boxes />
+            <Cta
+                title="Ready to turn your artwork into custom patches?"
+                body="Upload your logo and we’ll reply with a free patch quote."
+                facts={[["1–2 days", "to get a sample"], ["7–10 days", "to ship after approval"], ["50", "patches minimum"]]}
+            />
+            <Boxes patches />
             <FaqsCustom />
             <ContactForm />
 

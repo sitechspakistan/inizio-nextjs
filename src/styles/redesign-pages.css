@@ -35,7 +35,6 @@
   font-size: 17px !important;
   line-height: 1.7 !important;
   color: var(--iz-text) !important;
-  animation: iz-rise 0.8s 0.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 .iz-crumbs {
@@ -1189,6 +1188,10 @@ a.iz-tile:hover img {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: 20px;
+}
+
+p.iz-post-next {
+  margin-top: 32px;
 }
 
 .iz-post-card {

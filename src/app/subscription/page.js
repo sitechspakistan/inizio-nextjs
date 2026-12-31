@@ -1,3 +1,4 @@
+import Breadcrumbs from "@/app/components/ui/Breadcrumbs";
 import { buildMetadata } from "@/lib/seo";
 import PageHero from "../components/ui/PageHero";
 import FaqList from "../components/ui/FaqList";
@@ -63,6 +64,7 @@ export default function Subscription() {
     return (
         <PlanProvider>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+            <Breadcrumbs trail={[["Subscriptions", "/subscription"]]} />
             <PageHero
                 crumb="Subscriptions"
                 title="Monthly digitizing plans"

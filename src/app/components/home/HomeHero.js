@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { rememberOrder } from "@/lib/metaEvents";
 import { NEW_YEAR } from "@/lib/newYear";
+import { validateLogo } from "../ui/pendingLogo";
 import { TRUSTPILOT } from "./reviewsData";
 
 // Same fields and endpoint as the /place-an-order form (src/app/components/OrderForm.js):
@@ -14,9 +15,6 @@ const ORDER_TYPES = [
   { label: "Embroidery", value: "Custom Embroidery" },
 ];
 
-
-const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
-const MAX_FILE_SIZE = 5 * 1024 * 1024; // keep in sync with /api/order
 
 const BRANDS = ["01", "03", "04", "05", "06", "07", "09", "10"];
 
@@ -41,17 +39,10 @@ export default function HomeHero({ agents = [], newYear = false }) {
   const fileRef = useRef(null);
   const submissionRef = useRef(null);
 
-  function validateFile(file) {
-    if (!file) return "Please upload your design.";
-    if (!ALLOWED_TYPES.includes(file.type)) return "Please upload a JPG, PNG, WEBP or PDF file.";
-    if (file.size > MAX_FILE_SIZE) return "File is too large. Max size is 5 MB.";
-    return "";
-  }
-
   function onFileChange(e) {
     const file = e.target.files?.[0];
     setFileName(file ? file.name : "");
-    setError(file ? validateFile(file) : "");
+    setError(file ? validateLogo(file) : "");
   }
 
   function onDrop(e) {
@@ -61,11 +52,11 @@ export default function HomeHero({ agents = [], newYear = false }) {
     if (!files?.length || !fileRef.current) return;
     fileRef.current.files = files;
     setFileName(files[0].name);
-    setError(validateFile(files[0]));
+    setError(validateLogo(files[0]));
   }
 
   function onSubmit(e) {
-    const msg = validateFile(fileRef.current?.files?.[0]);
+    const msg = validateLogo(fileRef.current?.files?.[0]);
     if (msg) {
       e.preventDefault();
       setError(msg);
@@ -145,7 +136,7 @@ export default function HomeHero({ agents = [], newYear = false }) {
           <input ref={submissionRef} type="hidden" name="submission_id" />
           <div className="iz-quote__head">
             <h2>Get a free quote</h2>
-            <span className="iz-badge-yellow">Instant Reply</span>
+            <span className="iz-badge-yellow">Replies 24/7</span>
           </div>
 
           <div className="iz-fields">
@@ -163,10 +154,10 @@ export default function HomeHero({ agents = [], newYear = false }) {
             </label>
             {agents.length > 0 && (
               <label className="iz-field">
-                Care of
+                Who do you usually work with? (optional)
                 <span className="iz-select">
                 <select name="care_of" defaultValue="">
-                  <option value="">Select (optional)</option>
+                  <option value="">Select</option>
                   {agents.map((a) => (
                     <option key={a.id} value={a.id}>{a.name}</option>
                   ))}

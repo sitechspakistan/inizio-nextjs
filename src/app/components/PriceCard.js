@@ -4,6 +4,7 @@ import Link from "next/link";
 const PLANS = [
   {
     icon: "/assets/images/pricing/1.webp",
+    iconAlt: "Sewing machine",
     tag: "New customers",
     name: "Free first order",
     price: "$0",
@@ -21,6 +22,7 @@ const PLANS = [
   },
   {
     icon: "/assets/images/pricing/06.webp",
+    iconAlt: "T-shirt with a chest logo",
     tag: "For individuals",
     name: "Left Chest + Caps",
     price: "$8",
@@ -30,6 +32,7 @@ const PLANS = [
   },
   {
     icon: "/assets/images/pricing/07.webp",
+    iconAlt: "Jacket",
     tag: "For individuals",
     name: "Jacket Back Logo",
     price: "$22",
@@ -37,7 +40,6 @@ const PLANS = [
     features: [
       "24/7 customer support",
       "5 selected formats",
-      "Data aggregation",
       "Turnaround in 4–5 hours",
       "Free unlimited edits for 30 days",
       "Urgent delivery $10 fee",
@@ -46,6 +48,7 @@ const PLANS = [
   },
   {
     icon: "/assets/images/pricing/09.webp",
+    iconAlt: "Vector shapes",
     tag: "For individuals",
     name: "Vector Art Conversion",
     price: "$10",
@@ -54,8 +57,8 @@ const PLANS = [
       "Simple textual logo $12",
       "Simple 2+ color logos $15",
       "Complex 2+ color logos $35",
-      "Hardcore 2+ color logos $75",
-      "Extremely hardcore (ask for quotation)",
+      "Detailed 2+ color logos $75",
+      "Very detailed (ask for quotation)",
       "Turnaround in 4–5 hours",
       "Urgent delivery $5 fee",
     ],
@@ -75,7 +78,7 @@ export default function PriceCard() {
           <div key={p.name} className={`iz-price iz-reveal${p.featured ? " iz-price--featured" : ""}`} style={{ "--d": i }}>
             {p.featured && <span className="iz-price__flag">NEW CUSTOMERS</span>}
             <span className="iz-price__icon">
-              <img src={p.icon} alt="" />
+              <img src={p.icon} alt={p.iconAlt} />
             </span>
             <span className="iz-price__min">{p.featured ? p.min : p.tag}</span>
             <span className="iz-price__name">{p.name}</span>

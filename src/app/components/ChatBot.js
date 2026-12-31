@@ -11,7 +11,7 @@ const BOT_TYPING_DELAY = 700
 // ─── ChatBot ──────────────────────────────────────────────────────────────────
 
 const ChatBot = () => {
-    const [mode, setMode] = useState('teaser') // teaser | minimized | chat
+    const [mode, setMode] = useState('minimized') // minimized | chat
     const [messages, setMessages] = useState([])
     const [inputValue, setInputValue] = useState('')
     const [isTyping, setIsTyping] = useState(false)
@@ -221,7 +221,7 @@ const ChatBot = () => {
         }
     }
 
-    // ── Open chat from teaser or minimized ──────────────────────────────────────
+    // ── Open chat from the small icon ──────────────────────────────────────
     const openChat = () => setMode('chat')
 
     // ─────────────────────────────────────────────────────────────────────────────
@@ -231,28 +231,17 @@ const ChatBot = () => {
     return (
         <div>
 
-            {/* ── Teaser ── */}
-            {mode === 'teaser' && (
-                <div className="wb-chat-teaser">
-                    <span className="wb-close" onClick={() => setMode('minimized')}>✖</span>
-                    <div className="wb-gift"><img src='/assets/images/robot.png' /></div>
-                    <h4>Hey there!</h4>
-                    <p>I'm Inizio Solutions Assistant.<br />How can I help you today?</p>
-                    <button className="wb-chat-btn" onClick={openChat}>Chat with me</button>
-                </div>
-            )}
-
             {/* ── Chat window ── */}
             {mode === 'chat' && (
                 <div className="wb-chat-window">
 
                     <div className="wb-header">
-                        <div className="wb-avatar"><img src='/assets/images/robot.png' /></div>
+                        <div className="wb-avatar"><img src='/assets/images/robot.png' alt="" /></div>
                         <div>
                             <h4>Inizio’s Assistant</h4>
                             <span><i className='fas fa-circle'></i>Online</span>
                         </div>
-                        <span className="wb-close" onClick={() => setMode('minimized')}>✖</span>
+                        <button type="button" className="wb-close" aria-label="Close chat" onClick={() => setMode('minimized')}>✖</button>
                     </div>
 
                     <div className="wb-body" ref={bodyRef}>
@@ -274,7 +263,7 @@ const ChatBot = () => {
 
                     <div className="wb-footer">
                         {isSubmitted ? (
-                            <p className="wb-done-note">✅ Chat completed. We'll be in touch soon!</p>
+                            <p className="wb-done-note">✅ Chat completed. We’ll be in touch soon!</p>
                         ) : (
                             <>
                                 <input
@@ -305,9 +294,9 @@ const ChatBot = () => {
 
             {/* ── Minimized bubble ── */}
             {mode === 'minimized' && (
-                <div className="wb-minimized" onClick={openChat}>
-                    <img src='/assets/images/robot.png' />
-                </div>
+                <button type="button" className="wb-minimized" onClick={openChat} aria-label="Open chat">
+                    <img src='/assets/images/robot.png' alt="" />
+                </button>
             )}
 
         </div>
@@ -367,7 +356,7 @@ const MessageBubble = ({ msg, onServiceSelect, onQuickReply }) => {
         return (
             <div className="wb-success-card">
                 <div className="wb-success-icon">🎉</div>
-                <h4>You're all set!</h4>
+                <h4>You’re all set!</h4>
                 <p>Thanks for reaching out. Our team will review your details and get back to you within <strong>24 hours</strong>.</p>
                 <p className="wb-success-sub">Check your inbox — we may send a quick confirmation email.</p>
             </div>

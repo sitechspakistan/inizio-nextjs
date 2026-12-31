@@ -1,6 +1,5 @@
 import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
-import Script from "next/script";
 import '../styles/bootstrap.min.css';
 import '../styles/animate.css';
 import '../styles/custom-animation.css';
@@ -19,13 +18,6 @@ import '../styles/redesign-pages.css';
 
 const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--font-inter", display: "swap" });
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-space-grotesk", display: "swap" });
-<link
-  rel="stylesheet"
-  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-/>
-
-
-
 import Header from "./includes/Header";
 import Footer from "./includes/Footer";
 import WhatsAppButton from "./components/WhatsappBtn";
@@ -66,15 +58,6 @@ import NewYear from "./components/NewYear";
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
-      <head><link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-        integrity="sha512-p+o8+5msqZ5qfNczL0V7Kc6+OniBkM+ZPqMw+uvQJp8AwOKQvQ8xR5ZXEm9f6Rg7Bcl7Gp+/xYbE7e6D+g7rAw=="
-        crossOrigin="anonymous"
-        referrerPolicy="no-referrer"
-      />
-      </head>
-
       <body>
         <Header />
         <div className="body-overlay"></div>
@@ -87,18 +70,6 @@ export default function RootLayout({ children }) {
         <WhatsAppButton />
         <ChatBot />
         <CookieConsent />
-        <Script src="/assets/js/jquery.js"></Script>
-        <Script src="/assets/js/waypoints.js"></Script>
-        <Script src="/assets/js/wow.js"></Script>
-        <Script src="/assets/js/magnific-popup.js"></Script>
-        <Script src="/assets/js/counterup.js"></Script>
-        <Script src="/assets/js/nice-select.js"></Script>
-        <Script src="/assets/js/bootstrap.bundle.min.js"></Script>
-        <Script src="/assets/js/isotope-pkgd.js"></Script>
-        <Script src="/assets/js/imagesloaded-pkgd.js"></Script>
-        <Script src="/assets/js/meanmenu.js"></Script>
-        <Script src="/assets/js/main.js"></Script>
-        <Script src="/assets/js/custom.js"></Script>
 
 
       </body>

@@ -1,8 +1,8 @@
 // FAQ content for service pages (same text as before the redesign).
 export const DIGITIZING_FAQS = [
   {
-    q: "What are the acceptable file formats should I provide to ensure the highest-quality digitizing results?",
-    a: "You can send us your artwork in a variety of formats, including .jpg, .jpeg, .gif, .bmp, .tif, .ai, and .eps. For faster uploading and smaller file sizes, .jpeg and .gif are usually the most convenient options.",
+    q: "Which file formats should I send for the best results?",
+    a: "You can upload JPG, PNG, WEBP or PDF files, up to 5 MB. If you have another file type, such as AI or EPS, or a larger file, email it to orders@iniziosolutions.com.",
   },
   {
     q: "Do you provide digitized embroidery files in specialized or custom formats if needed?",
@@ -14,7 +14,7 @@ export const DIGITIZING_FAQS = [
   },
   {
     q: "Do you offer free revisions with your embroidery digitizing or other services?",
-    a: "Yes, InizioSolutions offers unlimited free revisions to ensure you get exactly the result you want. Your satisfaction is our top priority.",
+    a: "Yes, Inizio Solutions offers unlimited free revisions to ensure you get exactly the result you want. Your satisfaction is our top priority.",
   },
   {
     q: "Can I use vector art services for screen printing and embroidery?",

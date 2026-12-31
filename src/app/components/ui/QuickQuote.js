@@ -18,7 +18,7 @@ export default function QuickQuote({ title = "Get a free quote", button = "Conti
     <form action="/place-an-order" method="GET" onSubmit={onSubmit} className="iz-quote iz-qq" aria-label={title}>
       <div className="iz-quote__head">
         <h2>{title}</h2>
-        <span className="iz-badge-yellow">Instant Reply</span>
+        <span className="iz-badge-yellow">Replies 24/7</span>
       </div>
       <div className="iz-fields">
         <label className="iz-field">
