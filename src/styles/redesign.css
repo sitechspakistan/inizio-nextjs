@@ -1089,6 +1089,11 @@ html {
   cursor: pointer;
 }
 
+/* Keeps the home form's four choices on one row. */
+.iz-hero .iz-chip {
+  padding: 0 11px;
+}
+
 .iz-chip[aria-pressed="true"] {
   border-color: var(--iz-teal-2) !important;
   background: var(--iz-mint) !important;
@@ -2800,5 +2805,59 @@ html {
   .iz-review:hover,
   .iz-why__card:hover {
     transform: none;
+  }
+}
+
+/* ---------- New Year look (dates in src/lib/newYear.js) ------------------ */
+/* Above the page, below the header, menus, cookie banner and chat. */
+.iz-ny-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.iz-newyear .iz-topbar {
+  background: linear-gradient(90deg, #0B1220, #1B2350 50%, #0B1220);
+  border-bottom: 2px solid #F2B632;
+}
+
+.iz-newyear .iz-topbar strong {
+  color: #FFD369;
+}
+
+.iz-newyear .iz-hero h1 mark {
+  background-image: linear-gradient(transparent 62%, #FFDD85 62%);
+}
+
+.iz-newyear .iz-blob--b {
+  background: radial-gradient(circle at 60% 40%, #FFDD85, rgba(255, 221, 133, 0) 70%);
+}
+
+.iz-newyear .iz-blob--c {
+  opacity: 0.45;
+}
+
+.iz-root p.iz-ny-greeting {
+  align-self: flex-start;
+  margin: 0;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0B1220, #1B2350);
+  border: 1px solid #F2B632;
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.iz-root .iz-ny-greeting strong {
+  color: #FFD369;
+}
+
+@media print {
+  .iz-ny-canvas {
+    display: none;
   }
 }

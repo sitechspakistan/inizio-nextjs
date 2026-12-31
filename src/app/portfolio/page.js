@@ -7,7 +7,7 @@ import Cta from "../components/Cta"
 export const metadata = buildMetadata({
     title: "Top Quality Digitizing & Vector Art Portfolio",
     description: "See real embroidery digitizing, vector art and custom patch work from Inizio Solutions. Browse our samples, then get your first order free.",
-    canonical: "https://iniziosolutions.com/portfolio",
+    canonical: "https://www.iniziosolutions.com/portfolio",
 });
 
 export default function portfolio() {

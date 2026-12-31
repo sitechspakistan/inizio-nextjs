@@ -8,7 +8,7 @@ export const metadata = {
     ...buildMetadata({
         title: "Checkout: Monthly Digitizing Plans | Inizio",
         description: "Enter your details and subscribe to a monthly embroidery digitizing plan.",
-        canonical: "https://iniziosolutions.com/subscription/checkout",
+        canonical: "https://www.iniziosolutions.com/subscription/checkout",
     }),
     robots: { index: false },
 };

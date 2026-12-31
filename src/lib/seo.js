@@ -1,4 +1,4 @@
-const SITE_URL = "https://iniziosolutions.com";
+const SITE_URL = "https://www.iniziosolutions.com";
 const SITE_NAME = "Inizio Solutions";
 const DEFAULT_IMAGE = {
     url: `${SITE_URL}/assets/images/open-graph.jpg`,

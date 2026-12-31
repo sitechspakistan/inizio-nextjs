@@ -1,4 +1,5 @@
 import { getAgents } from "@/lib/portal";
+import { isNewYear } from "@/lib/newYear";
 import { buildMetadata } from "@/lib/seo";
 import HomeHero from "./components/home/HomeHero";
 import HowItWorks from "./components/home/HowItWorks";
@@ -13,7 +14,7 @@ import { HOME_FAQS } from "./components/home/faqData";
 export const metadata = buildMetadata({
     title: "Top Quality Embroidery Digitizing & Vector Art Services",
     description: "Hand-digitized embroidery files from $8, vector art and custom patches for decorators and print shops. Fast turnaround. First order free. Get a quote.",
-    canonical: "https://iniziosolutions.com",
+    canonical: "https://www.iniziosolutions.com",
 });
 
 const homeSchema = {
@@ -25,8 +26,8 @@ const homeSchema = {
       "@type": "Organization",
       "name": "Inizio Solutions, LLC",
       "description": "Inizio Solutions provides professional embroidery digitizing, vector art, and design services with fast turnaround and premium quality.",
-      "url": "https://iniziosolutions.com",
-      "logo": "https://iniziosolutions.com/assets_frontend/logo.png",
+      "url": "https://www.iniziosolutions.com",
+      "logo": "https://www.iniziosolutions.com/assets/images/inizo-logo-removebg-preview.png",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "131 Continental Dr Ste 305",
@@ -62,7 +63,7 @@ const homeSchema = {
       "provider": {
         "@type": "Organization",
         "name": "Inizio Solutions, LLC",
-        "url": "https://iniziosolutions.com"
+        "url": "https://www.iniziosolutions.com"
       },
       "areaServed": {
         "@type": "Country",
@@ -96,6 +97,8 @@ const faqSchema = {
   })),
 };
 
+export const revalidate = 3600; // so the New Year greeting goes away by itself
+
 export default async function Home() {
   const agents = await getAgents();
 
@@ -104,7 +107,7 @@ export default async function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeSchema), }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema), }} />
 
-      <HomeHero agents={agents} />
+      <HomeHero agents={agents} newYear={isNewYear()} />
       <HowItWorks />
       <ServicesTabs />
       <AutoVsManual />

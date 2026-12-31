@@ -41,6 +41,18 @@ const SERVICES = [
       { src: "/assets/images/home/patch-embroidered-c47.webp", alt: "Embroidered 316th Troop Carrier Group C-47 patches for the National War Plane Museum" },
     ],
   },
+  {
+    tab: "Custom Embroidery",
+    title: "Your logo, stitched and finished",
+    body: "No embroidery machine? Send us your logo and tell us what you want it on. We digitize it and embroider it for you.",
+    points: ["Polos & shirts", "Jackets & vests", "Hoodies", "Workwear", "Beanies & caps", "Bags & totes"],
+    cta: "Quote my embroidery",
+    href: "/services/custom-embroidery",
+    media: [
+      { src: "/assets/images/caps/work-chapman.webp", alt: "Trucker cap and beanie embroidered for Chapman Farms" },
+      { src: "/assets/images/caps/work-blades-beanies.webp", alt: "Three beanies embroidered with the Blades-N-Fades logo" },
+    ],
+  },
 ];
 
 export default function ServicesTabs() {
@@ -62,7 +74,7 @@ export default function ServicesTabs() {
       <div className="iz-services__head">
         <div className="iz-section-head iz-reveal">
           <span className="iz-eyebrow">Services</span>
-          <h2 className="iz-h2">One partner for stitch files, vector art and patches.</h2>
+          <h2 className="iz-h2">One partner for files, patches and embroidery.</h2>
         </div>
 
         <div role="tablist" aria-label="Services" className="iz-tabs iz-reveal" style={{ "--d": 1 }} onKeyDown={onKeyDown}>

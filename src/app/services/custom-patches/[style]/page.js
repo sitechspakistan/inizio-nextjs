@@ -20,7 +20,7 @@ export async function generateMetadata({ params }) {
   return buildMetadata({
     title: s.title,
     description: s.description,
-    canonical: `https://iniziosolutions.com/services/custom-patches/${s.slug}`,
+    canonical: `https://www.iniziosolutions.com/services/custom-patches/${s.slug}`,
   });
 }
 

@@ -8,7 +8,7 @@ export const metadata = {
     ...buildMetadata({
         title: "Welcome | Inizio Solutions",
         description: "Your Inizio Solutions plan.",
-        canonical: "https://iniziosolutions.com/subscription/welcome",
+        canonical: "https://www.iniziosolutions.com/subscription/welcome",
     }),
     robots: { index: false },
 };

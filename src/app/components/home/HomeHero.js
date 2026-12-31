@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { rememberOrder } from "@/lib/metaEvents";
+import { NEW_YEAR } from "@/lib/newYear";
 import { TRUSTPILOT } from "./reviewsData";
 
 // Same fields and endpoint as the /place-an-order form (src/app/components/OrderForm.js):
@@ -10,6 +11,7 @@ const ORDER_TYPES = [
   { label: "Digitizing", value: "Digitizing" },
   { label: "Vector Art", value: "Vector Art" },
   { label: "Patches", value: "Custom Patches" },
+  { label: "Embroidery", value: "Custom Embroidery" },
 ];
 
 
@@ -30,7 +32,7 @@ export function Stars() {
   );
 }
 
-export default function HomeHero({ agents = [] }) {
+export default function HomeHero({ agents = [], newYear = false }) {
   const [orderType, setOrderType] = useState(ORDER_TYPES[0].value);
   const [fileName, setFileName] = useState("");
   const [dragOver, setDragOver] = useState(false);
@@ -85,6 +87,11 @@ export default function HomeHero({ agents = [] }) {
       </div>
       <div className="iz-container iz-hero__inner">
         <div className="iz-hero__copy">
+          {newYear && (
+            <p className="iz-ny-greeting">
+              <strong>Happy New Year {NEW_YEAR}</strong> from all of us at Inizio
+            </p>
+          )}
           <a href={TRUSTPILOT.url} target="_blank" rel="noopener noreferrer" className="iz-tp-pill">
             <Stars />
             <strong>{TRUSTPILOT.score}</strong>

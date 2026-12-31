@@ -6,7 +6,7 @@ import InfoCards from "../components/ui/InfoCards";
 import { CtaBand, Reviews } from "../components/home/HomeSections";
 import { TRUSTPILOT } from "../components/home/reviewsData";
 
-const URL = "https://iniziosolutions.com/about-us";
+const URL = "https://www.iniziosolutions.com/about-us";
 
 export const metadata = buildMetadata({
   title: "About Us: Embroidery Digitizing Since 2015 | Inizio",
@@ -20,11 +20,11 @@ const SCHEMA = {
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://iniziosolutions.com/#organization",
+      "@id": "https://www.iniziosolutions.com/#organization",
       name: "Inizio Solutions",
       legalName: "Inizio Solutions, LLC",
-      url: "https://iniziosolutions.com",
-      logo: "https://iniziosolutions.com/assets/images/inizo-logo-removebg-preview.png",
+      url: "https://www.iniziosolutions.com",
+      logo: "https://www.iniziosolutions.com/assets/images/inizo-logo-removebg-preview.png",
       foundingDate: "2015",
       email: "orders@iniziosolutions.com",
       telephone: "+1-302-779-1338",
@@ -45,11 +45,11 @@ const SCHEMA = {
         TRUSTPILOT.url,
       ],
     },
-    { "@type": "AboutPage", url: URL, name: "About Inizio Solutions", about: { "@id": "https://iniziosolutions.com/#organization" } },
+    { "@type": "AboutPage", url: URL, name: "About Inizio Solutions", about: { "@id": "https://www.iniziosolutions.com/#organization" } },
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://iniziosolutions.com" },
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://www.iniziosolutions.com" },
         { "@type": "ListItem", position: 2, name: "About Us", item: URL },
       ],
     },
@@ -67,6 +67,7 @@ const SERVICES = [
   { href: "/services/embroidery-digitizing", name: "Embroidery digitizing", text: "Your logo turned into a stitch file for your machine" },
   { href: "/services/vector-art", name: "Vector art", text: "Blurry or low-quality artwork redrawn for print" },
   { href: "/services/custom-patches", name: "Custom patches", text: "Embroidered, woven, PVC, leather and more, from 50 pieces" },
+  { href: "/services/custom-embroidery", name: "Custom embroidery", text: "Your logo stitched on shirts, jackets, hoodies and bags" },
   { href: "/caps", name: "Caps", text: "Blank caps, or caps embroidered with your logo" },
 ];
 
@@ -92,7 +93,7 @@ export default function AboutUs() {
         crumb="About Us"
         title="About"
         highlight="Inizio Solutions"
-        description="We turn logos into embroidery files, print-ready artwork, patches and caps for shops and brands across the USA."
+        description="We turn logos into embroidery files, print-ready artwork, patches and embroidered gear for shops and brands across the USA."
         aside={<img className="iz-phero__photo" src="/assets/images/caps/work-grandview.webp" alt="Three black trucker caps embroidered with the GrandView LLC logo" />}
       >
         <div className="iz-split__actions">
@@ -111,7 +112,7 @@ export default function AboutUs() {
               a picture into instructions a machine can stitch.
             </p>
             <p>
-              We also redraw artwork as vectors, make custom patches, and supply blank and embroidered caps. That means
+              We also redraw artwork as vectors, make custom patches, embroider clothing, and supply blank and embroidered caps. That means
               one team can take your logo from a rough image to a finished product.
             </p>
             <p>

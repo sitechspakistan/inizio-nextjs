@@ -5,7 +5,7 @@ import { Suspense } from "react"
 export const metadata = buildMetadata({
     title: "Privacy Policy | Inizio Solutions",
     description: "How Inizio Solutions, LLC collects, uses and protects your personal information and design files when you use our website and services.",
-    canonical: "https://iniziosolutions.com/privacy-policy",
+    canonical: "https://www.iniziosolutions.com/privacy-policy",
 });
 export default function PrivacyPolicy() {
     return (

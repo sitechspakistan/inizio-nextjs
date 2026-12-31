@@ -18,7 +18,7 @@ export default function ThankYou() {
             }
         >
             Our team will review your requirements and begin the process shortly. Digital files are usually delivered within
-            4–5 hours. For patches and caps, we’ll confirm the delivery date with you. For digitizing, vector and patch orders,
+            4–5 hours. For patches, caps and custom embroidery, we’ll confirm the delivery date with you. For digitizing, vector and patch orders,
             we’ll also email your login details, so you can follow your order and download your files. If you have
             any questions, email us at orders@iniziosolutions.com.
         </StatusPage>

@@ -5,7 +5,7 @@ import { Suspense } from "react"
 export const metadata = buildMetadata({
     title: "Terms & Conditions | Inizio Solutions",
     description: "The terms for using the Inizio Solutions website and ordering embroidery digitizing, vector art and custom patch services.",
-    canonical: "https://iniziosolutions.com/terms-conditions",
+    canonical: "https://www.iniziosolutions.com/terms-conditions",
 });
 
 

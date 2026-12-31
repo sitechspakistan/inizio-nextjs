@@ -32,27 +32,28 @@ import WhatsAppButton from "./components/WhatsappBtn";
 import ChatBot from "./components/ChatBot";
 import SiteMotion from "./components/ui/SiteMotion";
 import CookieConsent from "./components/CookieConsent";
+import NewYear from "./components/NewYear";
 
 
 // export const metadata = {
 //   title: "Inizio Solutions | Embroidery Digitizing & Vector Art",
 //   description: "Inizio Solutions is a full-service digital agency helping startups and enterprises build AI automations, SaaS platforms, and high-performing websites. We also craft logos and branding that power business growth.",
 //   alternates: {
-//     canonical: "https://iniziosolutions.com",
+//     canonical: "https://www.iniziosolutions.com",
 //   },
 //   icons: {
 //     icon: "/assets/images/inizo-logo.webp",
 //   },
-//   metadataBase: new URL("https://iniziosolutions.com"),
+//   metadataBase: new URL("https://www.iniziosolutions.com"),
 
 //   openGraph: {
 //     title: "Inizio Solutions | Embroidery Digitizing & Vector Art",
 //     description: "Inizio Solutions is a full-service digital agency helping startups and enterprises build AI automations, SaaS platforms, and high-performing websites. We also craft logos and branding that power business growth.",
-//     url: "https://iniziosolutions.com",
+//     url: "https://www.iniziosolutions.com",
 //     siteName: "Inizio Solutions",
 //     images: [
 //       {
-//         url: "https://iniziosolutions.com/assets/images/open-graph.jpg",
+//         url: "https://www.iniziosolutions.com/assets/images/open-graph.jpg",
 //         width: 1200,
 //         height: 630,
 //         alt: "Inizio Solutions Logo",
@@ -82,6 +83,7 @@ export default function RootLayout({ children }) {
 
         <Footer />
         <SiteMotion />
+        <NewYear />
         <WhatsAppButton />
         <ChatBot />
         <CookieConsent />

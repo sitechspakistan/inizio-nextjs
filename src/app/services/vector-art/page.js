@@ -11,7 +11,7 @@ import ContactForm from "@/app/components/ContactForm";
 export const metadata = buildMetadata({
     title: "Top Quality Vector Art Conversion Services",
     description: "Manual raster-to-vector redraws in AI, EPS, SVG & PDF for screen printing, DTF, vinyl and engraving. Fast turnaround and your first order free.",
-    canonical: "https://iniziosolutions.com/services/vector-art",
+    canonical: "https://www.iniziosolutions.com/services/vector-art",
 });
 
 const vectorSchema =
@@ -23,8 +23,8 @@ const vectorSchema =
     "provider": {
         "@type": "Organization",
         "name": "Inizio Solutions",
-        "url": "https://iniziosolutions.com",
-        "logo": "https://iniziosolutions.com/assets_frontend/logo.png",
+        "url": "https://www.iniziosolutions.com",
+        "logo": "https://www.iniziosolutions.com/assets/images/inizo-logo-removebg-preview.png",
         "sameAs": [
             "https://www.facebook.com/iniziosolutionsllc",
             "https://www.instagram.com/iniziosolutions"
@@ -36,7 +36,7 @@ const vectorSchema =
     "areaServed": ["US", "GB", "CA", "AU", "150"],
     "offers": {
         "@type": "Offer",
-        "url": "https://iniziosolutions.com/services/vector-art",
+        "url": "https://www.iniziosolutions.com/services/vector-art",
         "priceCurrency": "USD",
         "availability": "https://schema.org/InStock",
         "eligibleRegion": ["US", "GB", "CA", "AU", "150"]

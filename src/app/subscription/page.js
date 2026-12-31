@@ -8,7 +8,7 @@ import PlanCards from "../components/subscription/PlanCards";
 import SubscribeForm from "../components/subscription/SubscribeForm";
 import { PLANS, SUBSCRIPTION_FAQS, YEARLY_ENABLED, yearlyTotal } from "../components/subscription/plans";
 
-const URL = "https://iniziosolutions.com/subscription";
+const URL = "https://www.iniziosolutions.com/subscription";
 
 export const metadata = buildMetadata({
     title: "Monthly Embroidery Digitizing Plans from $70 | Inizio",
@@ -42,7 +42,7 @@ const schema = {
             name: "Monthly Embroidery Digitizing & Vector Art Plans",
             serviceType: "Embroidery digitizing and vector art",
             url: URL,
-            provider: { "@type": "Organization", name: "Inizio Solutions, LLC", url: "https://iniziosolutions.com" },
+            provider: { "@type": "Organization", name: "Inizio Solutions, LLC", url: "https://www.iniziosolutions.com" },
             offers: PLANS.flatMap((p) => [
                 offer(`${p.designs} designs under 5 inches per month, billed monthly`, p.price, "P1M"),
                 ...(YEARLY_ENABLED ? [offer(`${p.designs} designs under 5 inches per month, billed yearly`, yearlyTotal(p), "P1Y")] : []),

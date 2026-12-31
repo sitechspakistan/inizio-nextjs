@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { TopbarNote } from "../components/NewYear";
 import { PATCHES_HREF, PATCH_MENU } from "@/data/patchMenu";
 
 const SERVICES = [
   { href: "/services/embroidery-digitizing", label: "Digitizing" },
   { href: "/services/vector-art", label: "Vector Art" },
   { href: PATCHES_HREF, label: "Patches", sub: PATCH_MENU },
+  { href: "/services/custom-embroidery", label: "Custom Embroidery" },
   { href: "/caps", label: "Caps" },
 ];
 
@@ -71,7 +73,7 @@ export default function Header() {
       <div className="iz-root iz-topbar">
         <div className="iz-container iz-topbar__inner">
           <span>
-            Your first order is <strong>free</strong> · Unlimited free quotes, 24/7
+            Your first order is <strong>free</strong> · <TopbarNote>Unlimited free quotes, 24/7</TopbarNote>
           </span>
           <span className="iz-topbar__contact">
             <a href="tel:+13027791338">+1 (302) 779-1338</a>

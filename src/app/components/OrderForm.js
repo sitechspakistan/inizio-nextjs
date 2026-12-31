@@ -8,7 +8,11 @@ import { clearPendingQuote, peekPendingQuote } from "./ui/pendingQuote";
 
 // Multipart POST to /api/order → /thank-you. `agents` fills the "Care of" list.
 // Name / email / phone / type are pre-filled from the quick quote forms, or from the address (?type=…).
-const ORDER_TYPES = ["Digitizing", "Vector Art", "Custom Patches", "Caps"];
+const ORDER_TYPES = ["Digitizing", "Vector Art", "Custom Patches", "Custom Embroidery", "Caps"];
+const HINTS = {
+  Caps: "Blank or embroidered, cap style, color, quantity, deadline…",
+  "Custom Embroidery": "Item, color, sizes, quantity, logo placement, deadline…",
+};
 
 export default function OrderForm({ agents = [] }) {
   const searchParams = useSearchParams();
@@ -123,7 +127,7 @@ export default function OrderForm({ agents = [] }) {
 
           <label className="iz-field">
             Message
-            <textarea name="message" rows="5" placeholder={orderType === "Caps" ? "Blank or embroidered, cap style, color, quantity, deadline…" : "Size, fabric, placement, colors, file format, deadline…"} required />
+            <textarea name="message" rows="5" placeholder={HINTS[orderType] || "Size, fabric, placement, colors, file format, deadline…"} required />
           </label>
 
           <label className="iz-field">

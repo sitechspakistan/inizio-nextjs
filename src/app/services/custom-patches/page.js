@@ -11,7 +11,7 @@ import PatchStyles from "@/app/components/patches/PatchStyles";
 export const metadata = buildMetadata({
     title: "Top Quality Custom Patches: Embroidered, PVC & Woven",
     description: "Custom embroidered, PVC, woven, leather and chenille patches for teams, brands and uniforms. Free design help and quotes. Fast US delivery.",
-    canonical: "https://iniziosolutions.com/services/custom-patches",
+    canonical: "https://www.iniziosolutions.com/services/custom-patches",
 });
 
 const customSchema =
@@ -23,8 +23,8 @@ const customSchema =
     "provider": {
         "@type": "Organization",
         "name": "Inizio Solutions",
-        "url": "https://iniziosolutions.com",
-        "logo": "https://iniziosolutions.com/assets_frontend/logo.png",
+        "url": "https://www.iniziosolutions.com",
+        "logo": "https://www.iniziosolutions.com/assets/images/inizo-logo-removebg-preview.png",
         "sameAs": [
             "https://www.facebook.com/iniziosolutionsllc",
             "https://www.instagram.com/iniziosolutions"
@@ -35,7 +35,7 @@ const customSchema =
     "areaServed": ["US", "GB", "CA", "AU", "150"],
     "offers": {
         "@type": "Offer",
-        "url": "https://iniziosolutions.com/services/custom-patches",
+        "url": "https://www.iniziosolutions.com/services/custom-patches",
         "priceCurrency": "USD",
         "availability": "https://schema.org/InStock",
         "eligibleRegion": ["US", "GB", "CA", "AU", "150"]

@@ -5,7 +5,8 @@ import { getAgents, portal, portalReady } from "@/lib/portal";
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 const SERVICES = { Digitizing: "digitizing", "Vector Art": "vector", "Custom Patches": "patches" };
-const CAPS = "Caps"; // the portal has no caps service yet, so these orders are only emailed
+const CAPS = "Caps";
+const EMAIL_ONLY = [CAPS, "Custom Embroidery"]; // the portal has no service for these yet, so they are only emailed
 
 /** Saves the order in the portal, which also emails the customer their login details. Returns the order number. */
 async function saveInPortal(order, key) {
@@ -53,10 +54,11 @@ export async function POST(req) {
   };
 
   const isCaps = order.orderType === CAPS;
+  const emailOnly = EMAIL_ONLY.includes(order.orderType);
   // An empty file field arrives as a zero-byte file. Blank caps have no design, so only Caps may skip it.
   const hasFile = order.file instanceof File && order.file.size > 0;
 
-  if (!order.name || !isEmail(order.email) || !order.phone || !(isCaps || SERVICES[order.orderType]) || !order.message || !(hasFile || isCaps)) {
+  if (!order.name || !isEmail(order.email) || !order.phone || !(emailOnly || SERVICES[order.orderType]) || !order.message || !(hasFile || isCaps)) {
     return new Response("Missing required fields", { status: 400 });
   }
   if (hasFile && !ALLOWED_TYPES.includes(order.file.type)) {
@@ -71,8 +73,8 @@ export async function POST(req) {
 
   let orderNumber = "";
   let problem = "The portal is not connected (PORTAL_API_URL or PORTAL_API_KEY is missing).";
-  if (isCaps) {
-    problem = "Caps orders are sent by email only.";
+  if (emailOnly) {
+    problem = `${order.orderType} orders are sent by email only.`;
   } else if (portalReady()) {
     try {
       orderNumber = await saveInPortal(order, field("submission_id", 100) || randomUUID());
@@ -87,12 +89,12 @@ export async function POST(req) {
     await sendMail({
       to: process.env.EMAIL_TO,
       replyTo: order.email,
-      subject: isCaps ? "New Order – Caps" : orderNumber ? `New Order ${orderNumber} – ${order.orderType}` : `New Order (add to portal by hand) – ${order.orderType}`,
+      subject: emailOnly ? `New Order – ${order.orderType}` : orderNumber ? `New Order ${orderNumber} – ${order.orderType}` : `New Order (add to portal by hand) – ${order.orderType}`,
       html: `
         <h3>New Order Submission</h3>
         ${orderNumber
           ? `<p>Saved in the portal as <strong>${escapeHtml(orderNumber)}</strong>.</p>`
-          : isCaps ? `<p>${problem} It is not in the portal.</p>`
+          : emailOnly ? `<p>${problem} It is not in the portal.</p>`
           : `<p><strong>This order was not confirmed by the portal.</strong> Check there first, then add it by hand if it is missing. Reason: ${escapeHtml(problem)}</p>`}
         <p><strong>Name:</strong> ${escapeHtml(order.name)}</p>
         <p><strong>Email:</strong> ${escapeHtml(order.email)}</p>

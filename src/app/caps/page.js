@@ -11,7 +11,7 @@ const ORDER = "/place-an-order?type=Caps";
 export const metadata = buildMetadata({
   title: "Blank & Custom Embroidered Caps: Trucker, Richardson | Inizio",
   description: "Order blank caps or caps embroidered with your logo. Trucker, Richardson, snapback, washed and baseball styles. Get a free quote.",
-  canonical: "https://iniziosolutions.com/caps",
+  canonical: "https://www.iniziosolutions.com/caps",
 });
 
 const STYLES = [

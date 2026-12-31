@@ -51,6 +51,7 @@ export default function Footer() {
             <Link href="/services/embroidery-digitizing">Embroidery Digitizing</Link>
             <Link href="/services/vector-art">Vector Art</Link>
             <Link href="/services/custom-patches">Custom Patches</Link>
+            <Link href="/services/custom-embroidery">Custom Embroidery</Link>
             <Link href="/caps">Caps</Link>
             <a href="https://www.etsy.com/shop/iniziosolutionsshop/?etsrc=sdt" target="_blank" rel="noopener noreferrer">Etsy Shop</a>
           </div>

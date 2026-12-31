@@ -249,8 +249,33 @@
   gap: 16px;
 }
 
-.iz-svc-grid--four {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+/* Five cards: three, then two wider ones. */
+.iz-svc-grid--five {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.iz-svc-grid--five > * {
+  grid-column: span 2;
+}
+
+.iz-svc-grid--five > :nth-child(n + 4) {
+  grid-column: span 3;
+}
+
+@media (max-width: 900px) {
+  .iz-svc-grid--five > :nth-child(n) {
+    grid-column: span 3;
+  }
+
+  .iz-svc-grid--five > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .iz-svc-grid--five > :nth-child(n) {
+    grid-column: 1 / -1;
+  }
 }
 
 .iz-svc {
@@ -2138,6 +2163,12 @@ a.iz-tile:hover img {
   gap: 20px;
 }
 
+@media (min-width: 1001px) {
+  .iz-infocards:has(> :nth-child(6):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 .iz-infocard {
   margin: 0;
   padding: var(--iz-card-pad);
@@ -2230,5 +2261,11 @@ a.iz-tile:hover img {
 
   .iz-root ul.iz-team {
     gap: 12px;
+  }
+}
+
+@media (min-width: 1001px) {
+  .iz-aboutservices .iz-patchlinks {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }

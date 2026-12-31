@@ -7,7 +7,7 @@ import InfoCards from "../components/ui/InfoCards";
 import { CtaBand } from "../components/home/HomeSections";
 import { REVIEWS, initials } from "../components/home/reviewsData";
 
-const URL = "https://iniziosolutions.com/our-team";
+const URL = "https://www.iniziosolutions.com/our-team";
 
 export const metadata = buildMetadata({
   title: "Our Team: Embroidery Digitizers & Artists | Inizio",
@@ -19,8 +19,8 @@ const SCHEMA = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://iniziosolutions.com" },
-    { "@type": "ListItem", position: 2, name: "About Us", item: "https://iniziosolutions.com/about-us" },
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://www.iniziosolutions.com" },
+    { "@type": "ListItem", position: 2, name: "About Us", item: "https://www.iniziosolutions.com/about-us" },
     { "@type": "ListItem", position: 3, name: "Our Team", item: URL },
   ],
 };

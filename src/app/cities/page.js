@@ -5,7 +5,7 @@ export const metadata = {
     title: "Explore Cities in USA, UK, Australia & New Zealand | Inizio Solutions",
     description: "Discover all major cities across the USA, UK, Australia, and New Zealand with Inizio Solutions. Find city-specific services, guides, and information in one place.",
     alternates: {
-        canonical: "https://iniziosolutions.com/cities",
+        canonical: "https://www.iniziosolutions.com/cities",
     },
 }
 

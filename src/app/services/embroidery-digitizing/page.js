@@ -12,7 +12,7 @@ import ContactForm from "../../components/ContactForm";
 export const metadata = buildMetadata({
     title: "Top Quality Embroidery Digitizing Services",
     description: "Hand-digitized DST, PES & EXP files for caps, left chest, jackets and patches. Clean stitch-outs, free edits, rush available. First order free.",
-    canonical: "https://iniziosolutions.com/services/embroidery-digitizing",
+    canonical: "https://www.iniziosolutions.com/services/embroidery-digitizing",
 });
 
 const digitizingSchema = {
@@ -24,8 +24,8 @@ const digitizingSchema = {
     "provider": {
         "@type": "Organization",
         "name": "Inizio Solutions",
-        "url": "https://iniziosolutions.com",
-        "logo": "https://iniziosolutions.com/assets_frontend/logo.png",
+        "url": "https://www.iniziosolutions.com",
+        "logo": "https://www.iniziosolutions.com/assets/images/inizo-logo-removebg-preview.png",
         "sameAs": [
             "https://www.facebook.com/iniziosolutionsllc",
             "https://www.instagram.com/iniziosolutions"
@@ -45,7 +45,7 @@ const digitizingSchema = {
 
     "offers": {
         "@type": "Offer",
-        "url": "https://iniziosolutions.com/embroidery-digitizing",
+        "url": "https://www.iniziosolutions.com/services/embroidery-digitizing",
         "priceCurrency": "USD",
         "availability": "https://schema.org/InStock",
         "eligibleRegion": [

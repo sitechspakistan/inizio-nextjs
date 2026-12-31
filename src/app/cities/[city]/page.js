@@ -17,18 +17,18 @@ export async function generateMetadata({ params }) {
     title: `Embroidery Digitizing in ${cityName} | Inizio Solutions, LLC`,
     description: `Professional embroidery digitizing services in ${cityName}. Inizio Solutions delivers production-ready stitch files with fast turnaround and expert support.`,
     alternates: {
-      canonical: `https://iniziosolutions.com/cities/${city}`,
+      canonical: `https://www.iniziosolutions.com/cities/${city}`,
     },
-    metadataBase: new URL("https://iniziosolutions.com"),
+    metadataBase: new URL("https://www.iniziosolutions.com"),
 
     openGraph: {
       title: `Embroidery Digitizing in ${cityName} | Inizio Solutions, LLC`,
       description: `Professional embroidery digitizing services in ${cityName}. Inizio Solutions delivers production-ready stitch files with fast turnaround and expert support.`,
-      url: `https://iniziosolutions.com/cities/${city}`,
+      url: `https://www.iniziosolutions.com/cities/${city}`,
       siteName: "Inizio Solutions",
       images: [
         {
-          url: "https://iniziosolutions.com/assets/images/open-graph.jpg",
+          url: "https://www.iniziosolutions.com/assets/images/open-graph.jpg",
           width: 1200,
           height: 630,
           alt: "Inizio Solutions Logo",
@@ -57,7 +57,7 @@ export default async function CityPage({ params }) {
     "provider": {
       "@type": "Organization",
       "name": "Inizio Solutions",
-      "url": "https://iniziosolutions.com"
+      "url": "https://www.iniziosolutions.com"
     },
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
@@ -92,7 +92,7 @@ export default async function CityPage({ params }) {
       "name": "United States"
     },
 
-    "url": `https://iniziosolutions.com/cities/${cityName}`
+    "url": `https://www.iniziosolutions.com/cities/${cityName}`
 
 
   }
